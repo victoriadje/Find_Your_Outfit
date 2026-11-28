@@ -4,6 +4,7 @@ import com.outfitgen.use_case.recommend_outfit.RecommendOutfitOutputBoundary;
 import com.outfitgen.use_case.recommend_outfit.RecommendOutfitOutputData;
 
 public class RecommendOutfitPresenter implements RecommendOutfitOutputBoundary {
+
     private final RecommendOutfitViewModel viewModel;
     public RecommendOutfitPresenter(RecommendOutfitViewModel viewModel) {
         this.viewModel = viewModel;
@@ -11,9 +12,10 @@ public class RecommendOutfitPresenter implements RecommendOutfitOutputBoundary {
 
     @Override
     public void prepareSuccessView(RecommendOutfitOutputData outputData) {
+
         RecommendOutfitState state = viewModel.getState();
 
-        state.setLocation(outputData.getLocation());
+        state.setWeatherData(outputData.getWeatherData());
         state.setTemperature(outputData.getTemperature());
         state.setRecommendedOutfits(outputData.getOutfit());
         state.setError(null);
@@ -23,8 +25,12 @@ public class RecommendOutfitPresenter implements RecommendOutfitOutputBoundary {
 
     @Override
     public void prepareFailView(String message) {
+
         RecommendOutfitState state = viewModel.getState();
+
         state.setError(message);
+        state.setWeatherData(null);
+
         viewModel.setState(state);
         viewModel.firePropertyChanged();
     }

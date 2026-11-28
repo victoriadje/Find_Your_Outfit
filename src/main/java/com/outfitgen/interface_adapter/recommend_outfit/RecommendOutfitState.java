@@ -1,6 +1,7 @@
 package com.outfitgen.interface_adapter.recommend_outfit;
 
 import com.outfitgen.entity.Outfit;
+import com.outfitgen.entity.WeatherData;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,6 +14,7 @@ public class RecommendOutfitState {
     private Double temperature;
     private String error = null;
     private List<Outfit> recommendedOutfits = new ArrayList<Outfit>();
+    private WeatherData weatherData = null;
 
     public String getLocation() {
         return location;
@@ -40,6 +42,13 @@ public class RecommendOutfitState {
     }
     public void setTemperature(Double temperature) {
         this.temperature = temperature;
+    }
+
+    public WeatherData getWeatherData() {
+        return weatherData;
+    }
+    public void setWeatherData(WeatherData weatherData) {
+        this.weatherData = weatherData;
     }
 
     public List<Outfit> getRecommendedOutfits() {

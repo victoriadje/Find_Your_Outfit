@@ -25,28 +25,75 @@ public class WeatherDataAccessObject implements WeatherDataAccessInterface {
                 .connectTimeout(Duration.ofSeconds(10))
                 .build();
     }
+
     @Override
     public WeatherData getWeather(String location) {
+
         if (location == null || location.isEmpty()) {
             throw new IllegalArgumentException("Location cannot be null or empty");
         }
+
         String encodedLocation = URLEncoder.encode(location.trim(), StandardCharsets.UTF_8);
 
-        String geocodingUrl = GEOCODING_URL + "?name=" + encodedLocation + "&count=1"+"&language=en"+"&format=json";
+        String geocodingUrl = GEOCODING_URL
+                + "?name=" + encodedLocation
+                + "&count=1"
+                + "&language=en"
+                + "&format=json";
+
         JSONObject geocodingResponse = fetchJson(geocodingUrl);
         JSONArray results = geocodingResponse.optJSONArray("results");
+
         if (results == null || results.isEmpty()) {
             throw new IllegalArgumentException("Location not found: " + location);
         }
+
         JSONObject city = results.getJSONObject(0);
         double latitude = city.getDouble("latitude");
         double longitude = city.getDouble("longitude");
         String cityName = city.getString("name");
-        String weatherUrl = WEATHER_URL+"?latitude="+latitude+"&longitude="+longitude+"&current=temperature_2m"+"&temperature_unit=celsius";
+        String weatherUrl = WEATHER_URL
+                + "?latitude=" + latitude
+                + "&longitude=" + longitude
+                + "&current=temperature_2m,"
+                + "apparent_temperature,"
+                + "weather_code,"
+                + "wind_speed_10m,"
+                + "rain,"
+                + "snowfall"
+                + "&timezone=auto";
+
         JSONObject weatherResponse = fetchJson(weatherUrl);
-        double temperature = weatherResponse.getJSONObject("current").getDouble("temperature_2m");
-        return new WeatherData(cityName, temperature);
+        JSONObject currentWeather = weatherResponse.optJSONObject("current");
+        double temperature = currentWeather.getDouble("temperature_2m");
+        double apparentTemperature = currentWeather.getDouble("apparent_temperature");
+        int weatherCode = currentWeather.getInt("weather_code");
+        double windSpeed = currentWeather.getDouble("wind_speed_10m");
+        double rain = currentWeather.getDouble("rain");
+        double snowfall = currentWeather.getDouble("snowfall");
+        String weatherDescription = getWeatherDescription(weatherCode);
+
+        return new WeatherData(cityName, temperature,  apparentTemperature, weatherDescription, windSpeed, rain, snowfall);
     }
+    /**
+     * Converts a WMO weather code into a readable description.
+     */
+    private String getWeatherDescription(int weatherCode) {
+        switch (weatherCode) {
+            case 0:
+                return "Sunny";
+            case 1:
+              return "Mainly Clear";
+               //TODO: complete this
+            default:
+                return "Unknown Weather Condition";
+        }
+    }
+
+
+    /**
+     * Sends an HTTP GET request and returns the JSON response.
+     */
     private JSONObject fetchJson(String url) {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
@@ -66,35 +113,4 @@ public class WeatherDataAccessObject implements WeatherDataAccessInterface {
             throw new IllegalStateException("Weather request interrupted", e);
         }
     }
-//    private final String location;
-//    private final double temperature;
-//    private final double humidity;
-//    private final double windSpeed;
-//    private final int weatherId;
-//
-//    public WeatherDataAccessObject(String location, double temperature, double humidity, double windSpeed, int weatherId) {
-//        this.location = location;
-//        this.temperature = temperature;
-//        this.humidity = humidity;
-//        this.windSpeed = windSpeed;
-//        this.weatherId = weatherId;
-//    }
-//    public String getLocation() {
-//        return location;
-//    }
-//    public double getTemperature() {
-//        return temperature;
-//    }
-//    public double getHumidity() {
-//        return humidity;
-//    }
-//    public double getWindSpeed() {
-//        return windSpeed;
-//    }
-//    public int getWeatherId() {
-//        return weatherId;
-//    }
-
-    // TODO: ADD WEATHER CONDITIONS BASED ON CODES FROM API
 }
-

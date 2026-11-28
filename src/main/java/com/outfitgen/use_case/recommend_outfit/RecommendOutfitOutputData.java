@@ -1,6 +1,7 @@
 package com.outfitgen.use_case.recommend_outfit;
 
 import com.outfitgen.entity.Outfit;
+import com.outfitgen.entity.WeatherData;
 
 import java.util.List;
 
@@ -11,17 +12,25 @@ import java.util.List;
 public class RecommendOutfitOutputData {
 
     private final List<Outfit> recommendedOutfit;
-    private final String location;
-    private final double temperature;
-    public RecommendOutfitOutputData(List<Outfit> recommendedOutfit, String location, double temperature) {
+//    private final String location;
+//    private final double temperature;
+//
+    private final WeatherData weatherData;
+
+    public RecommendOutfitOutputData(List<Outfit> recommendedOutfit, WeatherData weatherData) {
         this.recommendedOutfit = recommendedOutfit;
-        this.location = location;
-        this.temperature = temperature;
+        this.weatherData = weatherData;
     }
 
     public List<Outfit> getOutfit() {
         return recommendedOutfit;
     }
-    public String getLocation() {return location;}
-    public double getTemperature() {return temperature;}
+
+    public WeatherData getWeatherData() {
+        return weatherData;
+    }
+
+    public double getTemperature() {
+        return weatherData.getTemperature();
+    }
 }

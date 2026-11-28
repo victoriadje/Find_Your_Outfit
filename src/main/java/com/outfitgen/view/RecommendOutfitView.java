@@ -1,10 +1,11 @@
 package com.outfitgen.view;
 
 import com.outfitgen.entity.Outfit;
+import com.outfitgen.entity.WeatherData;
+import com.outfitgen.interface_adapter.logout.LogoutController;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitController;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitState;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitViewModel;
-import com.outfitgen.interface_adapter.logout.LogoutController;
 
 import javax.swing.*;
 import java.awt.*;
@@ -25,8 +26,14 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
     //TODO: Update how recommendations are outputted
     private final JTextArea outfitResults = new JTextArea(10, 30);
 
-    private final JLabel tempLabel = new JLabel("Weather:");
+    private final JLabel tempLabel = new JLabel("Current Temperature: ");
     private final JLabel errorLabel = new JLabel("");
+
+    private final JLabel feelsLikeLabel = new JLabel("Temperature Feels Like: ");
+    private final JLabel windSpeedLabel = new JLabel("Wind Speed: ");
+    private final JLabel weatherConditionLabel = new JLabel("Weather Condition: ");
+    private final JLabel rainLabel = new JLabel("Temperature: ");
+    private final JLabel snowfallLabel = new JLabel("Current Snowfall: ");
 
     public RecommendOutfitView(RecommendOutfitController controller, RecommendOutfitViewModel viewModel) {
         this.controller = controller;
@@ -45,11 +52,6 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
         titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         subtitleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-//
-//        JPanel headerPanel = new JPanel();
-//        headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.Y_AXIS));
-//        headerPanel.add(titleLabel);
-//        headerPanel.add(subtitleLabel);
         add(titleLabel);
         add(Box.createVerticalStrut(5));
         add(subtitleLabel);
@@ -84,6 +86,8 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
         outputPanel.setLayout(new BoxLayout(outputPanel, BoxLayout.Y_AXIS));
         outputPanel.add(tempLabel);
         outputPanel.add(errorLabel);
+        outputPanel.add(feelsLikeLabel);
+        outputPanel.add(windSpeedLabel);
 
         outfitGenerateButton.addActionListener(event -> {
             recommendOutfit();
@@ -91,7 +95,6 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
 
         outfitResults.setEditable(false);
         outputPanel.add(new JScrollPane(outfitResults));
-        //add(headerPanel);
         add(inputPanel);
         add(outputPanel);
         add(logoutPanel);
@@ -132,16 +135,50 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
         controller.execute(style, budget, location);
     }
 
+    private void displayWeather(WeatherData weatherData) {
+
+        tempLabel.setText("Current Temperature: " + weatherData.getTemperature() + " C");
+        weatherConditionLabel.setText("Weather Condition: " + weatherData.getWeatherCondition());
+        feelsLikeLabel.setText("Temperature Feels Like: " + weatherData.getApparentTemperature() + "C");
+        windSpeedLabel.setText("Wind Speed: " + weatherData.getWindSpeed()+ "km/hr");
+        rainLabel.setText("Rain: " + weatherData.getRain() + "mm");
+        snowfallLabel.setText("Snowfall: " + weatherData.getSnowfall() + "cm");
+
+        tempLabel.setVisible(true);
+        weatherConditionLabel.setVisible(true);
+        feelsLikeLabel.setVisible(true);
+        windSpeedLabel.setVisible(true);
+
+        rainLabel.setVisible(weatherData.getRain() > 0);
+        snowfallLabel.setVisible(weatherData.getSnowfall() > 0);
+
+        revalidate();
+        repaint();
+    }
+
+    private void clearWeather() {
+        tempLabel.setVisible(false);
+        weatherConditionLabel.setVisible(false);
+        feelsLikeLabel.setVisible(false);
+        windSpeedLabel.setVisible(false);
+        rainLabel.setVisible(false);
+        snowfallLabel.setVisible(false);
+
+        revalidate();
+        repaint();
+    }
+
     @Override
     public void propertyChange(PropertyChangeEvent event) {
         if ("state".equals(event.getPropertyName())) {
             RecommendOutfitState state = (RecommendOutfitState) event.getNewValue();
             if (state.getError() != null && !state.getError().isBlank()) {
                 errorLabel.setText("Error: " + state.getError());
-                tempLabel.setText("Weather: Not available");
+                clearWeather();
                 outfitResults.setText("");
             } else {
                 errorLabel.setText("");
+                displayWeather(state.getWeatherData());
                 tempLabel.setText("Current temperature: " + state.getTemperature()+"C");
                 displayRecommendedOutfits(state);
             }
@@ -151,20 +188,30 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
     private void displayRecommendedOutfits(RecommendOutfitState state) {
         StringBuilder recommendedResults = new StringBuilder();
         int outfitNumber = 0;
+        if (state.getRecommendedOutfits() == null || state.getRecommendedOutfits().isEmpty()) {
+            recommendedResults.append("No Outfit Found");
 
+        }
         for (Outfit outfit : state.getRecommendedOutfits()) {
             outfitNumber++;
             recommendedResults.append("Outfit ");
             recommendedResults.append(outfitNumber);
             recommendedResults.append("\n");
 
-            recommendedResults.append(outfit);
-            recommendedResults.append("\n\n\n");
+            for(var item : outfit.getItems()) {
+                recommendedResults.append(item.getName());
+                recommendedResults.append("-- $");
+                recommendedResults.append(item.getPrice());
+                recommendedResults.append("\n");
+            }
+            recommendedResults.append("Total Price: $");
+            recommendedResults.append(outfit.getTotalCost());
+            //recommendedResults.append(outfit);
+            recommendedResults.append("\n\n");
         }
-        if (outfitNumber == 0) {
-            recommendedResults.append("No Outfit Found");
-        }
+
         outfitResults.setText(recommendedResults.toString());
+        outfitResults.setCaretPosition(0);
     }
 
 }
