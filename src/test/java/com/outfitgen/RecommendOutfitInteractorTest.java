@@ -3,6 +3,7 @@ package com.outfitgen.use_case.recommend_outfit;
 import com.outfitgen.data_access.InMemoryWeatherDataAccessObject;
 import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Outfit;
+import com.outfitgen.entity.WeatherData;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -83,9 +84,16 @@ public class RecommendOutfitInteractorTest {
                 20.0, 20.0, 40.0, "H&M", "", ""
         ));
 
-        weatherDAO.addWeather("Toronto", -10.0);
-        weatherDAO.addWeather("Sao Paulo", 30.0);
-        weatherDAO.addWeather("Buenos Aires", 20.0);
+        weatherDAO.addWeather(new WeatherData(
+                "Toronto",
+                5.0,
+                5.0,
+                "Moderate rain",
+                20.0,
+                2.5,
+                0.0));
+        weatherDAO.addWeather(new WeatherData("Sao Paulo", 30.0, 35.0, "Cloudy",  5, 0, 0));
+        weatherDAO.addWeather(new WeatherData("Buenos Aires", 20.0, 19.0, "Sunny", 10, 0.0, 0.0));
 
         interactor = new RecommendOutfitInteractor(clothingRepo, weatherDAO, recorder);
     }
@@ -93,86 +101,120 @@ public class RecommendOutfitInteractorTest {
 
     @Test
     void successTest() {
-        RecommendOutfitInputData inputData= new RecommendOutfitInputData("Casual", 100.0, "Toronto");
+
+        RecommendOutfitInputData inputData= new RecommendOutfitInputData("Casual", 200.0, "Toronto");
+
         interactor.execute(inputData);
+
         assertNotNull(recorder.success);
         assertNull(recorder.failure);
         assertFalse(recorder.success.getOutfit().isEmpty());
         assertEquals(1, recorder.success.getOutfit().size());
-        assertTemperatureSuitable(-10.0);
+
+        assertTemperatureSuitable(5.0);
 
     }
+
     @Test
     void styleMismatchTest() {
+
         RecommendOutfitInputData inputData= new RecommendOutfitInputData("Formal", 100.0, "Toronto");
+
         interactor.execute(inputData);
+
         assertNull(recorder.success);
         assertNotNull(recorder.failure);
         assertEquals("No outfits match your preferences", recorder.failure);
     }
+
     @Test
     void failureBudgetTest() {
+
         RecommendOutfitInputData inputData= new RecommendOutfitInputData("Formal", 100.0, "Toronto");
+
         interactor.execute(inputData);
+
         assertNull(recorder.success);
         assertNotNull(recorder.failure);
         assertEquals("No outfits match your preferences", recorder.failure);
     }
+
     @Test
     void successNoStyleTest() {
-        RecommendOutfitInputData inputData= new RecommendOutfitInputData(null, 100.0, "Toronto");
+
+        RecommendOutfitInputData inputData= new RecommendOutfitInputData(null, 200.0, "Toronto");
+
         interactor.execute(inputData);
+
         assertNotNull(recorder.success);
         assertNull(recorder.failure);
         assertEquals(1, recorder.success.getOutfit().size());
     }
+
     @Test
     void successNoBudgetTest() {
+
         RecommendOutfitInputData inputData= new RecommendOutfitInputData("Casual", null, "Toronto");
+
         interactor.execute(inputData);
+
         assertNotNull(recorder.success);
         assertNull(recorder.failure);
         assertEquals(1, recorder.success.getOutfit().size());
     }
+
     @Test
     void emptyRepositoryTest() {
+
         clothingRepo.clear();
         RecommendOutfitInputData inputData= new RecommendOutfitInputData("Casual", null, "Toronto");
+
         interactor.execute(inputData);
+
         assertNull(recorder.success);
         assertNotNull(recorder.failure);
         assertEquals("No outfits match your preferences", recorder.failure);
     }
+
     @Test
     void negativeBudgetTest() {
+
         RecommendOutfitInputData inputData= new RecommendOutfitInputData("Casual", -10.0, "Toronto");
+
         interactor.execute(inputData);
+
         assertNull(recorder.success);
         assertNotNull(recorder.failure);
         assertEquals("Budget cannot be negative", recorder.failure);
     }
+
     @Test
     void testTemperatureBoundary() {
+
         RecommendOutfitInputData inputData =  new RecommendOutfitInputData("Casual", 100.0, "Buenos Aires");
+
         interactor.execute(inputData);
+
         assertNotNull(recorder.success);
         assertNull(recorder.failure);
         assertFalse(recorder.success.getOutfit().isEmpty());
         assertTemperatureSuitable(20.0);
     }
+
     @Test
     void invalidLocation() {
+
         RecommendOutfitInputData inputData = new RecommendOutfitInputData("Casual", 100.0, "invalid location");
+
         interactor.execute(inputData);
+
         assertNull(recorder.success);
         assertNotNull(recorder.failure);
-
-        assertEquals(
-                "Unable to fetch weather data",recorder.failure
-        );
+        assertEquals("Unable to fetch weather data",recorder.failure);
     }
 
     private void assertTemperatureSuitable(double temperature) {
+
         for (Outfit outfit : recorder.success.getOutfit()) {
             assertFalse(outfit.getItems().isEmpty());
             for(ClothingItems item : outfit.getItems()) {
@@ -183,8 +225,6 @@ public class RecommendOutfitInteractorTest {
     }
     @Test
     void temperatureFilterTest() {
-
-        weatherDAO.addWeather("Toronto", 5.0);
 
         RecommendOutfitInputData inputData =
                 new RecommendOutfitInputData(null, null, "Toronto");

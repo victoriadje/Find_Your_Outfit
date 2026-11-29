@@ -23,3 +23,5 @@ public class WeatherDataAccessObjectTest {
         assertThrows(IllegalArgumentException.class, () -> weatherDAO.getWeather("InvalidLocation"));
     }
 }
+
+

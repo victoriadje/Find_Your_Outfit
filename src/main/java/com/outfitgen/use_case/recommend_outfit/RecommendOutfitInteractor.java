@@ -89,7 +89,7 @@ public class RecommendOutfitInteractor implements RecommendOutfitInputBoundary{
         if(recommendation.isEmpty()) {
             presenter.prepareFailView("No outfits match your preferences");
         } else {
-            RecommendOutfitOutputData outputData = new RecommendOutfitOutputData(recommendation, weather.getLocation(), temperature);
+            RecommendOutfitOutputData outputData = new RecommendOutfitOutputData(recommendation, weather);
             presenter.prepareSuccessView(outputData);
         }
     }
