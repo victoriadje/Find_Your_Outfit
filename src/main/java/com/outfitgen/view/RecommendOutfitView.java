@@ -5,6 +5,7 @@ import com.outfitgen.interface_adapter.logout.LogoutController;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitController;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitState;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitViewModel;
+import com.outfitgen.interface_adapter.logout.LogoutController;
 
 import javax.swing.*;
 import java.awt.*;
@@ -54,6 +55,15 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
         add(subtitleLabel);
         add(Box.createVerticalStrut(20));
 
+
+        // Log Out button: saves the user's changes and goes back to the login screen.
+        JButton logOutButton = new JButton("Log out");
+        JPanel logoutPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        logoutPanel.add(logOutButton);
+
+        logOutButton.addActionListener(event -> {
+            logoutController.execute();
+        });
 
         JPanel inputPanel = new JPanel();
         inputPanel.setLayout(new BoxLayout(inputPanel, BoxLayout.Y_AXIS));
