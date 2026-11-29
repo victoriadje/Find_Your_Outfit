@@ -15,10 +15,12 @@ public class Main {
                     .addSignupView()
                     .addLoggedInView()
                     .addRecommendOutfitView()
+                    .addSaveToFolderView()
                     .addSignupUseCase()
                     .addLoginUseCase()
                     .addLogoutUseCase()
                     .addRecommendOutfitUseCase()
+                    .addSaveToFolderUseCase()
                     .build();
 
             application.pack();

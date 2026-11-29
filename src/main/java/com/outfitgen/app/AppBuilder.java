@@ -1,8 +1,6 @@
 package com.outfitgen.app;
 
-import com.outfitgen.data_access.CSVClothingRepository;
-import com.outfitgen.data_access.FileUserDataAccessObject;
-import com.outfitgen.data_access.WeatherDataAccessObject;
+import com.outfitgen.data_access.*;
 import com.outfitgen.entity.UserFactory;
 import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
@@ -28,6 +26,13 @@ import com.outfitgen.use_case.signup.SignupInputBoundary;
 import com.outfitgen.use_case.signup.SignupInteractor;
 import com.outfitgen.use_case.signup.SignupOutputBoundary;
 import com.outfitgen.view.*;
+import com.outfitgen.entity.FolderFactory;
+import com.outfitgen.interface_adapter.save_preferences.SaveToFolderController;
+import com.outfitgen.interface_adapter.save_preferences.SaveToFolderPresenter;
+import com.outfitgen.interface_adapter.save_preferences.SaveToFolderViewModel;
+import com.outfitgen.use_case.save_to_folder.SaveToFolderInputBoundary;
+import com.outfitgen.use_case.save_to_folder.SaveToFolderInteractor;
+import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputBoundary;
 
 import javax.swing.*;
 import java.awt.*;
@@ -41,11 +46,12 @@ public class AppBuilder {
     private final ViewManagerModel viewManagerModel = new ViewManagerModel();
     private final ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
 
-
     // Data access objects
     private final FileUserDataAccessObject userDataAccessObject = new FileUserDataAccessObject("users.csv", userFactory);
     private final RecommendOutfitDataAccessInterface clothingDAO;
     private final WeatherDataAccessInterface weatherDAO;
+    private final FolderFactory folderFactory = new FolderFactory();
+    private final FileFolderDataAccessObject folderDataAccessObject;
 
     //SignUp
     private SignupView signupView;
@@ -62,6 +68,10 @@ public class AppBuilder {
     private RecommendOutfitController recommendController;
     //Logout
     private LogoutController logoutController;
+    //Save To Folder
+    private SaveToFolderView saveToFolderView;
+    private SaveToFolderViewModel saveToFolderViewModel;
+    private SaveToFolderController saveToFolderController;
 
     public AppBuilder() {
         cardPanel.setLayout(cardLayout);
@@ -69,6 +79,8 @@ public class AppBuilder {
         clothingDAO = new CSVClothingRepository("src/main/java/com/outfitgen/data_access/SavedRepository");
 
         weatherDAO = new WeatherDataAccessObject();
+
+        folderDataAccessObject = new FileFolderDataAccessObject("folders.csv", folderFactory, clothingDAO);
     }
 
     public AppBuilder addSignupView() {
@@ -169,6 +181,28 @@ public class AppBuilder {
         // Log Out button on the Recommend Outfit screen (users land here after logging in).
         recommendOutfitView.setLogoutController(logoutController);
         cardPanel.add(recommendOutfitView, RecommendOutfitViewModel.VIEW_NAME);
+
+        return this;
+    }
+
+    public AppBuilder addSaveToFolderView() {
+
+        saveToFolderViewModel = new SaveToFolderViewModel();
+        return this;
+    }
+
+    // Connect the save to folder use case
+    public AppBuilder addSaveToFolderUseCase() {
+        final SaveToFolderOutputBoundary presenter = new SaveToFolderPresenter(saveToFolderViewModel);
+
+        final SaveToFolderInputBoundary saveToFolderInteractor = new SaveToFolderInteractor(
+                folderDataAccessObject, presenter, folderFactory);
+
+        saveToFolderController = new SaveToFolderController(saveToFolderInteractor);
+
+        saveToFolderView = new SaveToFolderView(saveToFolderController, saveToFolderViewModel);
+
+        cardPanel.add(saveToFolderView, SaveToFolderViewModel.VIEW_NAME);
 
         return this;
     }
