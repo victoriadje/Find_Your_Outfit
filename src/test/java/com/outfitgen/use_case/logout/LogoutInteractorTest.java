@@ -15,7 +15,7 @@ class LogoutInteractorTest {
     void successTest() {
         InMemoryUserDataAccessObject userRepository = new InMemoryUserDataAccessObject();
 
-        // For the success test, we need to add Paul to the data access repository before we log in.
+        // We need to add Paul to the data access repository before we log in.
         UserFactory factory = new UserFactory();
         User user = factory.create("Paul", "password");
         userRepository.save(user);
