@@ -15,7 +15,7 @@ import java.awt.event.ActionListener;
 /**
  * The View for the Signup Use Case.
  */
-public class SignupView extends JPanel implements ActionListener, SignupViewModelListener {
+public class SignupView extends JPanel implements SignupViewModelListener {
 
     private final SignupViewModel signupViewModel;
     private final JTextField usernameInputField = new JTextField(15);
@@ -24,7 +24,6 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
     private SignupController signupController = null;
 
     private final JButton signUp;
-    private final JButton cancel;
     private final JButton toLogin;
 
     public SignupView(SignupViewModel signupViewModel) {
@@ -46,8 +45,6 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
         buttons.add(toLogin);
         signUp = new JButton(SignupViewModel.SIGNUP_BUTTON_LABEL);
         buttons.add(signUp);
-        cancel = new JButton(SignupViewModel.CANCEL_BUTTON_LABEL);
-        buttons.add(cancel);
 
         signUp.addActionListener(
                 // This creates an anonymous subclass of ActionListener and instantiates it.
@@ -73,8 +70,6 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
                     }
                 }
         );
-
-        cancel.addActionListener(this);
 
         addUsernameListener();
         addPasswordListener();
@@ -165,11 +160,6 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
                 documentListenerHelper();
             }
         });
-    }
-
-    @Override
-    public void actionPerformed(ActionEvent evt) {
-        JOptionPane.showMessageDialog(this, "Cancel not implemented yet.");
     }
 
     @Override
