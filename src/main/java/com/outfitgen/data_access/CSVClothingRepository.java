@@ -4,6 +4,7 @@ package com.outfitgen.data_access;
 
 import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.use_case.recommend_outfit.RecommendOutfitDataAccessInterface;
+import com.outfitgen.use_case.browse_inventory.BrowseInventoryDataAccessInterface;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -15,7 +16,7 @@ import java.util.List;
 /**
  * Reads the CSV clothing repository and creates ClothingItem objects
  */
-public class CSVClothingRepository implements RecommendOutfitDataAccessInterface {
+public class CSVClothingRepository implements RecommendOutfitDataAccessInterface, BrowseInventoryDataAccessInterface {
 
     private final Path csvFilePath;
 

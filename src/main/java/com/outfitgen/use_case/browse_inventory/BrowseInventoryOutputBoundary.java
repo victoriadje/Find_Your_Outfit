@@ -1,0 +1,5 @@
+package com.outfitgen.use_case.browse_inventory;//Interface
+
+public interface BrowseInventoryOutputBoundary {
+
+}
