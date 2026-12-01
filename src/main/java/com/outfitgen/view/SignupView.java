@@ -164,6 +164,13 @@ public class SignupView extends JPanel implements SignupViewModelListener {
         if (signupViewModel.getState().getUsernameError() != null) {
             JOptionPane.showMessageDialog(this, signupViewModel.getState().getUsernameError());
         }
+        setFields(signupViewModel.getState());
+    }
+
+    private void setFields(SignupState state) {
+      usernameInputField.setText(state.getUsername());
+      passwordInputField.setText(state.getPassword());
+      repeatPasswordInputField.setText(state.getRepeatPassword());
     }
 
     public void setSignupController(SignupController controller) {

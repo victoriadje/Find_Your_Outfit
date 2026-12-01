@@ -32,10 +32,8 @@ public class LogoutPresenter implements LogoutOutputBoundary {
         loggedInState.setUsername("");
         loggedInViewModel.notifyStateChanged();
 
-        // Put username back in the login box to log in again quickly
-        final LoginState loginState = loginViewModel.getState();
-        loginState.setUsername(response.getUsername());
-        loginState.setPassword("");
+        // Empty the log in boxes, user has to type in the username and password
+        loginViewModel.setState(new LoginState());
         loginViewModel.notifyStateChanged();
 
         // This code tells the View Manager to switch to the LoginView.
