@@ -1,9 +1,9 @@
 package com.outfitgen.view;
 
 import com.outfitgen.entity.Outfit;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderController;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderState;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderViewModel;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderController;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderState;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
 
 import javax.swing.*;
 import java.beans.PropertyChangeEvent;
