@@ -6,6 +6,7 @@ import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitViewModel;
 import com.outfitgen.use_case.login.LoginOutputBoundary;
 import com.outfitgen.use_case.login.LoginOutputData;
+import com.outfitgen.interface_adapter.signup.SignupViewModel;
 
 /**
  * The Presenter for the Login Use Case.
@@ -46,5 +47,11 @@ public class LoginPresenter implements LoginOutputBoundary {
         final LoginState loginState = loginViewModel.getState();
         loginState.setLoginError(error);
         loginViewModel.notifyStateChanged();
+    }
+
+    @Override
+    public void switchToSignupView() {
+        viewManagerModel.setState(SignupViewModel.VIEW_NAME);
+        viewManagerModel.notifyViewChanged();
     }
 }
