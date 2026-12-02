@@ -57,39 +57,105 @@ public class WeatherDataAccessObject implements WeatherDataAccessInterface {
                 + "&longitude=" + longitude
                 + "&current=temperature_2m,"
                 + "apparent_temperature,"
-                + "weather_code,"
-                + "wind_speed_10m,"
                 + "rain,"
-                + "snowfall"
-                + "&timezone=auto";
+                + "snowfall,"
+                + "wind_speed_10m,"
+                + "weather_code"
+                + "&temperature_unit=celsius"
+                + "&wind_speed_unit=kmh";
 
         JSONObject weatherResponse = fetchJson(weatherUrl);
         JSONObject currentWeather = weatherResponse.optJSONObject("current");
-        double temperature = currentWeather.getDouble("temperature_2m");
-        double apparentTemperature = currentWeather.getDouble("apparent_temperature");
+
         int weatherCode = currentWeather.getInt("weather_code");
-        double windSpeed = currentWeather.getDouble("wind_speed_10m");
-        double rain = currentWeather.getDouble("rain");
-        double snowfall = currentWeather.getDouble("snowfall");
         String weatherDescription = getWeatherDescription(weatherCode);
 
-        return new WeatherData(cityName, temperature,  apparentTemperature, weatherDescription, windSpeed, rain, snowfall);
+
+        return new WeatherData(cityName,
+                currentWeather.getDouble("temperature_2m"),
+                currentWeather.getDouble("apparent_temperature"),
+                currentWeather.getDouble("rain"),
+                currentWeather.getDouble("snowfall"),
+                currentWeather.getDouble("wind_speed_10m"),
+                weatherDescription);
     }
     /**
      * Converts a WMO weather code into a readable description.
      */
     private String getWeatherDescription(int weatherCode) {
+
         switch (weatherCode) {
+
             case 0:
-                return "Sunny";
+                return "Clear sky";
+
             case 1:
-              return "Mainly Clear";
-               //TODO: complete this
+                return "Mainly clear";
+
+            case 2:
+                return "Partly cloudy";
+
+            case 3:
+                return "Overcast";
+
+            case 45:
+            case 48:
+                return "Foggy";
+
+            case 51:
+            case 53:
+            case 55:
+                return "Drizzle";
+
+            case 56:
+            case 57:
+                return "Freezing drizzle";
+
+            case 61:
+                return "Light rain";
+
+            case 63:
+                return "Moderate rain";
+
+            case 65:
+                return "Heavy rain";
+
+            case 66:
+            case 67:
+                return "Freezing rain";
+
+            case 71:
+                return "Light snowfall";
+
+            case 73:
+                return "Moderate snowfall";
+
+            case 75:
+                return "Heavy snowfall";
+
+            case 77:
+                return "Snow grains";
+
+            case 80:
+            case 81:
+            case 82:
+                return "Rain showers";
+
+            case 85:
+            case 86:
+                return "Snow showers";
+
+            case 95:
+                return "Thunderstorm";
+
+            case 96:
+            case 99:
+                return "Thunderstorm with hail";
+
             default:
                 return "Unknown Weather Condition";
         }
     }
-
 
     /**
      * Sends an HTTP GET request and returns the JSON response.

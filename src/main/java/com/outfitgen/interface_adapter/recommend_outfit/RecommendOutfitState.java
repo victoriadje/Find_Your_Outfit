@@ -1,20 +1,26 @@
 package com.outfitgen.interface_adapter.recommend_outfit;
 
-import com.outfitgen.entity.Outfit;
-import com.outfitgen.entity.WeatherData;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class RecommendOutfitState {
+
+    private List<ClothingItemViewData> items = new ArrayList<>();
+
     private String location = "";
     private String style = "";
     private Double budget;
-
     private Double temperature;
+    private Double apparentTemperature;
+    private String weatherCondition;
     private String error = null;
-    private List<Outfit> recommendedOutfits = new ArrayList<Outfit>();
-    private WeatherData weatherData = null;
+
+    public List<ClothingItemViewData> getItems() {
+        return items;
+    }
+    public void setItems(List<ClothingItemViewData> items) {
+        this.items = List.copyOf(items);
+    }
 
     public String getLocation() {
         return location;
@@ -44,18 +50,18 @@ public class RecommendOutfitState {
         this.temperature = temperature;
     }
 
-    public WeatherData getWeatherData() {
-        return weatherData;
+    public Double getApparentTemperature() {
+        return apparentTemperature;
     }
-    public void setWeatherData(WeatherData weatherData) {
-        this.weatherData = weatherData;
+    public void setApparentTemperature(Double apparentTemperature) {
+        this.apparentTemperature = apparentTemperature;
     }
 
-    public List<Outfit> getRecommendedOutfits() {
-        return recommendedOutfits;
+    public String getWeatherCondition() {
+        return weatherCondition;
     }
-    public void setRecommendedOutfits(List<Outfit> recommendedOutfits) {
-        this.recommendedOutfits = new ArrayList<>(recommendedOutfits);
+    public void setWeatherCondition(String weatherCondition) {
+        this.weatherCondition = weatherCondition;
     }
 
     public String getError() {
