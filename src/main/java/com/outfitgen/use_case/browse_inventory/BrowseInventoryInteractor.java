@@ -33,7 +33,7 @@ public class BrowseInventoryInteractor implements BrowseInventoryInputBoundary {
         }
 
         //Checks to see if user picked type, style, price and adds item if all 3 criteria's are fulfilled
-        List<ClothingItems> result = new ArrayList<>();
+        List<BrowseInventoryItemOutputData> result = new ArrayList<>();
         for (ClothingItems item : inventory.getAllItems()) {
             boolean type, style, price;
             if (isEmpty(input.getType())) {
@@ -56,7 +56,9 @@ public class BrowseInventoryInteractor implements BrowseInventoryInputBoundary {
             }
 
             if (type && style && price) {
-                result.add(item);
+                result.add(new BrowseInventoryItemOutputData(item.getId(), item.getName(), item.getType(),
+                        item.getStyle(), item.getColor(), item.getPrice(), item.getStoreName(),
+                        item.getItemLink(), item.getImageLink()));
             }
         }
 
