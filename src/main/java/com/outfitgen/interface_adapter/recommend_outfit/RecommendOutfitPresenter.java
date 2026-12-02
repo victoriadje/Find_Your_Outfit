@@ -1,7 +1,12 @@
 package com.outfitgen.interface_adapter.recommend_outfit;
 
+import com.outfitgen.use_case.recommend_outfit.ClothingItemOutputData;
 import com.outfitgen.use_case.recommend_outfit.RecommendOutfitOutputBoundary;
 import com.outfitgen.use_case.recommend_outfit.RecommendOutfitOutputData;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 public class RecommendOutfitPresenter implements RecommendOutfitOutputBoundary {
 
@@ -15,10 +20,33 @@ public class RecommendOutfitPresenter implements RecommendOutfitOutputBoundary {
 
         RecommendOutfitState state = viewModel.getState();
 
-        state.setWeatherData(outputData.getWeatherData());
+        List<ClothingItemViewData> displayItems = new ArrayList<>();
+
+        for(ClothingItemOutputData item: outputData.getClothingItems()) {
+            displayItems.add(new ClothingItemViewData(item.getId(),
+                    item.getName(),
+                    item.getType(),
+                    item.getColor(),
+                    //Have to include this, else I would have decimals separated by commas as thats the convention in south america
+                    String.format(Locale.CANADA, "$%.2f", item.getPrice()),
+                    item.getStoreName(),
+                    item.getItemLink(),
+                    item.getImageLink()));
+        }
+        state.setItems(displayItems);
+
+        state.setLocation(outputData.getLocation());
+
         state.setTemperature(outputData.getTemperature());
-        state.setRecommendedOutfits(outputData.getOutfit());
+
+        state.setApparentTemperature(outputData.getApparentTemperature());
+
+        state.setWeatherCondition(outputData.getWeatherCondition());
+
+        state.setTotalCost(outputData.getTotalCost());
+
         state.setError(null);
+
         viewModel.setState(state);
         viewModel.firePropertyChanged();
     }
@@ -26,10 +54,9 @@ public class RecommendOutfitPresenter implements RecommendOutfitOutputBoundary {
     @Override
     public void prepareFailView(String message) {
 
-        RecommendOutfitState state = viewModel.getState();
+        RecommendOutfitState state = new RecommendOutfitState();
 
         state.setError(message);
-        state.setWeatherData(null);
 
         viewModel.setState(state);
         viewModel.firePropertyChanged();
