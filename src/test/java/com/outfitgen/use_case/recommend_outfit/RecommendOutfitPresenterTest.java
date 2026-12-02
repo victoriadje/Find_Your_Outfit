@@ -53,7 +53,7 @@ public class RecommendOutfitPresenterTest {
         assertEquals(30.0, state.getTemperature());
         assertEquals(35.0, state.getApparentTemperature());
         assertEquals("Hot", state.getWeatherCondition());
-        assertEquals(20.00, state.getBudget());
+        assertEquals(20.00, state.getTotalCost());
 
         ClothingItemViewData displayedItem =state.getItems().get(0);
         assertEquals("1000", displayedItem.getId());

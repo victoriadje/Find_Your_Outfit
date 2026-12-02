@@ -197,7 +197,7 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
                 + state.getApparentTemperature() + " | "
                 +state.getWeatherCondition());
 
-            totalCostLabel.setText("Total cost: "+ state.getBudget());
+            totalCostLabel.setText("Total cost: "+ state.getTotalCost());
 
 
             System.out.println("View received items: " + state.getItems().size());

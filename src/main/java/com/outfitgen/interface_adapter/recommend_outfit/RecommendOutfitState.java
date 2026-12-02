@@ -9,7 +9,7 @@ public class RecommendOutfitState {
 
     private String location = "";
     private String style = "";
-    private Double budget;
+    private Double cost;
     private Double temperature;
     private Double apparentTemperature;
     private String weatherCondition;
@@ -36,11 +36,11 @@ public class RecommendOutfitState {
         this.style = style;
     }
 
-    public Double getBudget() {
-        return budget;
+    public Double getTotalCost() {
+        return cost;
     }
-    public void setBudget(Double budget) {
-        this.budget = budget;
+    public void setTotalCost(Double budget) {
+        this.cost = cost;
     }
 
     public Double getTemperature() {

@@ -41,7 +41,7 @@ public class RecommendOutfitPresenter implements RecommendOutfitOutputBoundary {
 
         state.setWeatherCondition(outputData.getWeatherCondition());
 
-        state.setBudget(outputData.getTotalCost());
+        state.setTotalCost(outputData.getTotalCost());
 
         state.setError(null);
 
