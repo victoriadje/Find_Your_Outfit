@@ -1,24 +1,22 @@
 package com.outfitgen.use_case.save_outfit;
 
-import com.outfitgen.entity.Outfit;
-
 /**
  * Output data for save outfit use case.
  */
 public class SaveOutfitOutputData {
     private final String outfitName;
-    private final Outfit outfit;
+    private final double outfitTotal;
 
-    public SaveOutfitOutputData(String outfitName, Outfit outfit) {
+    public SaveOutfitOutputData(String outfitName, double outfitTotal) {
         this.outfitName = outfitName;
-        this.outfit = outfit;
+        this.outfitTotal = outfitTotal;
     }
 
     public String getOutfitName() {
         return outfitName;
     }
 
-    public Outfit getOutfit() {
-        return outfit;
+    public double getTotalCost() {
+        return outfitTotal;
     }
 }

@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class SaveOutfitInteractorTest {
 
-    //Presenter for testing: Records what interactor sends
+    //Presenter for testing, records what interactor sends
     private static class OutputRecorder implements SaveOutfitOutputBoundary {
         SaveOutfitOutputData success;
         String fail;
@@ -33,6 +33,7 @@ public class SaveOutfitInteractorTest {
         }
     }
 
+    // Helper function makes fake clothes for the testing
     private static ClothingItems item(String id, String type, double price) {
         return new ClothingItems(id, id + " name", type, "Casual", "Black", price,-10,
                 30, "Store", "link", "image", "Women",
@@ -43,7 +44,7 @@ public class SaveOutfitInteractorTest {
     private InMemorySavedOutfitDataAccessObject savedOutfit;
     private OutputRecorder recorder;
     private SaveOutfitInteractor interactor;
-    private List<ClothingItems> fit;
+    private List<String> fit;
 
     @BeforeEach
     void setUp() {
@@ -52,8 +53,10 @@ public class SaveOutfitInteractorTest {
         interactor = new SaveOutfitInteractor(savedOutfit, recorder);
 
         fit = new ArrayList<>();
-        fit.add(item("T1", "top", 20));
-        fit.add(item("B1", "bottom", 30));
+        savedOutfit.addItem(item("T1", "top", 60));
+        fit.add("T1");
+        savedOutfit.addItem(item("B1", "bottom", 40));
+        fit.add("B1");
     }
 
     @Test
@@ -109,11 +112,8 @@ public class SaveOutfitInteractorTest {
 
     @Test
     void missingBottomTest() {
-        // List that holds outfit but no bottom for test case
-        List<ClothingItems> top = new ArrayList<>();
-        top.add(item("T1", "top", 20));
-
-        SaveOutfitInputData inputData = new SaveOutfitInputData("Sufia", "Gym", top);
+        //SaveOutfitInputData(username, password, and list of string)
+        SaveOutfitInputData inputData = new SaveOutfitInputData("Sufia", "Gym", List.of("T1"));
 
         interactor.execute(inputData);
 
@@ -123,11 +123,9 @@ public class SaveOutfitInteractorTest {
 
     @Test
     void dressTest() {
-        //Creating an outfit that only holds a dress
-        List<ClothingItems> dress = new ArrayList<>();
-        dress.add(item("D1", "Dress", 60));
-
-        SaveOutfitInputData inputData = new SaveOutfitInputData("Sufia", "Party", dress);
+        //Outfit that is only a dress
+        savedOutfit.addItem(item("D1", "dress", 60));
+        SaveOutfitInputData inputData = new SaveOutfitInputData("Sufia", "Party", List.of("D1"));
 
         interactor.execute(inputData);
 
@@ -137,8 +135,10 @@ public class SaveOutfitInteractorTest {
 
     @Test
     void duplicateNameTest() {
-        // Victoria previously has a gym outfit saved
-        savedOutfit.save("Victoria", "Gym", new Outfit(fit));
+        // Victoria previously has a gym outfit saved, can't save with the same name
+        List<ClothingItems> saved = new ArrayList<>();
+        saved.add(item("T1", "top", 20));
+        savedOutfit.save("Victoria", "Gym", new Outfit(saved));
 
         SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "Gym", fit);
 
@@ -150,8 +150,8 @@ public class SaveOutfitInteractorTest {
 
     @Test
     void sameNameDiffUserTest() {
-        // Sufia is her own user and her outfit should not interrupt Victoria
-        savedOutfit.save("Sufia", "Gym", new Outfit(fit));
+        // Sufia is her own user and her outfit name should not interrupt Victoria's outfit name
+        savedOutfit.save("Sufia", "Gym", new Outfit(new ArrayList<>()));
 
         SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "Gym", fit);
 
@@ -160,5 +160,16 @@ public class SaveOutfitInteractorTest {
         assertNull(recorder.fail);
         assertNotNull(recorder.success);
         assertTrue(savedOutfit.existsByName("Victoria", "Gym"));
+    }
+
+    @Test
+    void itemNotFoundTest() {
+        //Item is not in inventory
+        SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "Lost", List.of("Dance"));
+
+        interactor.execute(inputData);
+
+        assertNull(recorder.success);
+        assertEquals("Sorry! One of the items could not be found.", recorder.fail);
     }
 }

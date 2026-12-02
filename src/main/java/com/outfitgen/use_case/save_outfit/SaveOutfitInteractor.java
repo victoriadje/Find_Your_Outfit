@@ -3,6 +3,7 @@ package com.outfitgen.use_case.save_outfit;
 import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Outfit;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -45,14 +46,24 @@ public class SaveOutfitInteractor implements SaveOutfitInputBoundary {
             return;
         }
         // No items saved to create an outfit
-        if (inputData.getItems() == null || inputData.getItems().isEmpty()) {
+        if (inputData.getItemIds() == null || inputData.getItemIds().isEmpty()) {
             presenter.prepareFailView("The outfit is empty.");
             return;
         }
+
         // Outfit does not have either a top or bottom, needs at least one of each item unless it's a dress
         // Only dress can require no top and bottom
-        boolean hasDress = hasType(inputData.getItems(), "Dress");
-        boolean hasTopBottom = hasType(inputData.getItems(), "top") && hasType(inputData.getItems(), "bottom");
+        List<ClothingItems> items = new ArrayList<>();
+        for (String id: inputData.getItemIds()) {
+            ClothingItems item = savedOutfit.getItemById(id);
+            if (item == null) {
+                presenter.prepareFailView("Sorry! One of the items could not be found.");
+                return;
+            }
+            items.add(item);
+        }
+        boolean hasDress = hasType(items, "Dress");
+        boolean hasTopBottom = hasType(items, "top") && hasType(items, "bottom");
         if (!hasTopBottom && !hasDress) {
             presenter.prepareFailView("An outfit needs to have at least a top and a bottom, or be a dress.");
             return;
@@ -63,8 +74,8 @@ public class SaveOutfitInteractor implements SaveOutfitInputBoundary {
             return;
         }
 
-        Outfit outfit = new Outfit(inputData.getItems());
+        Outfit outfit = new Outfit(items);
         savedOutfit.save(inputData.getUsername(), inputData.getOutfitName(), outfit);
-        presenter.prepareSuccessView(new SaveOutfitOutputData(inputData.getOutfitName(), outfit));
+        presenter.prepareSuccessView(new SaveOutfitOutputData(inputData.getOutfitName(), outfit.getTotalCost()));
     }
 }

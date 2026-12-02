@@ -1,5 +1,6 @@
 package com.outfitgen.data_access;
 
+import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Outfit;
 import com.outfitgen.use_case.save_outfit.SaveOutfitDataAccessInterface;
 
@@ -11,6 +12,7 @@ import java.util.Map;
  */
 public class InMemorySavedOutfitDataAccessObject implements SaveOutfitDataAccessInterface {
     private final Map<String, Map<String, Outfit>> outfitsByUser = new HashMap<>();
+    private final Map<String, ClothingItems> items = new HashMap<>();
 
     @Override
     public boolean existsByName(String username, String outfitName) {
@@ -28,5 +30,16 @@ public class InMemorySavedOutfitDataAccessObject implements SaveOutfitDataAccess
             return null;
         }
         return outfitsByUser.get(username).get(outfitName);
+    }
+
+    // When testing items can be put in the fake inventory
+    public void addItem(ClothingItems item) {
+        items.put(item.getId(), item);
+    }
+
+    // Finds an item by its id, returns null if it isn't there
+    @Override
+    public ClothingItems getItemById(String id) {
+        return items.get(id);
     }
 }

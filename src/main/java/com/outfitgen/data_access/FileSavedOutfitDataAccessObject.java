@@ -24,6 +24,7 @@ import java.util.Map;
 public class FileSavedOutfitDataAccessObject implements SaveOutfitDataAccessInterface {
     private static final String HEADER = "username,outfitName,itemIds";
     private final File csvFile;
+    private final BrowseInventoryDataAccessInterface inventory;
     private final Map<String, Map<String, Outfit>> outfitsByUser = new LinkedHashMap<>();
 
     /**
@@ -31,8 +32,9 @@ public class FileSavedOutfitDataAccessObject implements SaveOutfitDataAccessInte
      * @param csvPath the file to save to
      * @param inventory used to turn saved item ids back into clothing items
      */
-    public FileSavedOutfitDataAccessObject(String csvPath, BrowseInventoryDataAccessInterface inventory) {
+    public FileSavedOutfitDataAccessObject(String csvPath, BrowseInventoryDataAccessInterface inventory, BrowseInventoryDataAccessInterface inventory1) {
         csvFile = new File(csvPath);
+        this.inventory = inventory1;
 
         if (csvFile.length() == 0) {
             writeFile();
@@ -101,5 +103,15 @@ public class FileSavedOutfitDataAccessObject implements SaveOutfitDataAccessInte
         outfitsByUser.putIfAbsent(username, new LinkedHashMap<>());
         outfitsByUser.get(username).put(outfitName, outfit);
         writeFile(); // saved to the file right away, so nothing is lost on log out
+    }
+
+    @Override
+    public ClothingItems getItemById(String id) {
+        for (ClothingItems item : inventory.getAllItems()) {
+            if (item.getId().equals(id)) {
+                return item;
+            }
+        }
+        return null;
     }
 }

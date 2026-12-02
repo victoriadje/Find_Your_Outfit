@@ -1,7 +1,5 @@
 package com.outfitgen.use_case.save_outfit;
 
-import com.outfitgen.entity.ClothingItems;
-
 import java.util.List;
 
 /**
@@ -10,12 +8,12 @@ import java.util.List;
 public class SaveOutfitInputData {
     private final String username;
     private final String outfitName;
-    private final List<ClothingItems> items;
+    private final List<String> itemIds;
 
-    public SaveOutfitInputData(String username, String outfitName, List<ClothingItems> items) {
+    public SaveOutfitInputData(String username, String outfitName, List<String> itemIds) {
         this.username = username;
         this.outfitName = outfitName;
-        this.items = items;
+        this.itemIds = itemIds;
     }
 
     public String getUsername(){
@@ -26,7 +24,7 @@ public class SaveOutfitInputData {
         return outfitName;
     }
 
-    public List<ClothingItems> getItems() {
-        return items;
+    public List<String> getItemIds() {
+        return itemIds;
     }
 }
