@@ -1,8 +1,8 @@
 package com.outfitgen.data_access;
 
 import com.outfitgen.entity.WeatherData;
-
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -17,6 +17,8 @@ public class WeatherDataAccessObjectTest {
     }
 
     @Test
+    @Tag("integration")
+
     void successTest() {
 
         WeatherData weather = weatherDAO.getWeather("Toronto");
@@ -40,6 +42,7 @@ public class WeatherDataAccessObjectTest {
     }
 
     @Test
+    @Tag("integration")
     void invalidLocationTest() {
 
         assertThrows(
@@ -49,6 +52,7 @@ public class WeatherDataAccessObjectTest {
     }
 
     @Test
+    @Tag("integration")
     void emptyLocationTest() {
 
         assertThrows(
@@ -58,6 +62,7 @@ public class WeatherDataAccessObjectTest {
     }
 
     @Test
+    @Tag("integration")
     void blankLocationTest() {
 
         assertThrows(
@@ -76,6 +81,7 @@ public class WeatherDataAccessObjectTest {
     }
 
     @Test
+    @Tag("integration")
     void locationWithSpacesTest() {
 
         WeatherData weather = weatherDAO.getWeather("Sao Paulo");
