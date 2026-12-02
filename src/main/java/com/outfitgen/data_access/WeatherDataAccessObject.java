@@ -22,7 +22,7 @@ public class WeatherDataAccessObject implements WeatherDataAccessInterface {
 
     public WeatherDataAccessObject() {
         this.client = HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(10))
+                .connectTimeout(Duration.ofSeconds(30))
                 .build();
     }
 
