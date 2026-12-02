@@ -1,0 +1,12 @@
+package com.outfitgen.interface_adapter.browse_inventory;
+
+import com.outfitgen.interface_adapter.recommend_outfit.ViewModel;
+
+public class BrowseInventoryViewModel extends ViewModel<BrowseInventoryState> {
+    public static final String VIEW_NAME = "Browse Inventory";
+
+    public BrowseInventoryViewModel() {
+        super(VIEW_NAME);
+        setState(new BrowseInventoryState());
+    }
+}
