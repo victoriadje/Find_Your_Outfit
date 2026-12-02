@@ -39,7 +39,7 @@ public class RecommendOutfitState {
     public Double getTotalCost() {
         return cost;
     }
-    public void setTotalCost(Double budget) {
+    public void setTotalCost(Double cost) {
         this.cost = cost;
     }
 

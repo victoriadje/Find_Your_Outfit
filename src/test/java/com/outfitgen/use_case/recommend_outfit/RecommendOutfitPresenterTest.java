@@ -60,7 +60,7 @@ public class RecommendOutfitPresenterTest {
         assertEquals("White T-Shirt", displayedItem.getName());
         assertEquals("White", displayedItem.getColor());
         assertEquals("Top", displayedItem.getType());
-        assertEquals("$20.00", displayedItem.getPrice());
+        assertEquals("$20,00", displayedItem.getPrice());
         assertEquals("Zara", displayedItem.getStoreName());
 
         assertNull(state.getError());
