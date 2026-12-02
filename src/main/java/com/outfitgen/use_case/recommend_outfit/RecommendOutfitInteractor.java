@@ -34,7 +34,7 @@ public class RecommendOutfitInteractor implements RecommendOutfitInputBoundary {
                 && (!Double.isFinite(budget) || budget < 0)) {
 
             presenter.prepareFailView(
-                    "Budget must be a valid non-negative number"
+                    "Budget cannot be negative"
             );
             return;
         }
