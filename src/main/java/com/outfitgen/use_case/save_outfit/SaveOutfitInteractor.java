@@ -49,9 +49,12 @@ public class SaveOutfitInteractor implements SaveOutfitInputBoundary {
             presenter.prepareFailView("The outfit is empty.");
             return;
         }
-        // Outfit does not have either a top or bottom, needs at least one of each item
-        if (!hasType(inputData.getItems(), "top") || !hasType(inputData.getItems(), "bottom")) {
-            presenter.prepareFailView("An outfit needs to have at least a top and a bottom.");
+        // Outfit does not have either a top or bottom, needs at least one of each item unless it's a dress
+        // Only dress can require no top and bottom
+        boolean hasDress = hasType(inputData.getItems(), "Dress");
+        boolean hasTopBottom = hasType(inputData.getItems(), "top") && hasType(inputData.getItems(), "bottom");
+        if (!hasTopBottom && !hasDress) {
+            presenter.prepareFailView("An outfit needs to have at least a top and a bottom, or be a dress.");
             return;
         }
         // 2 Outfits can't have the same name

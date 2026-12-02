@@ -36,7 +36,10 @@ public class BrowseInventoryInteractorTest {
     }
 
     private static ClothingItems item(String id, String type, String style, double price) {
-        return new ClothingItems(id, id + " name", type, style, "Black", price, -10, 30, "Store", "link", "image");
+        return new ClothingItems(id, id + " name", type, style, "Black", price, -10,
+                30, "Store", "link", "image", "Women",
+                java.util.List.of("Neutral"), false, false, false, true,
+                "Base");
     }
 
     private FakeInventory inventory;

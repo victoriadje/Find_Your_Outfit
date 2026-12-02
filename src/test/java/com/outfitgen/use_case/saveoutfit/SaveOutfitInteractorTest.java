@@ -34,7 +34,10 @@ public class SaveOutfitInteractorTest {
     }
 
     private static ClothingItems item(String id, String type, double price) {
-        return new ClothingItems(id, id + " name", type, "Casual", "Black", price,-10, 30, "Store", "link", "image");
+        return new ClothingItems(id, id + " name", type, "Casual", "Black", price,-10,
+                30, "Store", "link", "image", "Women",
+                java.util.List.of("Neutral"), false, false, false, true,
+                "Base");
     }
 
     private InMemorySavedOutfitDataAccessObject savedOutfit;
@@ -115,7 +118,21 @@ public class SaveOutfitInteractorTest {
         interactor.execute(inputData);
 
         assertNull(recorder.success);
-        assertEquals("An outfit needs to have at least a top and a bottom.", recorder.fail);
+        assertEquals("An outfit needs to have at least a top and a bottom, or be a dress.", recorder.fail);
+    }
+
+    @Test
+    void dressTest() {
+        //Creating an outfit that only holds a dress
+        List<ClothingItems> dress = new ArrayList<>();
+        dress.add(item("D1", "Dress", 60));
+
+        SaveOutfitInputData inputData = new SaveOutfitInputData("Sufia", "Party", dress);
+
+        interactor.execute(inputData);
+
+        assertNull(recorder.fail);
+        assertNotNull(recorder.success);
     }
 
     @Test
