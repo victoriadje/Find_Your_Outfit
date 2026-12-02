@@ -107,14 +107,17 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
         outfitPanel.setBorder(BorderFactory.createEtchedBorder());
         this.add(outfitScrollPane, BorderLayout.CENTER);
 
-        add(totalCostLabel, BorderLayout.SOUTH);
+        JPanel bottomPanel = new JPanel(new BorderLayout());
 
+        bottomPanel.add(totalCostLabel, BorderLayout.WEST);
+        bottomPanel.add(logoutPanel, BorderLayout.EAST);
+
+        add(bottomPanel, BorderLayout.SOUTH);
 
         generateButton.addActionListener(event -> {
             recommendOutfit();
         });
 
-        add(logoutPanel);
 
     }
 
@@ -220,15 +223,16 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
         JLabel imageLabel = new JLabel("Loading image...", SwingConstants.CENTER);
 
         imageLabel.setPreferredSize(new Dimension(180, 180));
+
         JPanel informationPanel = new JPanel();
+
         informationPanel.setLayout(new BoxLayout(informationPanel, BoxLayout.X_AXIS));
 
-        panel.add(new JLabel(item.getName()));
-
-        panel.add(new JLabel("Type: " + item.getType()));
-        panel.add(new JLabel("Colour: " + item.getColor()));
-        panel.add(new JLabel("Price: " +item.getPrice()));
-        panel.add(new JLabel(("Store: " + item.getStoreName())));
+        informationPanel.add(new JLabel(item.getName()));
+        informationPanel.add(new JLabel("Type: " + item.getType()));
+        informationPanel.add(new JLabel("Colour: " + item.getColor()));
+        informationPanel.add(new JLabel("Price: " +item.getPrice()));
+        informationPanel.add(new JLabel(("Store: " + item.getStoreName())));
 
         panel.add(imageLabel, BorderLayout.CENTER);
         panel.add(informationPanel, BorderLayout.SOUTH);
