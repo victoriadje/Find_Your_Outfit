@@ -1,8 +1,5 @@
 package com.outfitgen.use_case.recommend_outfit;
 
-import com.outfitgen.entity.Outfit;
-import com.outfitgen.entity.WeatherData;
-
 import java.util.List;
 
 /**
@@ -11,26 +8,47 @@ import java.util.List;
 
 public class RecommendOutfitOutputData {
 
-    private final List<Outfit> recommendedOutfit;
-//    private final String location;
-//    private final double temperature;
-//
-    private final WeatherData weatherData;
-
-    public RecommendOutfitOutputData(List<Outfit> recommendedOutfit, WeatherData weatherData) {
-        this.recommendedOutfit = recommendedOutfit;
-        this.weatherData = weatherData;
+    private final List<ClothingItemOutputData> items;
+    private final double totalCost;
+    private final String location;
+    private final double temperature;
+    private final double apparentTemperature;
+    private final String weatherCondition;
+    public RecommendOutfitOutputData(List<ClothingItemOutputData> items,
+                                     double totalCost,
+                                     String location,
+                                     double temperature,
+                                     double apparentTemperature,
+                                     String weatherCondition) {
+        this.items = items;
+        this.totalCost = totalCost;
+        this.location = location;
+        this.temperature = temperature;
+        this.apparentTemperature = apparentTemperature;
+        this.weatherCondition = weatherCondition;
     }
 
-    public List<Outfit> getOutfit() {
-        return recommendedOutfit;
+    public List<ClothingItemOutputData> getClothingItems() {
+        return items;
     }
 
-    public WeatherData getWeatherData() {
-        return weatherData;
+    public double getTotalCost() {
+        return totalCost;
+    }
+
+    public String getLocation() {
+        return location;
     }
 
     public double getTemperature() {
-        return weatherData.getTemperature();
+        return temperature;
+    }
+
+    public double getApparentTemperature() {
+        return apparentTemperature;
+    }
+
+    public String getWeatherCondition() {
+        return weatherCondition;
     }
 }

@@ -9,7 +9,7 @@ public class WeatherData {
     private final double rain;
     private final double snowfall;
 
-    public WeatherData(String location, double temperature, double apparentTemperature, String weatherCondition, double windSpeed, double rain, double snowfall) {
+    public WeatherData(String location, double temperature, double apparentTemperature, double rain, double snowfall, double windSpeed, String weatherCondition) {
         this.location = location;
         this.temperature = temperature;
         this.apparentTemperature = apparentTemperature;
@@ -44,5 +44,25 @@ public class WeatherData {
 
     public double getSnowfall() {
         return snowfall;
+    }
+
+    public boolean isRaining() {
+        return rain > 0;
+    }
+
+    public boolean isSnowing() {
+        return snowfall > 0;
+    }
+
+    public  boolean isWindy() {
+        return windSpeed >= 30;
+    }
+
+    public boolean isCold() {
+        return apparentTemperature <= 5;
+    }
+
+    public boolean isHot() {
+        return apparentTemperature >= 30;
     }
 }
