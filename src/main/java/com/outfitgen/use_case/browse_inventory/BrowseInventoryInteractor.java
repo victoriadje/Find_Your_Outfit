@@ -24,9 +24,9 @@ public class BrowseInventoryInteractor implements BrowseInventoryInputBoundary {
 
     @Override
     public void execute(BrowseInventoryInputData input) {
-        final Double maxPrice = input.getMaxPrice(); //code can't accidentally change the maxPrice value
+        final Double maxPrice = input.getMaxPrice(); //code can't accidentally change the maxPrice value so it's final
 
-        // maxPrice is not null and <0
+        // User put in a negative value
         if (maxPrice != null && maxPrice < 0) {
             presenter.prepareFailView("Max price cannot be negative!");
             return;

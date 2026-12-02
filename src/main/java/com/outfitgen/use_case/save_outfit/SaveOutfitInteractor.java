@@ -17,7 +17,7 @@ public class SaveOutfitInteractor implements SaveOutfitInputBoundary {
         this.presenter = presenter;
     }
 
-    // Helper function: Checks if items in outfit has atleast on item of each type
+    // Helper function: Checks if items in outfit has at least on item of each type
     private boolean hasType(List<ClothingItems> items, String type) {
         for (ClothingItems item : items) {
             if (item.getType().equalsIgnoreCase(type)){
@@ -29,26 +29,32 @@ public class SaveOutfitInteractor implements SaveOutfitInputBoundary {
 
     @Override
     public void execute(SaveOutfitInputData inputData) {
+        // User is not logged into the code
         if (inputData.getUsername() == null || inputData.getUsername().isBlank()) {
             presenter.prepareFailView("Please log in to save an outfit.");
             return;
         }
+        // Left naming the outfit blank
         if (inputData.getOutfitName() == null || inputData.getOutfitName().isBlank()) {
             presenter.prepareFailView("Please give your beautiful outfit a name.");
             return;
         }
+        // No commas allowed when naming the outfit, style choice
         if (inputData.getOutfitName().contains(",")) {
             presenter.prepareFailView("Sorry! Outfit names cannot contain commas.");
             return;
         }
+        // No items saved to create an outfit
         if (inputData.getItems() == null || inputData.getItems().isEmpty()) {
             presenter.prepareFailView("The outfit is empty.");
             return;
         }
-        if (!hasType(inputData.getItems(), "Top") || !hasType(inputData.getItems(), "bottom")) {
+        // Outfit does not have either a top or bottom, needs at least one of each item
+        if (!hasType(inputData.getItems(), "top") || !hasType(inputData.getItems(), "bottom")) {
             presenter.prepareFailView("An outfit needs to have at least a top and a bottom.");
             return;
         }
+        // 2 Outfits can't have the same name
         if (savedOutfit.existsByName(inputData.getUsername(), inputData.getOutfitName())) {
             presenter.prepareFailView("You have previously saved an outfit with this name.");
             return;
