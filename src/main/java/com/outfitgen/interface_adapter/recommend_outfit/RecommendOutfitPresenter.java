@@ -6,6 +6,7 @@ import com.outfitgen.use_case.recommend_outfit.RecommendOutfitOutputData;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class RecommendOutfitPresenter implements RecommendOutfitOutputBoundary {
 
@@ -26,7 +27,8 @@ public class RecommendOutfitPresenter implements RecommendOutfitOutputBoundary {
                     item.getName(),
                     item.getType(),
                     item.getColor(),
-                    String.format("$%.2f", item.getPrice()),
+                    //Have to include this, else I would have decimals separated by commas as thats the convention in south america
+                    String.format(Locale.CANADA, "$%.2f", item.getPrice()),
                     item.getStoreName(),
                     item.getItemLink(),
                     item.getImageLink()));
