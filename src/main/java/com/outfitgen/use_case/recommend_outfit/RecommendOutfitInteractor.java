@@ -187,10 +187,10 @@ public class RecommendOutfitInteractor implements RecommendOutfitInputBoundary {
     }
 
     private RecommendOutfitOutputData createOutputData(Outfit outfit, WeatherData weather) {
-        List<ClothingItemOutputData> outputItems = new ArrayList<>();
+        List<ClothingItemDataTransferObject> outputItems = new ArrayList<>();
 
         for (ClothingItems item : outfit.getItems()) {
-            outputItems.add(new ClothingItemOutputData(
+            outputItems.add(new ClothingItemDataTransferObject(
                     item.getId(),
                     item.getName(),
                     item.getType(),

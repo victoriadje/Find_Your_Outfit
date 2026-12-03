@@ -1,6 +1,6 @@
 package com.outfitgen.interface_adapter.recommend_outfit;
 
-import com.outfitgen.use_case.recommend_outfit.ClothingItemOutputData;
+import com.outfitgen.use_case.recommend_outfit.ClothingItemDataTransferObject;
 import com.outfitgen.use_case.recommend_outfit.RecommendOutfitOutputBoundary;
 import com.outfitgen.use_case.recommend_outfit.RecommendOutfitOutputData;
 
@@ -20,10 +20,10 @@ public class RecommendOutfitPresenter implements RecommendOutfitOutputBoundary {
 
         RecommendOutfitState state = viewModel.getState();
 
-        List<ClothingItemViewData> displayItems = new ArrayList<>();
+        List<ItemDisplayData> displayItems = new ArrayList<>();
 
-        for(ClothingItemOutputData item: outputData.getClothingItems()) {
-            displayItems.add(new ClothingItemViewData(item.getId(),
+        for(ClothingItemDataTransferObject item: outputData.getClothingItems()) {
+            displayItems.add(new ItemDisplayData(item.getId(),
                     item.getName(),
                     item.getType(),
                     item.getColor(),

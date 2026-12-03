@@ -407,7 +407,7 @@ public class RecommendOutfitInteractorTest {
 
         assertFalse(recorder.success.getClothingItems().isEmpty());
 
-        for (ClothingItemOutputData outputItem
+        for (ClothingItemDataTransferObject outputItem
                 : recorder.success.getClothingItems()) {
 
             ClothingItems item =

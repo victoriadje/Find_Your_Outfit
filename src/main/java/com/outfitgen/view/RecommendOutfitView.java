@@ -1,7 +1,7 @@
 package com.outfitgen.view;
 
 import com.outfitgen.interface_adapter.logout.LogoutController;
-import com.outfitgen.interface_adapter.recommend_outfit.ClothingItemViewData;
+import com.outfitgen.interface_adapter.recommend_outfit.ItemDisplayData;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitController;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitState;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitViewModel;
@@ -24,15 +24,15 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
     private LogoutController logoutController;
 
     //Styles are going to be "pre chosen", they have options, rather than letting users write it out
-    private final JComboBox<String> styleInput = new JComboBox<>(new String[]{ "N/A", "Casual", "Formal", "Sporty", "Streetwear"});
+    private final JComboBox<String> styleInput = new JComboBox<>(new String[]{"N/A", "Casual", "Formal", "Sporty", "Streetwear"});
 
     private final JTextField budgetInput = new JTextField(20);
 
     private final JTextField locationInput = new JTextField(20);
 
-    private final JComboBox<String>  genderInput = new JComboBox<>(new String[]{ "Any", "Women", "Men", "Unisex"});
+    private final JComboBox<String> genderInput = new JComboBox<>(new String[]{"Any", "Women", "Men", "Unisex"});
 
-    private final JComboBox<String> paletteInput = new JComboBox<>(new String[]{ "Any", "Neutral", "Earthy",
+    private final JComboBox<String> paletteInput = new JComboBox<>(new String[]{"Any", "Neutral", "Earthy",
             "Pastel", "Monochrome", "Cool", "Warm", "Vibrant"});
 
     private final JLabel weatherLabel = new JLabel();
@@ -52,7 +52,7 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
 
         viewModel.addPropertyChangeListener(this);
 
-        setLayout(new BorderLayout(10,10));
+        setLayout(new BorderLayout(10, 10));
 
         JLabel titleLabel = new JLabel("Find Your Outfit");
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
@@ -68,7 +68,7 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
         add(subtitleLabel);
         add(Box.createVerticalStrut(20));
 
-        JPanel inputPanel = new JPanel(new GridLayout(0,2,10,10));
+        JPanel inputPanel = new JPanel(new GridLayout(0, 2, 10, 10));
 
         inputPanel.add(new JLabel("Preferred Style:"));
         inputPanel.add(styleInput);
@@ -127,9 +127,9 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
 
     public void recommendOutfit() {
         Double budget;
-        try{
+        try {
             budget = budgetInput.getText().isEmpty() ? null : Double.parseDouble(budgetInput.getText());
-        } catch (NumberFormatException e){
+        } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "Please enter a valid budget");
             return;
         }
@@ -149,11 +149,12 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
                 controller.execute(style, budget, location, gender, palette);
                 return null;
             }
+
             @Override
             protected void done() {
                 generateButton.setEnabled(true);
 
-                try{
+                try {
                     get();
                 } catch (Exception e) {
                     Throwable cause = e.getCause() != null
@@ -175,34 +176,33 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
     }
 
 
-
     @Override
     public void propertyChange(PropertyChangeEvent event) {
 
-        SwingUtilities.invokeLater(()->{
-            RecommendOutfitState state =  viewModel.getState();
+        SwingUtilities.invokeLater(() -> {
+            RecommendOutfitState state = viewModel.getState();
 
             outfitPanel.removeAll();
 
-            if(state.getError() !=null){
+            if (state.getError() != null) {
 
-                JOptionPane.showMessageDialog(this,state.getError());
+                JOptionPane.showMessageDialog(this, state.getError());
                 outfitPanel.revalidate();
                 outfitPanel.repaint();
 
                 return;
             }
-            weatherLabel.setText(state.getLocation()+ " | "
-                + state.getTemperature() + " | Feels like: "
-                + state.getApparentTemperature() + " | "
-                +state.getWeatherCondition());
+            weatherLabel.setText(state.getLocation() + " | "
+                    + state.getTemperature() + " | Feels like: "
+                    + state.getApparentTemperature() + " | "
+                    + state.getWeatherCondition());
 
-            totalCostLabel.setText("Total cost: "+ state.getTotalCost());
+            totalCostLabel.setText("Total cost: " + state.getTotalCost());
 
 
             System.out.println("View received items: " + state.getItems().size());
 
-            for(ClothingItemViewData item : state.getItems()) {
+            for (ItemDisplayData item : state.getItems()) {
                 outfitPanel.add(createItemPanel(item));
             }
 
@@ -212,13 +212,13 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
 
     }
 
-    private JPanel createItemPanel(ClothingItemViewData item){
-        JPanel panel = new JPanel(new BorderLayout(5,5));
+    private JPanel createItemPanel(ItemDisplayData item) {
+        JPanel panel = new JPanel(new BorderLayout(5, 5));
 
         panel.setBorder(BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(Color.LIGHT_GRAY),
-                        BorderFactory.createEmptyBorder(10, 10, 10, 10)
-                ));
+                BorderFactory.createLineBorder(Color.LIGHT_GRAY),
+                BorderFactory.createEmptyBorder(10, 10, 10, 10)
+        ));
 
         JLabel imageLabel = new JLabel("Loading image...", SwingConstants.CENTER);
 
@@ -231,7 +231,7 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
         informationPanel.add(new JLabel(item.getName()));
         informationPanel.add(new JLabel("Type: " + item.getType()));
         informationPanel.add(new JLabel("Colour: " + item.getColor()));
-        informationPanel.add(new JLabel("Price: " +item.getPrice()));
+        informationPanel.add(new JLabel("Price: " + item.getPrice()));
         informationPanel.add(new JLabel(("Store: " + item.getStoreName())));
 
         panel.add(imageLabel, BorderLayout.CENTER);
@@ -241,7 +241,7 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
         return panel;
     }
 
-    private void loadImage(String imageLink, JLabel imageLabel){
+    private void loadImage(String imageLink, JLabel imageLabel) {
 
         if (imageLink == null || imageLink.isBlank()) {
             imageLabel.setText("Image unavailable");
@@ -270,12 +270,13 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
 
                 return new ImageIcon(resizedImage);
             }
+
             @Override
             protected void done() {
                 try {
                     ImageIcon icon = get();
 
-                    if(icon != null){
+                    if (icon != null) {
                         imageLabel.setIcon(icon);
                         imageLabel.setText("");
                     } else {
@@ -287,35 +288,4 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
             }
         }.execute();
     }
-
-//
-//    private void displayRecommendedOutfits(RecommendOutfitState state) {
-//        StringBuilder recommendedResults = new StringBuilder();
-//        int outfitNumber = 0;
-//        if (state.getRecommendedOutfits() == null || state.getRecommendedOutfits().isEmpty()) {
-//            recommendedResults.append("No Outfit Found");
-//
-//        }
-//        for (Outfit outfit : state.getRecommendedOutfits()) {
-//            outfitNumber++;
-//            recommendedResults.append("Outfit ");
-//            recommendedResults.append(outfitNumber);
-//            recommendedResults.append("\n");
-//
-//            for(var item : outfit.getItems()) {
-//                recommendedResults.append(item.getName());
-//                recommendedResults.append("-- $");
-//                recommendedResults.append(item.getPrice());
-//                recommendedResults.append("\n");
-//            }
-//            recommendedResults.append("Total Price: $");
-//            recommendedResults.append(outfit.getTotalCost());
-//            //recommendedResults.append(outfit);
-//            recommendedResults.append("\n\n");
-//        }
-//
-//        outfitResults.setText(recommendedResults.toString());
-//        outfitResults.setCaretPosition(0);
-//    }
-
 }

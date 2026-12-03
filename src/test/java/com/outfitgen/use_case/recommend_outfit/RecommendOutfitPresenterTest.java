@@ -1,6 +1,6 @@
 package com.outfitgen.use_case.recommend_outfit;
 
-import com.outfitgen.interface_adapter.recommend_outfit.ClothingItemViewData;
+import com.outfitgen.interface_adapter.recommend_outfit.ItemDisplayData;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitPresenter;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitState;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitViewModel;
@@ -24,7 +24,7 @@ public class RecommendOutfitPresenterTest {
 
     @Test
     void testPrepareSuccessView() {
-        ClothingItemOutputData item = new ClothingItemOutputData(
+        ClothingItemDataTransferObject item = new ClothingItemDataTransferObject(
                 "1000",
                 "White T-Shirt",
                 "Top",
@@ -55,7 +55,7 @@ public class RecommendOutfitPresenterTest {
         assertEquals("Hot", state.getWeatherCondition());
         assertEquals(20.00, state.getTotalCost());
 
-        ClothingItemViewData displayedItem =state.getItems().get(0);
+        ItemDisplayData displayedItem =state.getItems().get(0);
         assertEquals("1000", displayedItem.getId());
         assertEquals("White T-Shirt", displayedItem.getName());
         assertEquals("White", displayedItem.getColor());

@@ -8,13 +8,13 @@ import java.util.List;
 
 public class RecommendOutfitOutputData {
 
-    private final List<ClothingItemOutputData> items;
+    private final List<ClothingItemDataTransferObject> items;
     private final double totalCost;
     private final String location;
     private final double temperature;
     private final double apparentTemperature;
     private final String weatherCondition;
-    public RecommendOutfitOutputData(List<ClothingItemOutputData> items,
+    public RecommendOutfitOutputData(List<ClothingItemDataTransferObject> items,
                                      double totalCost,
                                      String location,
                                      double temperature,
@@ -28,7 +28,7 @@ public class RecommendOutfitOutputData {
         this.weatherCondition = weatherCondition;
     }
 
-    public List<ClothingItemOutputData> getClothingItems() {
+    public List<ClothingItemDataTransferObject> getClothingItems() {
         return items;
     }
 

@@ -5,7 +5,7 @@ import java.util.List;
 
 public class RecommendOutfitState {
 
-    private List<ClothingItemViewData> items = new ArrayList<>();
+    private List<ItemDisplayData> items = new ArrayList<>();
 
     private String location = "";
     private String style = "";
@@ -15,10 +15,10 @@ public class RecommendOutfitState {
     private String weatherCondition;
     private String error = null;
 
-    public List<ClothingItemViewData> getItems() {
+    public List<ItemDisplayData> getItems() {
         return items;
     }
-    public void setItems(List<ClothingItemViewData> items) {
+    public void setItems(List<ItemDisplayData> items) {
         this.items = List.copyOf(items);
     }
 
