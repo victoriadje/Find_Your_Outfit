@@ -14,7 +14,7 @@ public class Outfit {
     //private final String id;
     private final List<ClothingItems> items;
 
-    public Outfit( List<ClothingItems> items) {
+    public Outfit(List<ClothingItems> items) {
         //this.id = id;
         this.items = items;
     }
