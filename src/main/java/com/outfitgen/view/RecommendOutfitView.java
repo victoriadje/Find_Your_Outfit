@@ -1,6 +1,7 @@
 package com.outfitgen.view;
 
 import com.outfitgen.interface_adapter.ViewManagerModel;
+import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModel;
 import com.outfitgen.interface_adapter.logout.LogoutController;
 import com.outfitgen.interface_adapter.recommend_outfit.ClothingItemViewData;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitController;
@@ -25,6 +26,8 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
     private LogoutController logoutController;
     // Added to allow the Browse Inventory button to switch screens
     private ViewManagerModel viewManagerModel;
+    // Autosave the picked items from the Browse Inventory screen when logging out
+    private BrowseInventoryViewModel browseInventoryViewModel;
 
     //Styles are going to be "pre chosen", they have options, rather than letting users write it out
     private final JComboBox<String> styleInput = new JComboBox<>(new String[]{ "N/A", "Casual", "Formal", "Sporty", "Streetwear"});
@@ -109,7 +112,7 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
         });
 
         logOutButton.addActionListener(event -> {
-            logoutController.execute();
+            logoutController.execute(browseInventoryViewModel.getState().getSelectedItemIds());
         });
 
         add(topPanel, BorderLayout.NORTH);
@@ -138,6 +141,11 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
     // Lets Browse Inventory button switch screens
     public void setViewManagerModel(ViewManagerModel viewManagerModel) {
         this.viewManagerModel = viewManagerModel;
+    }
+
+    // Log out button read the Browse screen's picked items so they can be autosaved
+    public void setBrowseInventoryViewModel(BrowseInventoryViewModel browseInventoryViewModel) {
+        this.browseInventoryViewModel = browseInventoryViewModel;
     }
 
     public void recommendOutfit() {
