@@ -1,6 +1,6 @@
 package com.outfitgen.interface_adapter.browse_inventory;
 
-public class BrowseInventoryItemViewData {
+public class BrowseInventoryDisplayItem {
     private final String id;
     private final String name;
     private final String type;
@@ -9,7 +9,7 @@ public class BrowseInventoryItemViewData {
     private final String storeName;
     private final String imageLink;
 
-    public BrowseInventoryItemViewData(String id, String name, String type, String style, String price, String storeName, String imageLink) {
+    public BrowseInventoryDisplayItem(String id, String name, String type, String style, String price, String storeName, String imageLink) {
         this.id = id;
         this.name = name;
         this.type = type;

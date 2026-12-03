@@ -7,8 +7,8 @@ import java.util.List;
  * Holds everything Browse Inventory screen needs to remember
  */
 public class BrowseInventoryState {
-    private List<BrowseInventoryItemViewData> items = new ArrayList<>();
-    private List<BrowseInventoryItemViewData> selectedItems = new ArrayList<>();
+    private List<BrowseInventoryDisplayItem> items = new ArrayList<>();
+    private List<BrowseInventoryDisplayItem> selectedItems = new ArrayList<>();
     private String message = "";
     private String error = "";
 
@@ -16,7 +16,7 @@ public class BrowseInventoryState {
      * Gets the list of items that matched the user's filters.
      * @return list of items to show on screen
      */
-    public List<BrowseInventoryItemViewData> getItems() {
+    public List<BrowseInventoryDisplayItem> getItems() {
         return items;
     }
 
@@ -25,7 +25,7 @@ public class BrowseInventoryState {
      * Makes a copy of the given list and stores it in this class's list.
      * @param items the new list of items to show
      */
-    public void setItems(List<BrowseInventoryItemViewData> items) {
+    public void setItems(List<BrowseInventoryDisplayItem> items) {
         this.items = new ArrayList<>(items);
     }
 
@@ -33,7 +33,7 @@ public class BrowseInventoryState {
      * Gets the items the user picked for their outfit.
      * @return the list of selected items
      */
-    public List<BrowseInventoryItemViewData> getSelectedItems() {
+    public List<BrowseInventoryDisplayItem> getSelectedItems() {
         return selectedItems;
     }
 
@@ -42,7 +42,7 @@ public class BrowseInventoryState {
      * Makes a copy of the given list and stores it in this class's list.
      * @param selectedItems the new list of selected items
      */
-    public void setSelectedItems(List<BrowseInventoryItemViewData> selectedItems) {
+    public void setSelectedItems(List<BrowseInventoryDisplayItem> selectedItems) {
         this.selectedItems = new ArrayList<>(selectedItems);
     }
 
