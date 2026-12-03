@@ -19,6 +19,7 @@ public class Main {
                     .addLoginUseCase()
                     .addLogoutUseCase()
                     .addRecommendOutfitUseCase()
+                    .addBrowseInventoryUseCase()
                     .build();
 
             application.pack();
