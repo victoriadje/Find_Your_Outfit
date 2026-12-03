@@ -100,7 +100,7 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
         JButton logOutButton = new JButton("Log out");
         JPanel logoutPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         logoutPanel.add(logOutButton);
-        // Added by Disha: Opens the Browse Inventory screen
+        // Browse Inventory Button: Opens the Browse Inventory screen
         JButton browseButton = new JButton("Browse Inventory");
         logoutPanel.add(browseButton);
         browseButton.addActionListener(event -> {
@@ -135,7 +135,7 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
         this.logoutController = logoutController;
     }
 
-    // ADded by Disha
+    // Browse Inventory button switch's screens
     public void setViewManagerModel(ViewManagerModel viewManagerModel) {
         this.viewManagerModel = viewManagerModel;
     }
