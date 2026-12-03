@@ -30,7 +30,7 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
     private final JButton searchButton = new JButton("Search");
 
     private final JPanel itemsPanel = new JPanel(new GridLayout(0, 2, 10, 10));
-    private final JLabel outfitLabel = new JLabel("My Outfit: (empty)");
+    private final JPanel outfitListPanel = new JPanel();
     private final JTextField outfitNameInput = new JTextField(15);
     private final JButton saveButton = new JButton("Save Outfit");
     private final JButton backButton = new JButton("Back");
@@ -45,11 +45,11 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
 
         setLayout(new BorderLayout(10, 10));
 
-        // Top: title and filters
-        JLabel titleLabel = new JLabel("Browse Inventory");
+        // Top: centered title, filters, then message (saved total / errors)
+        JLabel titleLabel = new JLabel("Browse Inventory", SwingConstants.CENTER);
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
 
-        JPanel filterPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JPanel filterPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         filterPanel.add(new JLabel("Type:"));
         filterPanel.add(typeInput);
         filterPanel.add(new JLabel("Style:"));
@@ -58,28 +58,33 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         filterPanel.add(maxPriceInput);
         filterPanel.add(searchButton);
 
-        JPanel topPanel = new JPanel();
-        topPanel.setLayout(new BoxLayout(topPanel, BoxLayout.Y_AXIS));
-        topPanel.add(titleLabel);
-        topPanel.add(filterPanel);
+        messageLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        messageLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
+
+        JPanel topPanel = new JPanel(new BorderLayout());
+        topPanel.add(titleLabel, BorderLayout.NORTH);
+        topPanel.add(filterPanel, BorderLayout.CENTER);
+        topPanel.add(messageLabel, BorderLayout.SOUTH);
         add(topPanel, BorderLayout.NORTH);
 
         // Middle: the items
         add(new JScrollPane(itemsPanel), BorderLayout.CENTER);
 
-        // Bottom: my outfit, name, save, back, message
-        JPanel savePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        savePanel.add(new JLabel("Outfit name:"));
-        savePanel.add(outfitNameInput);
-        savePanel.add(saveButton);
-        savePanel.add(backButton);
+        // Right side: My Outfit list
+        outfitListPanel.setLayout(new BoxLayout(outfitListPanel, BoxLayout.Y_AXIS));
+        JScrollPane outfitScroll = new JScrollPane(outfitListPanel);
+        outfitScroll.setBorder(BorderFactory.createTitledBorder("My Outfit"));
+        outfitScroll.setPreferredSize(new Dimension(220, 0));
+        add(outfitScroll, BorderLayout.EAST);
 
-        JPanel bottomPanel = new JPanel();
-        bottomPanel.setLayout(new BoxLayout(bottomPanel, BoxLayout.Y_AXIS));
-        bottomPanel.add(outfitLabel);
-        bottomPanel.add(savePanel);
-        bottomPanel.add(messageLabel);
+        // Bottom: outfit name, save, back
+        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        bottomPanel.add(new JLabel("Outfit name:"));
+        bottomPanel.add(outfitNameInput);
+        bottomPanel.add(saveButton);
+        bottomPanel.add(backButton);
         add(bottomPanel, BorderLayout.SOUTH);
+
 
         searchButton.addActionListener(event -> search());
         saveButton.addActionListener(event -> save());
@@ -126,6 +131,8 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         return choice;
     }
 
+    // TODO (Sufia): Temporary "Add to outfit" so I could test Save Outfit
+    //  Replace this with the hand-pick panel
     private void addToOutfit(BrowseInventoryDisplayItem item) {
         BrowseInventoryState state = viewModel.getState();
         List<BrowseInventoryDisplayItem> picked = new ArrayList<>(state.getSelectedItems());
@@ -146,11 +153,15 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         itemsPanel.revalidate();
         itemsPanel.repaint();
 
-        List<String> names = new ArrayList<>();
-        for (BrowseInventoryDisplayItem item : state.getSelectedItems()) {
-            names.add(item.getName());
+        outfitListPanel.removeAll();
+        if (state.getSelectedItems().isEmpty()) {
+            outfitListPanel.add(new JLabel("(empty)"));
         }
-        outfitLabel.setText(names.isEmpty() ? "My Outfit: (empty)" : "My Outfit: " + String.join(", ", names));
+        for (BrowseInventoryDisplayItem item : state.getSelectedItems()) {
+            outfitListPanel.add(new JLabel("• " + item.getName() + "  " + item.getPrice()));
+        }
+        outfitListPanel.revalidate();
+        outfitListPanel.repaint();
 
         if (!state.getError().isEmpty()) {
             messageLabel.setText(state.getError());
@@ -159,6 +170,8 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         }
     }
 
+    // TODO (Sufia): I added this button so I could try out Save Outfit.
+    //  You can remove it and replace with your hand-pick panel
     private JPanel createItemPanel(BrowseInventoryDisplayItem item) {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
