@@ -135,7 +135,7 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
         this.logoutController = logoutController;
     }
 
-    // Browse Inventory button switch's screens
+    // Lets Browse Inventory button switch screens
     public void setViewManagerModel(ViewManagerModel viewManagerModel) {
         this.viewManagerModel = viewManagerModel;
     }
