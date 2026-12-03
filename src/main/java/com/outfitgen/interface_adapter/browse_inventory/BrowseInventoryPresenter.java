@@ -28,7 +28,7 @@ public class BrowseInventoryPresenter implements BrowseInventoryOutputBoundary{
         state.setItems(items);
         state.setError("");
         viewModel.setState(state);
-        viewModel.firePropertyChanged();
+        viewModel.notifyStateChanged();
     }
 
     @Override
@@ -37,6 +37,6 @@ public class BrowseInventoryPresenter implements BrowseInventoryOutputBoundary{
         state.setItems(new ArrayList<>());
         state.setError(errorMessage);
         viewModel.setState(state);
-        viewModel.firePropertyChanged();
+        viewModel.notifyStateChanged();
     }
 }
