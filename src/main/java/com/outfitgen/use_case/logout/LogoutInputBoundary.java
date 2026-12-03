@@ -9,5 +9,5 @@ public interface LogoutInputBoundary {
      * Executes the Logout use case. After this executes,
      * there will be no logged-in user.
      */
-    void execute();
+    void execute(LogoutInputData inputData);
 }

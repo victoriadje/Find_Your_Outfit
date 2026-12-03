@@ -26,7 +26,21 @@ public class BrowseInventoryState {
      * @param items the new list of items to show
      */
     public void setItems(List<BrowseInventoryDisplayItem> items) {
+
         this.items = new ArrayList<>(items);
+    }
+
+    /**
+     * Helper function: goes through items in My Outfit and makes a list of the items ids.
+     * Used in autosaving when user logs out.
+     * @return list of ids of the items.
+     */
+    public List<String> getSelectedItemIds() {
+        List<String> ids = new ArrayList<>();
+        for (BrowseInventoryDisplayItem item : selectedItems) {
+            ids.add(item.getId());
+        }
+        return ids;
     }
 
     /**

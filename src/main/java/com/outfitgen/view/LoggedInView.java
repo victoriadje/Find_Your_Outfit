@@ -9,6 +9,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 /**
  * The View for when the user is logged into the program.
@@ -53,7 +54,7 @@ public class LoggedInView extends JPanel implements ActionListener, LoggedInView
     public void actionPerformed(ActionEvent evt) {
         // Execute the logout use case through the Controller
         if (evt.getSource().equals(logOut)) {
-            logoutController.execute();
+            logoutController.execute(new ArrayList<>());
         }
     }
 

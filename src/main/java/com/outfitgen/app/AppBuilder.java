@@ -1,8 +1,6 @@
 package com.outfitgen.app;
 
-import com.outfitgen.data_access.CSVClothingRepository;
-import com.outfitgen.data_access.FileUserDataAccessObject;
-import com.outfitgen.data_access.WeatherDataAccessObject;
+import com.outfitgen.data_access.*;
 import com.outfitgen.entity.UserFactory;
 import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
@@ -28,7 +26,6 @@ import com.outfitgen.use_case.signup.SignupInputBoundary;
 import com.outfitgen.use_case.signup.SignupInteractor;
 import com.outfitgen.use_case.signup.SignupOutputBoundary;
 import com.outfitgen.view.*;
-import com.outfitgen.data_access.FileSavedOutfitDataAccessObject;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryController;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryPresenter;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModel;
@@ -56,6 +53,7 @@ public class AppBuilder {
     private final WeatherDataAccessInterface weatherDAO;
     private final BrowseInventoryDataAccessInterface inventoryDAO;
     private final FileSavedOutfitDataAccessObject savedOutfitDAO;
+    private final FileAutosaveDataAccessObject autosaveDAO;
 
     //SignUp
     private SignupView signupView;
@@ -74,7 +72,7 @@ public class AppBuilder {
     private LogoutController logoutController;
     //Browse Inventory + Save Outfit
     private BrowseInventoryView browseInventoryView;
-    private BrowseInventoryViewModel browseInventoryViewModel;
+    private final BrowseInventoryViewModel browseInventoryViewModel = new BrowseInventoryViewModel();
 
     public AppBuilder() {
         cardPanel.setLayout(cardLayout);
@@ -86,6 +84,8 @@ public class AppBuilder {
         inventoryDAO = new CSVClothingRepository("src/main/java/com/outfitgen/data_access/SavedRepository");
 
         savedOutfitDAO = new FileSavedOutfitDataAccessObject("saved_outfits.csv", inventoryDAO);
+
+        autosaveDAO = new FileAutosaveDataAccessObject("autosave.csv", inventoryDAO);
     }
 
     public AppBuilder addSignupView() {
@@ -142,11 +142,10 @@ public class AppBuilder {
 
     public AppBuilder addLoginUseCase() {
         final LoginOutputBoundary loginOutputBoundary =
-                new LoginPresenter(
-                        viewManagerModel, loggedInViewModel, loginViewModel
-                );
+                new LoginPresenter(viewManagerModel,
+                        loggedInViewModel, loginViewModel, browseInventoryViewModel);
         final LoginInputBoundary loginInteractor = new LoginInteractor(
-                userDataAccessObject, loginOutputBoundary);
+                userDataAccessObject, autosaveDAO, loginOutputBoundary);
 
         LoginController loginController = new LoginController(loginInteractor);
 
@@ -161,10 +160,10 @@ public class AppBuilder {
      */
     public AppBuilder addLogoutUseCase() {
         final LogoutOutputBoundary logoutOutputBoundary = new LogoutPresenter(viewManagerModel,
-                loggedInViewModel, loginViewModel);
+                loggedInViewModel, loginViewModel, browseInventoryViewModel);
 
         final LogoutInputBoundary logoutInteractor =
-                new LogoutInteractor(userDataAccessObject, logoutOutputBoundary);
+                new LogoutInteractor(userDataAccessObject, autosaveDAO, logoutOutputBoundary);
 
         logoutController = new LogoutController(logoutInteractor);
         loggedInView.setLogoutController(logoutController);
@@ -191,7 +190,6 @@ public class AppBuilder {
 
     // Connect the browse inventory and save outfit use cases (same screen)
     public AppBuilder addBrowseInventoryUseCase() {
-        browseInventoryViewModel = new BrowseInventoryViewModel();
         browseInventoryView = new BrowseInventoryView(browseInventoryViewModel, loggedInViewModel, viewManagerModel);
 
         final BrowseInventoryOutputBoundary browsePresenter = new BrowseInventoryPresenter(browseInventoryViewModel);
@@ -203,6 +201,7 @@ public class AppBuilder {
         browseInventoryView.setSaveController(new SaveOutfitController(saveInteractor));
 
         recommendOutfitView.setViewManagerModel(viewManagerModel);
+        recommendOutfitView.setBrowseInventoryViewModel(browseInventoryViewModel);
         cardPanel.add(browseInventoryView, BrowseInventoryViewModel.VIEW_NAME);
 
         return this;

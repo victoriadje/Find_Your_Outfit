@@ -1,6 +1,8 @@
 package com.outfitgen.use_case.login;
 
+import com.outfitgen.data_access.InMemoryAutosaveDataAccessObject;
 import com.outfitgen.data_access.InMemoryUserDataAccessObject;
+import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.UserFactory;
 import com.outfitgen.entity.User;
 import org.junit.jupiter.api.Test;
@@ -38,7 +40,8 @@ class LoginInteractorTest {
             }
         };
 
-        LoginInputBoundary interactor = new LoginInteractor(userRepository, successPresenter);
+        LoginInputBoundary interactor = new LoginInteractor(userRepository, new InMemoryAutosaveDataAccessObject(),
+                successPresenter);
         interactor.execute(inputData);
     }
 
@@ -68,11 +71,11 @@ class LoginInteractorTest {
 
             @Override
             public void switchToSignupView() {
-                // This is expected
             }
         };
 
-        LoginInputBoundary interactor = new LoginInteractor(userRepository, failurePresenter);
+        LoginInputBoundary interactor = new LoginInteractor(userRepository, new InMemoryAutosaveDataAccessObject(),
+                failurePresenter);
         interactor.execute(inputData);
     }
 
@@ -100,7 +103,43 @@ class LoginInteractorTest {
             }
         };
 
-        LoginInputBoundary interactor = new LoginInteractor(userRepository, failurePresenter);
+        LoginInputBoundary interactor = new LoginInteractor(userRepository, new InMemoryAutosaveDataAccessObject(),
+                failurePresenter);
+        interactor.execute(inputData);
+    }
+
+    @Test
+    void restoresAutosaveTest() {
+        LoginInputData inputData = new LoginInputData("Paul", "password");
+        LoginUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
+        userRepository.save(new UserFactory().create("Paul", "password"));
+
+        // Paul logged out earlier with a top in My Outfit
+        InMemoryAutosaveDataAccessObject autosaveRepository = new InMemoryAutosaveDataAccessObject();
+        autosaveRepository.addItem(new ClothingItems("T1", "T1 name", "Top", "Casual", "Black", 20, -10, 30,
+                "Store", "link", "image", "Women", java.util.List.of("Neutral"),
+                false, false, false, true, "Base"));
+        autosaveRepository.saveDraft("Paul", java.util.List.of("T1"));
+
+        LoginOutputBoundary successPresenter = new LoginOutputBoundary() {
+            @Override
+            public void prepareSuccessView(LoginOutputData user) {
+                assertEquals(1, user.getAutosaveItems().size());
+                assertEquals("T1", user.getAutosaveItems().get(0).getId());
+            }
+
+            @Override
+            public void prepareFailView(String error) {
+                fail("Use case failure is unexpected.");
+            }
+
+            @Override
+            public void switchToSignupView() {
+                // This is expected
+            }
+        };
+
+        LoginInputBoundary interactor = new LoginInteractor(userRepository, autosaveRepository, successPresenter);
         interactor.execute(inputData);
     }
 }
