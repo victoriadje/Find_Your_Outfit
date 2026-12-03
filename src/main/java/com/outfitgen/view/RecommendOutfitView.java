@@ -1,5 +1,6 @@
 package com.outfitgen.view;
 
+import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.logout.LogoutController;
 import com.outfitgen.interface_adapter.recommend_outfit.ClothingItemViewData;
 import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitController;
@@ -22,6 +23,8 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
     private final RecommendOutfitController controller;
     // Log out use case when user clicks log out
     private LogoutController logoutController;
+    // Added to allow the Browse Inventory button to switch screens
+    private ViewManagerModel viewManagerModel;
 
     //Styles are going to be "pre chosen", they have options, rather than letting users write it out
     private final JComboBox<String> styleInput = new JComboBox<>(new String[]{ "N/A", "Casual", "Formal", "Sporty", "Streetwear"});
@@ -97,6 +100,13 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
         JButton logOutButton = new JButton("Log out");
         JPanel logoutPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         logoutPanel.add(logOutButton);
+        // Added by Disha: Opens the Browse Inventory screen
+        JButton browseButton = new JButton("Browse Inventory");
+        logoutPanel.add(browseButton);
+        browseButton.addActionListener(event -> {
+            viewManagerModel.setState("Browse Inventory");
+            viewManagerModel.notifyViewChanged();
+        });
 
         logOutButton.addActionListener(event -> {
             logoutController.execute();
@@ -123,6 +133,11 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
 
     public void setLogoutController(LogoutController logoutController) {
         this.logoutController = logoutController;
+    }
+
+    // ADded by Disha
+    public void setViewManagerModel(ViewManagerModel viewManagerModel) {
+        this.viewManagerModel = viewManagerModel;
     }
 
     public void recommendOutfit() {

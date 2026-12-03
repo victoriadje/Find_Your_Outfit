@@ -32,9 +32,9 @@ public class FileSavedOutfitDataAccessObject implements SaveOutfitDataAccessInte
      * @param csvPath the file to save to
      * @param inventory used to turn saved item ids back into clothing items
      */
-    public FileSavedOutfitDataAccessObject(String csvPath, BrowseInventoryDataAccessInterface inventory, BrowseInventoryDataAccessInterface inventory1) {
+    public FileSavedOutfitDataAccessObject(String csvPath, BrowseInventoryDataAccessInterface inventory) {
         csvFile = new File(csvPath);
-        this.inventory = inventory1;
+        this.inventory = inventory;
 
         if (csvFile.length() == 0) {
             writeFile();

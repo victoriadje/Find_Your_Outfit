@@ -18,7 +18,7 @@ public class SaveOutfitInteractor implements SaveOutfitInputBoundary {
         this.presenter = presenter;
     }
 
-    // Helper function: Checks if items in outfit has at least on item of each type
+    // Helper function: Checks if items in outfit has at least one item of each type
     private boolean hasType(List<ClothingItems> items, String type) {
         for (ClothingItems item : items) {
             if (item.getType().equalsIgnoreCase(type)){
@@ -50,11 +50,9 @@ public class SaveOutfitInteractor implements SaveOutfitInputBoundary {
             presenter.prepareFailView("The outfit is empty.");
             return;
         }
-
-        // Outfit does not have either a top or bottom, needs at least one of each item unless it's a dress
-        // Only dress can require no top and bottom
+        // Turn each item id into the real clothing item using the DAO
         List<ClothingItems> items = new ArrayList<>();
-        for (String id: inputData.getItemIds()) {
+        for (String id : inputData.getItemIds()) {
             ClothingItems item = savedOutfit.getItemById(id);
             if (item == null) {
                 presenter.prepareFailView("Sorry! One of the items could not be found.");
@@ -62,9 +60,12 @@ public class SaveOutfitInteractor implements SaveOutfitInputBoundary {
             }
             items.add(item);
         }
-        boolean hasDress = hasType(items, "Dress");
-        boolean hasTopBottom = hasType(items, "top") && hasType(items, "bottom");
-        if (!hasTopBottom && !hasDress) {
+
+        // Outfit does not have either a top or bottom, needs at least one of each item.
+        // Outfit can be a dress and layering with a top is allowed
+        boolean hasDress = hasType(items, "dress");
+        boolean hasTopAndBottom = hasType(items, "top") && hasType(items, "bottom");
+        if (!hasDress && !hasTopAndBottom) {
             presenter.prepareFailView("An outfit needs to have at least a top and a bottom, or be a dress.");
             return;
         }
