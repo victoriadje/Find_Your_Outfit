@@ -1,6 +1,8 @@
 package com.outfitgen.interface_adapter.logout;
 
 import com.outfitgen.interface_adapter.ViewManagerModel;
+import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryState;
+import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModel;
 import com.outfitgen.interface_adapter.logged_in.LoggedInState;
 import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
 import com.outfitgen.interface_adapter.login.LoginState;
@@ -16,13 +18,15 @@ public class LogoutPresenter implements LogoutOutputBoundary {
     private LoggedInViewModel loggedInViewModel;
     private ViewManagerModel viewManagerModel;
     private LoginViewModel loginViewModel;
+    private BrowseInventoryViewModel browseInventoryViewModel;
 
     public LogoutPresenter(ViewManagerModel viewManagerModel,
                            LoggedInViewModel loggedInViewModel,
-                           LoginViewModel loginViewModel) {
+                           LoginViewModel loginViewModel, BrowseInventoryViewModel browseInventoryViewModel) {
         this.viewManagerModel = viewManagerModel;
         this.loggedInViewModel = loggedInViewModel;
         this.loginViewModel = loginViewModel;
+        this.browseInventoryViewModel = browseInventoryViewModel;
     }
 
     @Override
@@ -36,7 +40,11 @@ public class LogoutPresenter implements LogoutOutputBoundary {
         loginViewModel.setState(new LoginState());
         loginViewModel.notifyStateChanged();
 
-        // This code tells the View Manager to switch to the LoginView.
+        // Picks are autosaved, empty the Browse screen for the next user
+        browseInventoryViewModel.setState(new BrowseInventoryState());
+        browseInventoryViewModel.notifyStateChanged();
+
+        // Code tells the View Manager to switch to the LoginView.
         this.viewManagerModel.setState(LoginViewModel.VIEW_NAME);
         this.viewManagerModel.notifyViewChanged();
     }
