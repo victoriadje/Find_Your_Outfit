@@ -10,8 +10,10 @@ public class BrowseInventoryController {
         this.interactor = interactor;
     }
 
-    public void execute(String type, String style, double maxPrice) {
+    public void execute(String type, String style, Double maxPrice) {
         BrowseInventoryInputData inputData = new BrowseInventoryInputData(type, style, maxPrice);
         interactor. execute(inputData);
     }
+
+
 }

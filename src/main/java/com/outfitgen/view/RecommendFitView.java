@@ -122,6 +122,14 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
             viewManagerModel.notifyViewChanged();
         });
 
+        // Handpick Outfit button: same screen as Browse Inventory, where items are added to My Outfit
+        JButton handpickButton = new JButton("Handpick Outfit");
+        logoutPanel.add(handpickButton);
+        handpickButton.addActionListener(event -> {
+            viewManagerModel.setState(BrowseInventoryViewModel.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
+        });
+
         logOutButton.addActionListener(event -> {
             logoutController.execute(browseInventoryViewModel.getState().getSelectedItemIds());
         });
