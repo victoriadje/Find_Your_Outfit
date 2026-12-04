@@ -1,4 +1,4 @@
-package com.outfitgen.interface_adapter.recommend_outfit;
+package com.outfitgen.interface_adapter;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
@@ -28,7 +28,7 @@ public class ViewModel<T> {
         this.support.addPropertyChangeListener(listener);
     }
 
-    // This gets called by the Presenter when it is done updating the ViewModel. (Note that this delegates to a helper method.
+    // This gets called by the Presenter when it is done updating the RecommendFitViewModel. (Note that this delegates to a helper method.
     public void firePropertyChanged() {
         this.support.firePropertyChange("state", null, this.state);
     }

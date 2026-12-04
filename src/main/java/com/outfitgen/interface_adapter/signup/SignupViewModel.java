@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The ViewModel for the Signup View.
+ * The RecommendFitViewModel for the Signup View.
  */
 public class SignupViewModel {
 

@@ -1,24 +1,24 @@
-package com.outfitgen.interface_adapter.recommend_outfit;
+package com.outfitgen.interface_adapter.recommend_fit;
 
-import com.outfitgen.use_case.recommend_outfit.ClothingItemDataTransferObject;
-import com.outfitgen.use_case.recommend_outfit.RecommendOutfitOutputBoundary;
-import com.outfitgen.use_case.recommend_outfit.RecommendOutfitOutputData;
+import com.outfitgen.use_case.recommend_fit.ClothingItemDataTransferObject;
+import com.outfitgen.use_case.recommend_fit.RecommendFitOutputBoundary;
+import com.outfitgen.use_case.recommend_fit.RecommendFitOutputData;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class RecommendOutfitPresenter implements RecommendOutfitOutputBoundary {
+public class RecommendFitPresenter implements RecommendFitOutputBoundary {
 
-    private final RecommendOutfitViewModel viewModel;
-    public RecommendOutfitPresenter(RecommendOutfitViewModel viewModel) {
+    private final RecommendFitViewModel viewModel;
+    public RecommendFitPresenter(RecommendFitViewModel viewModel) {
         this.viewModel = viewModel;
     }
 
     @Override
-    public void prepareSuccessView(RecommendOutfitOutputData outputData) {
+    public void prepareSuccessView(RecommendFitOutputData outputData) {
 
-        RecommendOutfitState state = viewModel.getState();
+        RecommendFitState state = viewModel.getState();
 
         List<ItemDisplayData> displayItems = new ArrayList<>();
 
@@ -54,7 +54,7 @@ public class RecommendOutfitPresenter implements RecommendOutfitOutputBoundary {
     @Override
     public void prepareFailView(String message) {
 
-        RecommendOutfitState state = new RecommendOutfitState();
+        RecommendFitState state = new RecommendFitState();
 
         state.setError(message);
 

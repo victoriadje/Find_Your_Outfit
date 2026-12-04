@@ -3,9 +3,8 @@
 package com.outfitgen.data_access;
 
 import com.outfitgen.entity.ClothingItems;
-import com.outfitgen.use_case.recommend_outfit.RecommendOutfitDataAccessInterface;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryDataAccessInterface;
-
+import com.outfitgen.use_case.recommend_fit.RecommendFitDataAccessInterface;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
@@ -21,7 +20,7 @@ import java.util.List;
 /**
  * Reads the CSV clothing repository and creates ClothingItem objects
  */
-public class CSVClothingRepository implements RecommendOutfitDataAccessInterface, BrowseInventoryDataAccessInterface {
+public class CSVClothingRepository implements RecommendFitDataAccessInterface, BrowseInventoryDataAccessInterface {
 
     private final String filePath;
 

@@ -1,10 +1,9 @@
-package com.outfitgen.use_case.recommend_outfit;
+package com.outfitgen.use_case.recommend_fit;
 
-import com.outfitgen.interface_adapter.recommend_outfit.ItemDisplayData;
-import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitPresenter;
-import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitState;
-import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitViewModel;
-
+import com.outfitgen.interface_adapter.recommend_fit.ItemDisplayData;
+import com.outfitgen.interface_adapter.recommend_fit.RecommendFitPresenter;
+import com.outfitgen.interface_adapter.recommend_fit.RecommendFitState;
+import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -12,14 +11,14 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class RecommendOutfitPresenterTest {
-    private RecommendOutfitPresenter presenter;
-    private RecommendOutfitViewModel viewModel;
+public class RecommendFitPresenterTest {
+    private RecommendFitPresenter presenter;
+    private RecommendFitViewModel viewModel;
 
     @BeforeEach
     public void setUp() {
-        viewModel = new RecommendOutfitViewModel();
-        presenter = new RecommendOutfitPresenter(viewModel);
+        viewModel = new RecommendFitViewModel();
+        presenter = new RecommendFitPresenter(viewModel);
     }
 
     @Test
@@ -34,8 +33,8 @@ public class RecommendOutfitPresenterTest {
                 "https://store.com",
                 "https://store.com/image.jpg"
         );
-        RecommendOutfitOutputData outputData =
-                new RecommendOutfitOutputData(
+        RecommendFitOutputData outputData =
+                new RecommendFitOutputData(
                         List.of(item),
                         20.00,
                         "Sao Paulo",
@@ -44,7 +43,7 @@ public class RecommendOutfitPresenterTest {
                         "Hot"
                 );
         presenter.prepareSuccessView(outputData);
-        RecommendOutfitState state = viewModel.getState();
+        RecommendFitState state = viewModel.getState();
 
         assertNotNull(state.getItems());
         assertEquals(1, state.getItems().size());
@@ -70,7 +69,7 @@ public class RecommendOutfitPresenterTest {
     void testPrepareFailView() {
         presenter.prepareFailView("No outfits match your preferences");
 
-        RecommendOutfitState state = viewModel.getState();
+        RecommendFitState state = viewModel.getState();
 
         assertEquals("No outfits match your preferences", state.getError());
 

@@ -1,9 +1,9 @@
-package com.outfitgen.interface_adapter.recommend_outfit;
+package com.outfitgen.interface_adapter.recommend_fit;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class RecommendOutfitState {
+public class RecommendFitState {
 
     private List<ItemDisplayData> items = new ArrayList<>();
 
