@@ -38,6 +38,20 @@ import com.outfitgen.use_case.signup.SignupInputBoundary;
 import com.outfitgen.use_case.signup.SignupInteractor;
 import com.outfitgen.use_case.signup.SignupOutputBoundary;
 import com.outfitgen.view.*;
+import com.outfitgen.entity.FolderFactory;
+import com.outfitgen.interface_adapter.save_preferences.SaveToFolderController;
+import com.outfitgen.interface_adapter.save_preferences.SaveToFolderPresenter;
+import com.outfitgen.interface_adapter.save_preferences.SaveToFolderViewModel;
+import com.outfitgen.use_case.save_to_folder.SaveToFolderInputBoundary;
+import com.outfitgen.use_case.save_to_folder.SaveToFolderInteractor;
+import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputBoundary;
+import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryController;
+import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryPresenter;
+import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModel;
+import com.outfitgen.interface_adapter.save_outfit.SaveOutfitController;
+import com.outfitgen.interface_adapter.save_outfit.SaveOutfitPresenter;
+import com.outfitgen.use_case.browse_inventory.*;
+import com.outfitgen.use_case.save_outfit.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -51,11 +65,12 @@ public class AppBuilder {
     private final ViewManagerModel viewManagerModel = new ViewManagerModel();
     private final ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
 
-
     // Data access objects
     private final FileUserDataAccessObject userDataAccessObject = new FileUserDataAccessObject("users.csv", userFactory);
     private final RecommendFitDataAccessInterface clothingDAO;
     private final WeatherDataAccessInterface weatherDAO;
+    private final FolderFactory folderFactory = new FolderFactory();
+    private final FileFolderDataAccessObject folderDataAccessObject;
     private final BrowseInventoryDataAccessInterface inventoryDAO;
     private final FileSavedOutfitDataAccessObject savedOutfitDAO;
     private final FileAutosaveDataAccessObject autosaveDAO;
@@ -75,6 +90,10 @@ public class AppBuilder {
     private RecommendFitController recommendController;
     //Logout
     private LogoutController logoutController;
+    //Save To Folder
+    private SaveToFolderView saveToFolderView;
+    private SaveToFolderViewModel saveToFolderViewModel;
+    private SaveToFolderController saveToFolderController;
     //Browse Inventory + Save Outfit
     private BrowseInventoryView browseInventoryView;
     private final BrowseInventoryViewModel browseInventoryViewModel = new BrowseInventoryViewModel();
@@ -86,6 +105,7 @@ public class AppBuilder {
 
         weatherDAO = new WeatherDataAccessObject();
 
+        folderDataAccessObject = new FileFolderDataAccessObject("folders.csv", folderFactory, clothingDAO);
         inventoryDAO = new CSVClothingRepository("src/main/java/com/outfitgen/data_access/SavedRepository");
 
         savedOutfitDAO = new FileSavedOutfitDataAccessObject("saved_outfits.csv", inventoryDAO);
@@ -190,6 +210,27 @@ public class AppBuilder {
         recommendFitView.setLogoutController(logoutController);
         cardPanel.add(recommendFitView, com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel.VIEW_NAME);
 
+        return this;
+    }
+
+    public AppBuilder addSaveToFolderView() {
+
+        saveToFolderViewModel = new SaveToFolderViewModel();
+        return this;
+    }
+
+    // Connect the save to folder use case
+    public AppBuilder addSaveToFolderUseCase() {
+        final SaveToFolderOutputBoundary presenter = new SaveToFolderPresenter(saveToFolderViewModel);
+
+        final SaveToFolderInputBoundary saveToFolderInteractor = new SaveToFolderInteractor(
+                folderDataAccessObject, presenter, folderFactory);
+
+        saveToFolderController = new SaveToFolderController(saveToFolderInteractor);
+
+        saveToFolderView = new SaveToFolderView(saveToFolderController, saveToFolderViewModel);
+
+        cardPanel.add(saveToFolderView, SaveToFolderViewModel.VIEW_NAME);
         return this;
     }
 
