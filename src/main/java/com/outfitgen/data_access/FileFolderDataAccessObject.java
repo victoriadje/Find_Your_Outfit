@@ -13,7 +13,7 @@ import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Folder;
 import com.outfitgen.entity.FolderFactory;
 import com.outfitgen.entity.Outfit;
-import com.outfitgen.use_case.recommend_outfit.RecommendOutfitDataAccessInterface;
+import com.outfitgen.use_case.recommend_fit.RecommendFitDataAccessInterface;
 
 public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterface{
 
@@ -30,7 +30,7 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
      * @throws RuntimeException if there is an IOException when accessing the file
      */
     public FileFolderDataAccessObject(String csvPath, FolderFactory folderFactory,
-                                      RecommendOutfitDataAccessInterface clothingDAO){
+                                      RecommendFitDataAccessInterface clothingDAO){
 
         csvFile = new File(csvPath);
         headers.put("folderName", 0);
