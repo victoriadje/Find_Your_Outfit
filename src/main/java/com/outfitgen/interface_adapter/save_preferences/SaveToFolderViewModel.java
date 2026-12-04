@@ -1,6 +1,6 @@
 package com.outfitgen.interface_adapter.save_preferences;
 
-import com.outfitgen.interface_adapter.recommend_outfit.ViewModel;
+import com.outfitgen.interface_adapter.ViewModel;
 
 public class SaveToFolderViewModel extends ViewModel<SaveToFolderState> {
     public static final String VIEW_NAME = "Save To Folder";
