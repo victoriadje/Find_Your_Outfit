@@ -7,6 +7,7 @@ import com.outfitgen.interface_adapter.recommend_fit.ItemDisplayData;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitController;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitState;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
+import com.outfitgen.interface_adapter.save_preferences.SaveToFolderViewModel;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -103,6 +104,16 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
         JButton logOutButton = new JButton("Log out");
         JPanel logoutPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         logoutPanel.add(logOutButton);
+
+        // View Folders Button: view all outfits that were saved to currently viewing folder
+        JButton foldersButton = new JButton("Folders");
+        logoutPanel.add(foldersButton);
+        foldersButton.addActionListener(event -> {
+            viewManagerModel.setState(SaveToFolderViewModel.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
+        });
+
+
         // Browse Inventory Button: Opens the Browse Inventory screen
         JButton browseButton = new JButton("Browse Inventory");
         logoutPanel.add(browseButton);
