@@ -1,7 +1,7 @@
 package com.outfitgen.data_access;
 
 import com.outfitgen.entity.WeatherData;
-import com.outfitgen.use_case.recommend_outfit.WeatherDataAccessInterface;
+import com.outfitgen.use_case.recommend_fit.WeatherDataAccessInterface;
 import org.json.JSONArray;
 import org.json.JSONObject;
 

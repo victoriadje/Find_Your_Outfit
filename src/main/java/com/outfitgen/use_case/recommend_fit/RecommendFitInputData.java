@@ -1,10 +1,10 @@
-package com.outfitgen.use_case.recommend_outfit;
+package com.outfitgen.use_case.recommend_fit;
 
 /**
  * The Input Data for the Recommend Outfit Use Case.
  */
 
-public class RecommendOutfitInputData {
+public class RecommendFitInputData {
 
     private final String preferredStyle;
     private final Double budget;
@@ -12,7 +12,7 @@ public class RecommendOutfitInputData {
     private final String gender;
     private final String colorPalette;
 
-    public RecommendOutfitInputData( String preferredStyle, Double budget, String location, String gender, String colorPalette) {
+    public RecommendFitInputData(String preferredStyle, Double budget, String location, String gender, String colorPalette) {
         this.preferredStyle = preferredStyle;
         this.budget = budget;
         this.location = location;

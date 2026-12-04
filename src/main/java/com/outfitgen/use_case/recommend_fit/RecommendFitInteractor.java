@@ -1,4 +1,4 @@
-package com.outfitgen.use_case.recommend_outfit;
+package com.outfitgen.use_case.recommend_fit;
 
 import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Outfit;
@@ -12,13 +12,13 @@ import java.util.stream.Collectors;
 /**
 * The Recommend Outfit Interactor
  */
-public class RecommendOutfitInteractor implements RecommendOutfitInputBoundary {
+public class RecommendFitInteractor implements RecommendFitInputBoundary {
 
-    private final RecommendOutfitDataAccessInterface clothingDataAccessObject;
+    private final RecommendFitDataAccessInterface clothingDataAccessObject;
     private final WeatherDataAccessInterface weatherDataAccessObject;
-    private final RecommendOutfitOutputBoundary presenter;
+    private final RecommendFitOutputBoundary presenter;
 
-    public RecommendOutfitInteractor(RecommendOutfitDataAccessInterface clothingDataAccessObject, WeatherDataAccessInterface weatherDataAccessObject, RecommendOutfitOutputBoundary presenter) {
+    public RecommendFitInteractor(RecommendFitDataAccessInterface clothingDataAccessObject, WeatherDataAccessInterface weatherDataAccessObject, RecommendFitOutputBoundary presenter) {
 
         this.clothingDataAccessObject = clothingDataAccessObject;
         this.weatherDataAccessObject = weatherDataAccessObject;
@@ -26,7 +26,7 @@ public class RecommendOutfitInteractor implements RecommendOutfitInputBoundary {
     }
 
     @Override
-    public void execute(RecommendOutfitInputData inputData) {
+    public void execute(RecommendFitInputData inputData) {
 
         Double budget = inputData.getBudget();
 
@@ -186,7 +186,7 @@ public class RecommendOutfitInteractor implements RecommendOutfitInputBoundary {
                 .orElse(null);
     }
 
-    private RecommendOutfitOutputData createOutputData(Outfit outfit, WeatherData weather) {
+    private RecommendFitOutputData createOutputData(Outfit outfit, WeatherData weather) {
         List<ClothingItemDataTransferObject> outputItems = new ArrayList<>();
 
         for (ClothingItems item : outfit.getItems()) {
@@ -201,7 +201,7 @@ public class RecommendOutfitInteractor implements RecommendOutfitInputBoundary {
                     item.getImageLink()
             ));
         }
-        return new RecommendOutfitOutputData(outputItems,
+        return new RecommendFitOutputData(outputItems,
                 outfit.getTotalCost(),
                 weather.getLocation(),
                 weather.getTemperature(),

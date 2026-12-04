@@ -6,14 +6,14 @@ import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryState;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModel;
 import com.outfitgen.interface_adapter.logged_in.LoggedInState;
 import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
-import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitViewModel;
+import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
+import com.outfitgen.interface_adapter.signup.SignupViewModel;
 import com.outfitgen.use_case.login.LoginAutosaveItemOutputData;
 import com.outfitgen.use_case.login.LoginOutputBoundary;
 import com.outfitgen.use_case.login.LoginOutputData;
-import com.outfitgen.interface_adapter.signup.SignupViewModel;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -61,7 +61,7 @@ public class LoginPresenter implements LoginOutputBoundary {
         browseInventoryViewModel.notifyStateChanged();
 
         // switch to the logged in view
-        this.viewManagerModel.setState(RecommendOutfitViewModel.VIEW_NAME);
+        this.viewManagerModel.setState(RecommendFitViewModel.VIEW_NAME);
         this.viewManagerModel.notifyViewChanged();
     }
 

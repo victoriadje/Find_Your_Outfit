@@ -3,10 +3,10 @@ package com.outfitgen.view;
 import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModel;
 import com.outfitgen.interface_adapter.logout.LogoutController;
-import com.outfitgen.interface_adapter.recommend_outfit.ItemDisplayData;
-import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitController;
-import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitState;
-import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitViewModel;
+import com.outfitgen.interface_adapter.recommend_fit.ItemDisplayData;
+import com.outfitgen.interface_adapter.recommend_fit.RecommendFitController;
+import com.outfitgen.interface_adapter.recommend_fit.RecommendFitState;
+import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -19,9 +19,9 @@ import java.net.URI;
 import java.net.URL;
 import java.net.URLConnection;
 
-public class RecommendOutfitView extends JPanel implements PropertyChangeListener {
-    private final RecommendOutfitViewModel viewModel;
-    private final RecommendOutfitController controller;
+public class RecommendFitView extends JPanel implements PropertyChangeListener {
+    private final RecommendFitViewModel viewModel;
+    private final RecommendFitController controller;
     // Log out use case when user clicks log out
     private LogoutController logoutController;
     // Added to allow the Browse Inventory button to switch screens
@@ -52,7 +52,7 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
     private final JButton generateButton = new JButton("Generate Outfit");
 
 
-    public RecommendOutfitView(RecommendOutfitController controller, RecommendOutfitViewModel viewModel) {
+    public RecommendFitView(RecommendFitController controller, RecommendFitViewModel viewModel) {
         this.controller = controller;
         this.viewModel = viewModel;
 
@@ -187,7 +187,7 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
                     cause.printStackTrace();
 
                     JOptionPane.showMessageDialog(
-                            RecommendOutfitView.this,
+                            RecommendFitView.this,
                             "Could not generate outfit: " + cause,
                             "Error",
                             JOptionPane.ERROR_MESSAGE
@@ -203,7 +203,7 @@ public class RecommendOutfitView extends JPanel implements PropertyChangeListene
     public void propertyChange(PropertyChangeEvent event) {
 
         SwingUtilities.invokeLater(() -> {
-            RecommendOutfitState state = viewModel.getState();
+            RecommendFitState state = viewModel.getState();
 
             outfitPanel.removeAll();
 
