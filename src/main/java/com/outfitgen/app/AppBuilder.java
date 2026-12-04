@@ -219,6 +219,8 @@ public class AppBuilder {
         saveToFolderView = new SaveToFolderView(saveToFolderController, saveToFolderViewModel);
 
         cardPanel.add(saveToFolderView, SaveToFolderViewModel.VIEW_NAME);
+    }
+
     // Connect the browse inventory and save outfit use cases (same screen)
     public AppBuilder addBrowseInventoryUseCase() {
         browseInventoryView = new BrowseInventoryView(browseInventoryViewModel, loggedInViewModel, viewManagerModel);
