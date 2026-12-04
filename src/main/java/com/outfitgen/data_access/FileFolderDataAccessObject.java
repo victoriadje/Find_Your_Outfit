@@ -14,8 +14,9 @@ import com.outfitgen.entity.Folder;
 import com.outfitgen.entity.FolderFactory;
 import com.outfitgen.entity.Outfit;
 import com.outfitgen.use_case.recommend_fit.RecommendFitDataAccessInterface;
+import com.outfitgen.use_case.view_folders.ViewFoldersDataAccessInterface;
 
-public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterface{
+public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterface, ViewFoldersDataAccessInterface {
 
     private static final String HEADER = "folderName,description,outfits";
 
@@ -120,6 +121,11 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
     public void save(Folder folder) {
         folders.put(folder.getFolderName(), folder);
         this.save();
+    }
+
+    @Override
+    public List<Folder> getAllFolders() {
+        return new ArrayList<>(folders.values());
     }
 
     @Override

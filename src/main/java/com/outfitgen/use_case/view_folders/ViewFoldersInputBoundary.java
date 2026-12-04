@@ -1,4 +1,5 @@
 package com.outfitgen.use_case.view_folders;
 
-public class ViewFoldersInputBoundary {
+public interface ViewFoldersInputBoundary {
+    void execute();
 }

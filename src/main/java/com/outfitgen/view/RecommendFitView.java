@@ -105,11 +105,11 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
         JPanel logoutPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         logoutPanel.add(logOutButton);
 
-        // View Folders Button: view all outfits that were saved to currently viewing folder
+        // View Folders Menu Button: option to view folders and create a folder
         JButton foldersButton = new JButton("Folders");
         logoutPanel.add(foldersButton);
         foldersButton.addActionListener(event -> {
-            viewManagerModel.setState(SaveToFolderViewModel.VIEW_NAME);
+            viewManagerModel.setState(FoldersMenuView.VIEW_NAME);
             viewManagerModel.notifyViewChanged();
         });
 

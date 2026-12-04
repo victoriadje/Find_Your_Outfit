@@ -20,6 +20,9 @@ import com.outfitgen.interface_adapter.save_outfit.SaveOutfitPresenter;
 import com.outfitgen.interface_adapter.signup.SignupController;
 import com.outfitgen.interface_adapter.signup.SignupPresenter;
 import com.outfitgen.interface_adapter.signup.SignupViewModel;
+import com.outfitgen.interface_adapter.view_folders.ViewFoldersController;
+import com.outfitgen.interface_adapter.view_folders.ViewFoldersPresenter;
+import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryDataAccessInterface;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInputBoundary;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInteractor;
@@ -37,6 +40,9 @@ import com.outfitgen.use_case.save_outfit.SaveOutfitOutputBoundary;
 import com.outfitgen.use_case.signup.SignupInputBoundary;
 import com.outfitgen.use_case.signup.SignupInteractor;
 import com.outfitgen.use_case.signup.SignupOutputBoundary;
+import com.outfitgen.use_case.view_folders.ViewFoldersInputBoundary;
+import com.outfitgen.use_case.view_folders.ViewFoldersInteractor;
+import com.outfitgen.use_case.view_folders.ViewFoldersOutputBoundary;
 import com.outfitgen.view.*;
 import com.outfitgen.entity.FolderFactory;
 import com.outfitgen.interface_adapter.save_preferences.SaveToFolderController;
@@ -219,6 +225,20 @@ public class AppBuilder {
         return this;
     }
 
+
+    // Connect the view folders use case and the Folders menu screen
+    public AppBuilder addFoldersUseCase() {
+        final ViewFoldersViewModel viewFoldersViewModel = new ViewFoldersViewModel();
+
+        final ViewFoldersOutputBoundary presenter = new ViewFoldersPresenter(viewFoldersViewModel);
+        final ViewFoldersInputBoundary interactor = new ViewFoldersInteractor(folderDataAccessObject, presenter);
+        final ViewFoldersController controller = new ViewFoldersController(interactor);
+
+        cardPanel.add(new FoldersMenuView(viewManagerModel, controller), FoldersMenuView.VIEW_NAME);
+        cardPanel.add(new ViewFoldersView(viewFoldersViewModel, viewManagerModel), ViewFoldersViewModel.VIEW_NAME);
+
+        return this;
+    }
     // Connect the save to folder use case
     public AppBuilder addSaveToFolderUseCase() {
         final SaveToFolderOutputBoundary presenter = new SaveToFolderPresenter(saveToFolderViewModel);
@@ -229,6 +249,7 @@ public class AppBuilder {
         saveToFolderController = new SaveToFolderController(saveToFolderInteractor);
 
         saveToFolderView = new SaveToFolderView(saveToFolderController, saveToFolderViewModel);
+        saveToFolderView.setViewManagerModel(viewManagerModel);
 
         cardPanel.add(saveToFolderView, SaveToFolderViewModel.VIEW_NAME);
         return this;
