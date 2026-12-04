@@ -21,6 +21,7 @@ public class Main {
                     .addLogoutUseCase()
                     .addRecommendOutfitUseCase()
                     .addSaveToFolderUseCase()
+                    .addBrowseInventoryUseCase()
                     .build();
 
             application.pack();

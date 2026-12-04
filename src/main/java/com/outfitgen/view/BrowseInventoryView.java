@@ -1,0 +1,187 @@
+package com.outfitgen.view;
+
+import com.outfitgen.interface_adapter.ViewManagerModel;
+import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryController;
+import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryDisplayItem;
+import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryState;
+import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModel;
+import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModelListener;
+import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
+import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitViewModel;
+import com.outfitgen.interface_adapter.save_outfit.SaveOutfitController;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class BrowseInventoryView extends JPanel implements BrowseInventoryViewModelListener {
+    private final BrowseInventoryViewModel viewModel;
+    private final LoggedInViewModel loggedInViewModel;
+    private final ViewManagerModel viewManagerModel;
+    private BrowseInventoryController browseController;
+    private SaveOutfitController saveController;
+
+    private final JComboBox<String> typeInput = new JComboBox<>(new String[]{
+            "Any", "Top", "Bottom", "Dress", "Outerwear", "Shoes", "Accessory"});
+    private final JComboBox<String> styleInput = new JComboBox<>(new String[]{
+            "Any", "Casual", "Formal", "Sporty", "Streetwear"});
+    private final JTextField maxPriceInput = new JTextField(10);
+    private final JButton searchButton = new JButton("Search");
+
+    private final JPanel itemsPanel = new JPanel(new GridLayout(0, 2, 10, 10));
+    private final JPanel outfitListPanel = new JPanel();
+    private final JTextField outfitNameInput = new JTextField(15);
+    private final JButton saveButton = new JButton("Save Outfit");
+    private final JButton backButton = new JButton("Back");
+    private final JLabel messageLabel = new JLabel(" ");
+
+    public BrowseInventoryView(BrowseInventoryViewModel viewModel, LoggedInViewModel loggedInViewModel,
+                               ViewManagerModel viewManagerModel) {
+        this.viewModel = viewModel;
+        this.loggedInViewModel = loggedInViewModel;
+        this.viewManagerModel = viewManagerModel;
+        viewModel.addListener(this);
+
+        setLayout(new BorderLayout(10, 10));
+
+        // Top: centered title, filters, then message (saved total / errors)
+        JLabel titleLabel = new JLabel("Browse Inventory", SwingConstants.CENTER);
+        titleLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
+
+        JPanel filterPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        filterPanel.add(new JLabel("Type:"));
+        filterPanel.add(typeInput);
+        filterPanel.add(new JLabel("Style:"));
+        filterPanel.add(styleInput);
+        filterPanel.add(new JLabel("Max price:"));
+        filterPanel.add(maxPriceInput);
+        filterPanel.add(searchButton);
+
+        messageLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        messageLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
+
+        JPanel topPanel = new JPanel(new BorderLayout());
+        topPanel.add(titleLabel, BorderLayout.NORTH);
+        topPanel.add(filterPanel, BorderLayout.CENTER);
+        topPanel.add(messageLabel, BorderLayout.SOUTH);
+        add(topPanel, BorderLayout.NORTH);
+
+        // Middle: the items
+        add(new JScrollPane(itemsPanel), BorderLayout.CENTER);
+
+        // Right side: My Outfit list
+        outfitListPanel.setLayout(new BoxLayout(outfitListPanel, BoxLayout.Y_AXIS));
+        JScrollPane outfitScroll = new JScrollPane(outfitListPanel);
+        outfitScroll.setBorder(BorderFactory.createTitledBorder("My Outfit"));
+        outfitScroll.setPreferredSize(new Dimension(220, 0));
+        add(outfitScroll, BorderLayout.EAST);
+
+        // Bottom: outfit name, save, back
+        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        bottomPanel.add(new JLabel("Outfit name:"));
+        bottomPanel.add(outfitNameInput);
+        bottomPanel.add(saveButton);
+        bottomPanel.add(backButton);
+        add(bottomPanel, BorderLayout.SOUTH);
+
+
+        searchButton.addActionListener(event -> search());
+        saveButton.addActionListener(event -> save());
+        backButton.addActionListener(event -> {
+            viewManagerModel.setState(RecommendOutfitViewModel.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
+        });
+    }
+
+    public void setBrowseController(BrowseInventoryController browseController) {
+        this.browseController = browseController;
+    }
+
+    public void setSaveController(SaveOutfitController saveController) {
+        this.saveController = saveController;
+    }
+
+    private void search() {
+        Double maxPrice;
+        try {
+            maxPrice = maxPriceInput.getText().isBlank() ? null : Double.parseDouble(maxPriceInput.getText());
+        } catch (NumberFormatException e) {
+            messageLabel.setText("Please enter a valid max price.");
+            return;
+        }
+        String type = anyToNull((String) typeInput.getSelectedItem());
+        String style = anyToNull((String) styleInput.getSelectedItem());
+        browseController.execute(type, style, maxPrice);
+    }
+
+    private void save() {
+        String username = loggedInViewModel.getState().getUsername();
+        List<String> itemIds = new ArrayList<>();
+        for (BrowseInventoryDisplayItem item : viewModel.getState().getSelectedItems()) {
+            itemIds.add(item.getId());
+        }
+        saveController.execute(username, outfitNameInput.getText(), itemIds);
+    }
+
+    private String anyToNull(String choice) {
+        if ("Any".equals(choice)) {
+            return null;
+        }
+        return choice;
+    }
+
+    // TODO (Sufia): Temporary "Add to outfit" so I could test Save Outfit
+    //  Replace this with the hand-pick panel
+    private void addToOutfit(BrowseInventoryDisplayItem item) {
+        BrowseInventoryState state = viewModel.getState();
+        List<BrowseInventoryDisplayItem> picked = new ArrayList<>(state.getSelectedItems());
+        picked.add(item);
+        state.setSelectedItems(picked);
+        viewModel.setState(state);
+        viewModel.notifyStateChanged();
+    }
+
+    @Override
+    public void stateChanged() {
+        BrowseInventoryState state = viewModel.getState();
+
+        itemsPanel.removeAll();
+        for (BrowseInventoryDisplayItem item : state.getItems()) {
+            itemsPanel.add(createItemPanel(item));
+        }
+        itemsPanel.revalidate();
+        itemsPanel.repaint();
+
+        outfitListPanel.removeAll();
+        if (state.getSelectedItems().isEmpty()) {
+            outfitListPanel.add(new JLabel("(empty)"));
+        }
+        for (BrowseInventoryDisplayItem item : state.getSelectedItems()) {
+            outfitListPanel.add(new JLabel("• " + item.getName() + "  " + item.getPrice()));
+        }
+        outfitListPanel.revalidate();
+        outfitListPanel.repaint();
+
+        if (!state.getError().isEmpty()) {
+            messageLabel.setText(state.getError());
+        } else {
+            messageLabel.setText(state.getMessage().isEmpty() ? " " : state.getMessage());
+        }
+    }
+
+    // TODO (Sufia): I added this button so I could try out Save Outfit.
+    //  You can remove it and replace with your hand-pick panel
+    private JPanel createItemPanel(BrowseInventoryDisplayItem item) {
+        JPanel panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        panel.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
+        panel.add(new JLabel(item.getName()));
+        panel.add(new JLabel("Type: " + item.getType() + " | Style: " + item.getStyle()));
+        panel.add(new JLabel("Price: " + item.getPrice() + " | Store: " + item.getStoreName()));
+        JButton addButton = new JButton("Add to outfit");
+        addButton.addActionListener(event -> addToOutfit(item));
+        panel.add(addButton);
+        return panel;
+    }
+}

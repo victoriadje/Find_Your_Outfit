@@ -25,10 +25,12 @@ public class SignupPresenter implements SignupOutputBoundary {
 
     @Override
     public void prepareSuccessView(SignupOutputData response) {
-        // On success, switch to the login view.
-        final LoginState loginState = loginViewModel.getState();
-        loginState.setUsername(response.getUsername());
+        // Log in screen starts with empty boxes
+        loginViewModel.setState(new LoginState());
         loginViewModel.notifyStateChanged();
+        // Log in screen starts with empty boxes
+        signupViewModel.setState(new SignupState());
+        signupViewModel.notifyStateChanged();
 
         viewManagerModel.setState(LoginViewModel.VIEW_NAME);
         viewManagerModel.notifyViewChanged();

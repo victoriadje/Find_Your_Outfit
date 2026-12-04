@@ -10,9 +10,9 @@ public class RecommendOutfitController {
         this.interactor = interactor;
     }
 
-    public void execute(String preferredStyle, Double budget, String location) {
+    public void execute(String preferredStyle, Double budget, String location, String gender, String colorPalette) {
 
-        RecommendOutfitInputData inputData = new RecommendOutfitInputData(preferredStyle, budget, location);
+        RecommendOutfitInputData inputData = new RecommendOutfitInputData(preferredStyle, budget, location, gender, colorPalette);
         interactor.execute(inputData);
     }
 }

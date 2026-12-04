@@ -9,10 +9,15 @@ public class RecommendOutfitInputData {
     private final String preferredStyle;
     private final Double budget;
     private final String location;
-    public RecommendOutfitInputData( String preferredStyle, Double budget, String location) {
+    private final String gender;
+    private final String colorPalette;
+
+    public RecommendOutfitInputData( String preferredStyle, Double budget, String location, String gender, String colorPalette) {
         this.preferredStyle = preferredStyle;
         this.budget = budget;
         this.location = location;
+        this.gender = gender;
+        this.colorPalette = colorPalette;
     }
 
 
@@ -27,4 +32,8 @@ public class RecommendOutfitInputData {
     public String getLocation() {
         return location;
     }
+
+    public String getGender() {return gender;}
+
+    public String getColorPalette() {return colorPalette;}
 }

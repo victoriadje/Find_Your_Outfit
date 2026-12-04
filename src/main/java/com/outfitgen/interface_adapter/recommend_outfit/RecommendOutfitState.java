@@ -1,18 +1,26 @@
 package com.outfitgen.interface_adapter.recommend_outfit;
 
-import com.outfitgen.entity.Outfit;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class RecommendOutfitState {
+
+    private List<ItemDisplayData> items = new ArrayList<>();
+
     private String location = "";
     private String style = "";
-    private Double budget;
-
+    private Double cost;
     private Double temperature;
+    private Double apparentTemperature;
+    private String weatherCondition;
     private String error = null;
-    private List<Outfit> recommendedOutfits = new ArrayList<Outfit>();
+
+    public List<ItemDisplayData> getItems() {
+        return items;
+    }
+    public void setItems(List<ItemDisplayData> items) {
+        this.items = List.copyOf(items);
+    }
 
     public String getLocation() {
         return location;
@@ -28,11 +36,11 @@ public class RecommendOutfitState {
         this.style = style;
     }
 
-    public Double getBudget() {
-        return budget;
+    public Double getTotalCost() {
+        return cost;
     }
-    public void setBudget(Double budget) {
-        this.budget = budget;
+    public void setTotalCost(Double cost) {
+        this.cost = cost;
     }
 
     public Double getTemperature() {
@@ -42,11 +50,18 @@ public class RecommendOutfitState {
         this.temperature = temperature;
     }
 
-    public List<Outfit> getRecommendedOutfits() {
-        return recommendedOutfits;
+    public Double getApparentTemperature() {
+        return apparentTemperature;
     }
-    public void setRecommendedOutfits(List<Outfit> recommendedOutfits) {
-        this.recommendedOutfits = new ArrayList<>(recommendedOutfits);
+    public void setApparentTemperature(Double apparentTemperature) {
+        this.apparentTemperature = apparentTemperature;
+    }
+
+    public String getWeatherCondition() {
+        return weatherCondition;
+    }
+    public void setWeatherCondition(String weatherCondition) {
+        this.weatherCondition = weatherCondition;
     }
 
     public String getError() {

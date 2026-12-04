@@ -1,7 +1,5 @@
 package com.outfitgen.use_case.recommend_outfit;
 
-import com.outfitgen.entity.Outfit;
-
 import java.util.List;
 
 /**
@@ -10,18 +8,47 @@ import java.util.List;
 
 public class RecommendOutfitOutputData {
 
-    private final List<Outfit> recommendedOutfit;
+    private final List<ClothingItemDataTransferObject> items;
+    private final double totalCost;
     private final String location;
     private final double temperature;
-    public RecommendOutfitOutputData(List<Outfit> recommendedOutfit, String location, double temperature) {
-        this.recommendedOutfit = recommendedOutfit;
+    private final double apparentTemperature;
+    private final String weatherCondition;
+    public RecommendOutfitOutputData(List<ClothingItemDataTransferObject> items,
+                                     double totalCost,
+                                     String location,
+                                     double temperature,
+                                     double apparentTemperature,
+                                     String weatherCondition) {
+        this.items = items;
+        this.totalCost = totalCost;
         this.location = location;
         this.temperature = temperature;
+        this.apparentTemperature = apparentTemperature;
+        this.weatherCondition = weatherCondition;
     }
 
-    public List<Outfit> getOutfit() {
-        return recommendedOutfit;
+    public List<ClothingItemDataTransferObject> getClothingItems() {
+        return items;
     }
-    public String getLocation() {return location;}
-    public double getTemperature() {return temperature;}
+
+    public double getTotalCost() {
+        return totalCost;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public double getTemperature() {
+        return temperature;
+    }
+
+    public double getApparentTemperature() {
+        return apparentTemperature;
+    }
+
+    public String getWeatherCondition() {
+        return weatherCondition;
+    }
 }
