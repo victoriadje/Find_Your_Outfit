@@ -1,4 +1,4 @@
-package com.outfitgen.use_case.recommend_outfit;
+package com.outfitgen.use_case.recommend_fit;
 
 import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Outfit;

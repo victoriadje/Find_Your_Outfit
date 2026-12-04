@@ -1,4 +1,4 @@
-package com.outfitgen.use_case.recommend_outfit;
+package com.outfitgen.use_case.recommend_fit;
 
 import java.util.List;
 
@@ -6,7 +6,7 @@ import java.util.List;
  * Output Data for the Recommend Outfit Use Case.
  */
 
-public class RecommendOutfitOutputData {
+public class RecommendFitOutputData {
 
     private final List<ClothingItemDataTransferObject> items;
     private final double totalCost;
@@ -14,12 +14,12 @@ public class RecommendOutfitOutputData {
     private final double temperature;
     private final double apparentTemperature;
     private final String weatherCondition;
-    public RecommendOutfitOutputData(List<ClothingItemDataTransferObject> items,
-                                     double totalCost,
-                                     String location,
-                                     double temperature,
-                                     double apparentTemperature,
-                                     String weatherCondition) {
+    public RecommendFitOutputData(List<ClothingItemDataTransferObject> items,
+                                  double totalCost,
+                                  String location,
+                                  double temperature,
+                                  double apparentTemperature,
+                                  String weatherCondition) {
         this.items = items;
         this.totalCost = totalCost;
         this.location = location;

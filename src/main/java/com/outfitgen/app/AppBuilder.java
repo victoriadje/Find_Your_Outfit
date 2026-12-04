@@ -3,25 +3,37 @@ package com.outfitgen.app;
 import com.outfitgen.data_access.*;
 import com.outfitgen.entity.UserFactory;
 import com.outfitgen.interface_adapter.ViewManagerModel;
+import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryController;
+import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryPresenter;
+import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModel;
 import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
 import com.outfitgen.interface_adapter.login.LoginController;
 import com.outfitgen.interface_adapter.login.LoginPresenter;
 import com.outfitgen.interface_adapter.login.LoginViewModel;
 import com.outfitgen.interface_adapter.logout.LogoutController;
 import com.outfitgen.interface_adapter.logout.LogoutPresenter;
-import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitController;
-import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitPresenter;
-import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitViewModel;
+import com.outfitgen.interface_adapter.recommend_fit.RecommendFitController;
+import com.outfitgen.interface_adapter.recommend_fit.RecommendFitPresenter;
+import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
+import com.outfitgen.interface_adapter.save_outfit.SaveOutfitController;
+import com.outfitgen.interface_adapter.save_outfit.SaveOutfitPresenter;
 import com.outfitgen.interface_adapter.signup.SignupController;
 import com.outfitgen.interface_adapter.signup.SignupPresenter;
 import com.outfitgen.interface_adapter.signup.SignupViewModel;
+import com.outfitgen.use_case.browse_inventory.BrowseInventoryDataAccessInterface;
+import com.outfitgen.use_case.browse_inventory.BrowseInventoryInputBoundary;
+import com.outfitgen.use_case.browse_inventory.BrowseInventoryInteractor;
+import com.outfitgen.use_case.browse_inventory.BrowseInventoryOutputBoundary;
 import com.outfitgen.use_case.login.LoginInputBoundary;
 import com.outfitgen.use_case.login.LoginInteractor;
 import com.outfitgen.use_case.login.LoginOutputBoundary;
 import com.outfitgen.use_case.logout.LogoutInputBoundary;
 import com.outfitgen.use_case.logout.LogoutInteractor;
 import com.outfitgen.use_case.logout.LogoutOutputBoundary;
-import com.outfitgen.use_case.recommend_outfit.*;
+import com.outfitgen.use_case.recommend_fit.*;
+import com.outfitgen.use_case.save_outfit.SaveOutfitInputBoundary;
+import com.outfitgen.use_case.save_outfit.SaveOutfitInteractor;
+import com.outfitgen.use_case.save_outfit.SaveOutfitOutputBoundary;
 import com.outfitgen.use_case.signup.SignupInputBoundary;
 import com.outfitgen.use_case.signup.SignupInteractor;
 import com.outfitgen.use_case.signup.SignupOutputBoundary;
@@ -55,7 +67,7 @@ public class AppBuilder {
 
     // Data access objects
     private final FileUserDataAccessObject userDataAccessObject = new FileUserDataAccessObject("users.csv", userFactory);
-    private final RecommendOutfitDataAccessInterface clothingDAO;
+    private final RecommendFitDataAccessInterface clothingDAO;
     private final WeatherDataAccessInterface weatherDAO;
     private final FolderFactory folderFactory = new FolderFactory();
     private final FileFolderDataAccessObject folderDataAccessObject;
@@ -73,9 +85,9 @@ public class AppBuilder {
     private LoggedInView loggedInView;
     private LoggedInViewModel loggedInViewModel;
     //Recommend Outfit
-    private RecommendOutfitView recommendOutfitView;
-    private RecommendOutfitViewModel recommendOutfitViewModel;
-    private RecommendOutfitController recommendController;
+    private RecommendFitView recommendFitView;
+    private RecommendFitViewModel recommendFitViewModel;
+    private RecommendFitController recommendController;
     //Logout
     private LogoutController logoutController;
     //Save To Folder
@@ -134,7 +146,7 @@ public class AppBuilder {
 
     public AppBuilder addRecommendOutfitView() {
 
-        recommendOutfitViewModel = new RecommendOutfitViewModel();
+        recommendFitViewModel = new RecommendFitViewModel();
 
         return this;
     }
@@ -186,17 +198,17 @@ public class AppBuilder {
 
     // Connect the recommend outfit use case
     public AppBuilder addRecommendOutfitUseCase() {
-        final RecommendOutfitOutputBoundary presenter = new RecommendOutfitPresenter(recommendOutfitViewModel);
+        final RecommendFitOutputBoundary presenter = new RecommendFitPresenter(recommendFitViewModel);
 
-        final RecommendOutfitInputBoundary recommendOutfitInteractor = new RecommendOutfitInteractor(clothingDAO, weatherDAO, presenter);
+        final RecommendFitInputBoundary recommendFitInteractor = new RecommendFitInteractor(clothingDAO, weatherDAO, presenter);
 
-        recommendController = new RecommendOutfitController(recommendOutfitInteractor);
+        recommendController = new RecommendFitController(recommendFitInteractor);
 
-        recommendOutfitView = new RecommendOutfitView(recommendController, recommendOutfitViewModel);
+        recommendFitView = new RecommendFitView(recommendController, recommendFitViewModel);
 
         // Log Out button on the Recommend Outfit screen (users land here after logging in).
-        recommendOutfitView.setLogoutController(logoutController);
-        cardPanel.add(recommendOutfitView, RecommendOutfitViewModel.VIEW_NAME);
+        recommendFitView.setLogoutController(logoutController);
+        cardPanel.add(recommendFitView, com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel.VIEW_NAME);
 
         return this;
     }
@@ -234,8 +246,8 @@ public class AppBuilder {
         final SaveOutfitInputBoundary saveInteractor = new SaveOutfitInteractor(savedOutfitDAO, savePresenter);
         browseInventoryView.setSaveController(new SaveOutfitController(saveInteractor));
 
-        recommendOutfitView.setViewManagerModel(viewManagerModel);
-        recommendOutfitView.setBrowseInventoryViewModel(browseInventoryViewModel);
+        recommendFitView.setViewManagerModel(viewManagerModel);
+        recommendFitView.setBrowseInventoryViewModel(browseInventoryViewModel);
         cardPanel.add(browseInventoryView, BrowseInventoryViewModel.VIEW_NAME);
 
         return this;

@@ -1,4 +1,4 @@
-package com.outfitgen.use_case.recommend_outfit;
+package com.outfitgen.use_case.recommend_fit;
 
 import com.outfitgen.data_access.CSVClothingRepository;
 import com.outfitgen.entity.ClothingItems;

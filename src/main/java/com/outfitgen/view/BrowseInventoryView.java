@@ -1,13 +1,9 @@
 package com.outfitgen.view;
 
 import com.outfitgen.interface_adapter.ViewManagerModel;
-import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryController;
-import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryDisplayItem;
-import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryState;
-import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModel;
-import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModelListener;
+import com.outfitgen.interface_adapter.browse_inventory.*;
 import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
-import com.outfitgen.interface_adapter.recommend_outfit.RecommendOutfitViewModel;
+import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
 import com.outfitgen.interface_adapter.save_outfit.SaveOutfitController;
 
 import javax.swing.*;
@@ -89,7 +85,7 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         searchButton.addActionListener(event -> search());
         saveButton.addActionListener(event -> save());
         backButton.addActionListener(event -> {
-            viewManagerModel.setState(RecommendOutfitViewModel.VIEW_NAME);
+            viewManagerModel.setState(RecommendFitViewModel.VIEW_NAME);
             viewManagerModel.notifyViewChanged();
         });
     }
