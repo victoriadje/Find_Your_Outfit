@@ -107,9 +107,14 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
     private void search() {
         Double maxPrice;
         try {
-            maxPrice = maxPriceInput.getText().isBlank() ? null : Double.parseDouble(maxPriceInput.getText());
+            if (maxPriceInput.getText().isBlank()) {
+                maxPrice = null;
+            }
+            else {
+                maxPrice = Double.parseDouble(maxPriceInput.getText());
+            }
         } catch (NumberFormatException e) {
-            messageLabel.setText("Please enter a valid max price.");
+            messageLabel.setText("Please enter a valid max price!");
             return;
         }
         String type = anyToNull((String) typeInput.getSelectedItem());
@@ -127,7 +132,7 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
     }
 
     private String anyToNull(String choice) {
-        if ("Any".equals(choice)) {
+        if (choice.equals("Any")) {
             return null;
         }
         return choice;
@@ -179,7 +184,7 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         if (!state.getError().isEmpty()) {
             messageLabel.setText(state.getError());
         } else {
-            messageLabel.setText(state.getMessage().isEmpty() ? " " : state.getMessage());
+            messageLabel.setText(state.getError());
         }
     }
 

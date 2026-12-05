@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Holds everything Browse Inventory screen needs to remember
+ * Holds everything Browse Inventory screen needs to remember.
  */
 public class BrowseInventoryState {
     private List<BrowseInventoryDisplayItem> items = new ArrayList<>();
@@ -14,6 +14,7 @@ public class BrowseInventoryState {
 
     /**
      * Gets the list of items that matched the user's filters.
+     *
      * @return list of items to show on screen
      */
     public List<BrowseInventoryDisplayItem> getItems() {
@@ -21,8 +22,9 @@ public class BrowseInventoryState {
     }
 
     /**
-     * Replaces the items shown on screen with new filter results
+     * Replaces the items shown on screen with new filter results.
      * Makes a copy of the given list and stores it in this class's list.
+     *
      * @param items the new list of items to show
      */
     public void setItems(List<BrowseInventoryDisplayItem> items) {
@@ -33,6 +35,7 @@ public class BrowseInventoryState {
     /**
      * Helper function: goes through items in My Outfit and makes a list of the items ids.
      * Used in autosaving when user logs out.
+     *
      * @return list of ids of the items.
      */
     public List<String> getSelectedItemIds() {
@@ -45,6 +48,7 @@ public class BrowseInventoryState {
 
     /**
      * Gets the items the user picked for their outfit.
+     *
      * @return the list of selected items
      */
     public List<BrowseInventoryDisplayItem> getSelectedItems() {
@@ -52,8 +56,9 @@ public class BrowseInventoryState {
     }
 
     /**
-     * Replaces the user's picked items with the given list
+     * Replaces the user's picked items with the given list.
      * Makes a copy of the given list and stores it in this class's list.
+     *
      * @param selectedItems the new list of selected items
      */
     public void setSelectedItems(List<BrowseInventoryDisplayItem> selectedItems) {

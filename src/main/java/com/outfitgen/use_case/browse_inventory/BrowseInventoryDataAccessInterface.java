@@ -9,8 +9,9 @@ import java.util.List;
 public interface BrowseInventoryDataAccessInterface {
 
     /**
-     * return all the clothing items in the inventory
-     * @return clothing items
+     * Return all the clothing items in the inventory.
+     *
+     * @return clothing item
      */
     List<ClothingItems> getAllItems();
 

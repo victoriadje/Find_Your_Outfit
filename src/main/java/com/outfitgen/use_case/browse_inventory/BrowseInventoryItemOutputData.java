@@ -1,5 +1,8 @@
 package com.outfitgen.use_case.browse_inventory;
 
+/**
+ * A clothing item is sent to the presenter.
+ */
 public class BrowseInventoryItemOutputData {
     private final String id;
     private final String name;
@@ -11,7 +14,22 @@ public class BrowseInventoryItemOutputData {
     private final String itemLink;
     private final String imageLink;
 
-    public BrowseInventoryItemOutputData(String id, String name, String type, String style, String color, double price, String storeName, String itemLink, String imageLink) {
+    /**
+     * Keeps the information of the item that matched the user's filter.
+     *
+     * @param id items id
+     * @param name items name
+     * @param type items type
+     * @param style items style
+     * @param color items color
+     * @param price items cost
+     * @param storeName items store
+     * @param itemLink items item link
+     * @param imageLink items image link
+     */
+    public BrowseInventoryItemOutputData(String id, String name,
+                                         String type, String style, String color, double price,
+                                         String storeName, String itemLink, String imageLink) {
         this.id = id;
         this.name = name;
         this.type = type;
@@ -23,7 +41,7 @@ public class BrowseInventoryItemOutputData {
         this.imageLink = imageLink;
     }
 
-    public String getId () {
+    public String getId() {
         return id;
     }
 
