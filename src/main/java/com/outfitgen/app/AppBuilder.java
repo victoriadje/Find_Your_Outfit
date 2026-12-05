@@ -6,6 +6,8 @@ import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryController;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryPresenter;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModel;
+import com.outfitgen.interface_adapter.handpick_outfit.HandpickOutfitController;
+import com.outfitgen.interface_adapter.handpick_outfit.HandpickOutfitPresenter;
 import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
 import com.outfitgen.interface_adapter.login.LoginController;
 import com.outfitgen.interface_adapter.login.LoginPresenter;
@@ -27,6 +29,9 @@ import com.outfitgen.use_case.browse_inventory.BrowseInventoryDataAccessInterfac
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInputBoundary;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInteractor;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryOutputBoundary;
+import com.outfitgen.use_case.handpick_outfit.HandpickOutfitInputBoundary;
+import com.outfitgen.use_case.handpick_outfit.HandpickOutfitInteractor;
+import com.outfitgen.use_case.handpick_outfit.HandpickOutfitOutputBoundary;
 import com.outfitgen.use_case.login.LoginInputBoundary;
 import com.outfitgen.use_case.login.LoginInteractor;
 import com.outfitgen.use_case.login.LoginOutputBoundary;
@@ -77,7 +82,7 @@ public class AppBuilder {
     private final WeatherDataAccessInterface weatherDAO;
     private final FolderFactory folderFactory = new FolderFactory();
     private final FileFolderDataAccessObject folderDataAccessObject;
-    private final BrowseInventoryDataAccessInterface inventoryDAO;
+    private final CSVClothingRepository inventoryDAO;
     private final FileSavedOutfitDataAccessObject savedOutfitDAO;
     private final FileAutosaveDataAccessObject autosaveDAO;
 
@@ -276,6 +281,9 @@ public class AppBuilder {
         recommendFitView.setBrowseInventoryViewModel(browseInventoryViewModel);
         cardPanel.add(browseInventoryView, BrowseInventoryViewModel.VIEW_NAME);
 
+        final HandpickOutfitOutputBoundary handpickPresenter = new HandpickOutfitPresenter(browseInventoryViewModel);
+        final HandpickOutfitInputBoundary handpickInteractor = new HandpickOutfitInteractor(inventoryDAO, handpickPresenter);
+        browseInventoryView.setHandpickController(new HandpickOutfitController(handpickInteractor));
         return this;
     }
 

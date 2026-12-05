@@ -3,14 +3,21 @@ package com.outfitgen.interface_adapter.browse_inventory;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryItemOutputData;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryOutputBoundary;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryOutputData;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class BrowseInventoryPresenter implements BrowseInventoryOutputBoundary{
+/**
+ * Turns the Browse Inventory result to what the screen displays.
+ */
+public class BrowseInventoryPresenter implements BrowseInventoryOutputBoundary {
     private final BrowseInventoryViewModel viewModel;
 
+    /**
+     * Create a presenter with the screen's view model.
+     *
+     * @param viewModel Browse inventory view model to update
+     */
     public BrowseInventoryPresenter(BrowseInventoryViewModel viewModel) {
         this.viewModel = viewModel;
     }

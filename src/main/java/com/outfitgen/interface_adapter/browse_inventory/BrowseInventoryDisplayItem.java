@@ -1,5 +1,8 @@
 package com.outfitgen.interface_adapter.browse_inventory;
 
+/**
+ * Hold one item's information to show it on screen.
+ */
 public class BrowseInventoryDisplayItem {
     private final String id;
     private final String name;
@@ -9,7 +12,20 @@ public class BrowseInventoryDisplayItem {
     private final String storeName;
     private final String imageLink;
 
-    public BrowseInventoryDisplayItem(String id, String name, String type, String style, String price, String storeName, String imageLink) {
+    /**
+     * Stores the information of the item for the screen.
+     *
+     * @param id id of the item
+     * @param name name of the item
+     * @param type type of the item
+     * @param style style of the item
+     * @param price cost of the item
+     * @param storeName store name or where to buy the item
+     * @param imageLink image link of the item
+     */
+    public BrowseInventoryDisplayItem(String id, String name, String type,
+                                      String style, String price, String storeName,
+                                      String imageLink) {
         this.id = id;
         this.name = name;
         this.type = type;

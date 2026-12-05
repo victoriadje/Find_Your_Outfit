@@ -2,6 +2,7 @@ package com.outfitgen.view;
 
 import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.browse_inventory.*;
+import com.outfitgen.interface_adapter.handpick_outfit.HandpickOutfitController;
 import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
 import com.outfitgen.interface_adapter.save_outfit.SaveOutfitController;
@@ -17,6 +18,7 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
     private final ViewManagerModel viewManagerModel;
     private BrowseInventoryController browseController;
     private SaveOutfitController saveController;
+    private HandpickOutfitController handpickController;
 
     private final JComboBox<String> typeInput = new JComboBox<>(new String[]{
             "Any", "Top", "Bottom", "Dress", "Outerwear", "Shoes", "Accessory"});
@@ -42,7 +44,7 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         setLayout(new BorderLayout(10, 10));
 
         // Top: centered title, filters, then message (saved total / errors)
-        JLabel titleLabel = new JLabel("Browse Inventory", SwingConstants.CENTER);
+        JLabel titleLabel = new JLabel("Browse Inventory & Handpick your Outfit", SwingConstants.CENTER);
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
 
         JPanel filterPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -98,12 +100,21 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         this.saveController = saveController;
     }
 
+    public void setHandpickController(HandpickOutfitController handpickController) {
+        this.handpickController = handpickController;
+    }
+
     private void search() {
         Double maxPrice;
         try {
-            maxPrice = maxPriceInput.getText().isBlank() ? null : Double.parseDouble(maxPriceInput.getText());
+            if (maxPriceInput.getText().isBlank()) {
+                maxPrice = null;
+            }
+            else {
+                maxPrice = Double.parseDouble(maxPriceInput.getText());
+            }
         } catch (NumberFormatException e) {
-            messageLabel.setText("Please enter a valid max price.");
+            messageLabel.setText("Please enter a valid max price!");
             return;
         }
         String type = anyToNull((String) typeInput.getSelectedItem());
@@ -121,19 +132,18 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
     }
 
     private String anyToNull(String choice) {
-        if ("Any".equals(choice)) {
+        if (choice.equals("Any")) {
             return null;
         }
         return choice;
     }
 
     private void addToOutfit(BrowseInventoryDisplayItem item) {
-        BrowseInventoryState state = viewModel.getState();
-        List<BrowseInventoryDisplayItem> picked = new ArrayList<>(state.getSelectedItems());
-        picked.add(item);
-        state.setSelectedItems(picked);
-        viewModel.setState(state);
-        viewModel.notifyStateChanged();
+        handpickController.addItem(viewModel.getState().getSelectedItemIds(), item.getId());
+    }
+
+    private void removeFromOutfit(BrowseInventoryDisplayItem item) {
+        handpickController.removeItem(viewModel.getState().getSelectedItemIds(), item.getId());
     }
 
     @Override
@@ -152,7 +162,9 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
             outfitListPanel.add(new JLabel("(empty)"));
         }
         for (BrowseInventoryDisplayItem item : state.getSelectedItems()) {
-            outfitListPanel.add(new JLabel("• " + item.getName() + "  " + item.getPrice()));
+//            outfitListPanel.add(new JLabel("• " + item.getName() + "  " + item.getPrice()));
+            outfitListPanel.add(createOutfitRow(item));
+
         }
         outfitListPanel.revalidate();
         outfitListPanel.repaint();
@@ -160,7 +172,7 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         if (!state.getError().isEmpty()) {
             messageLabel.setText(state.getError());
         } else {
-            messageLabel.setText(state.getMessage().isEmpty() ? " " : state.getMessage());
+            messageLabel.setText(state.getError());
         }
     }
 
