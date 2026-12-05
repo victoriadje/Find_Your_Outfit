@@ -127,8 +127,6 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         return choice;
     }
 
-    // TODO (Sufia): Temporary "Add to outfit" so I could test Save Outfit
-    //  Replace this with the hand-pick panel
     private void addToOutfit(BrowseInventoryDisplayItem item) {
         BrowseInventoryState state = viewModel.getState();
         List<BrowseInventoryDisplayItem> picked = new ArrayList<>(state.getSelectedItems());
@@ -166,8 +164,6 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         }
     }
 
-    // TODO (Sufia): I added this button so I could try out Save Outfit.
-    //  You can remove it and replace with your hand-pick panel
     private JPanel createItemPanel(BrowseInventoryDisplayItem item) {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
