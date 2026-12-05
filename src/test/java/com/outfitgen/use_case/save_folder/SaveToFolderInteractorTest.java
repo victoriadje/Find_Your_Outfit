@@ -12,7 +12,10 @@ import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputData;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 // What the interactor sends to the presenter
@@ -23,6 +26,7 @@ class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
     private InMemoryFolderDataAccessObject folderRepository;
     private SaveToFolderInteractor interactor;
     private List<Outfit> outfits;
+    private final Map<String, ClothingItems> items = new HashMap<>();
 
     @Override
     public void prepareSuccessView(SaveToFolderOutputData outputData) {
