@@ -183,6 +183,7 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
 
         String palette = (String) paletteInput.getSelectedItem();
 
+        generateButton.setText("Generating Outfit...");
         generateButton.setEnabled(false);
 
         new SwingWorker<Void, Void>() {
@@ -195,6 +196,7 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
             @Override
             protected void done() {
                 generateButton.setEnabled(true);
+                generateButton.setText("Regenerate Outfit");
 
                 try {
                     get();
@@ -241,12 +243,11 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
 
             totalCostLabel.setText("Total cost: " + state.getTotalCost());
 
-
-            System.out.println("View received items: " + state.getItems().size());
-
             for (ItemDisplayData item : state.getItems()) {
                 outfitPanel.add(createItemPanel(item));
             }
+
+            generateButton.setText("Regenerate Outfit");
 
             outfitPanel.revalidate();
             outfitPanel.repaint();
