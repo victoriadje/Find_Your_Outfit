@@ -176,6 +176,18 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         }
     }
 
+    // One row in My Outfit: the item and a button to take it out of the outfit
+    private JPanel createOutfitRow(BrowseInventoryDisplayItem item) {
+        JPanel row = new JPanel();
+        row.setLayout(new BoxLayout(row, BoxLayout.Y_AXIS));
+        row.setAlignmentX(Component.LEFT_ALIGNMENT);
+        row.add(new JLabel("• " + item.getName() + "  " + item.getPrice()));
+        JButton removeButton = new JButton("Remove");
+        removeButton.addActionListener(event -> removeFromOutfit(item));
+        row.add(removeButton);
+        return row;
+    }
+
     private JPanel createItemPanel(BrowseInventoryDisplayItem item) {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
