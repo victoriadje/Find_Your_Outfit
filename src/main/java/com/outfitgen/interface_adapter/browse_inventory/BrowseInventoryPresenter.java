@@ -37,7 +37,7 @@ public class BrowseInventoryPresenter implements BrowseInventoryOutputBoundary {
         // Old saved message from last save shouldn't stay on screen
         state.setMessage("");
         viewModel.setState(state);
-        viewModel.notifyStateChanged();
+        viewModel.firePropertyChanged();
     }
 
     @Override
@@ -47,6 +47,6 @@ public class BrowseInventoryPresenter implements BrowseInventoryOutputBoundary {
         state.setError(errorMessage);
         state.setMessage("");
         viewModel.setState(state);
-        viewModel.notifyStateChanged();
+        viewModel.firePropertyChanged();
     }
 }
