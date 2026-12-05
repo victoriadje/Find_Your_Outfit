@@ -130,7 +130,7 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
         JButton browseButton = new JButton("Browse Inventory / Handpick Outfit");
         logoutPanel.add(browseButton);
         browseButton.addActionListener(event -> {
-            viewManagerModel.setState("Browse Inventory");
+           viewManagerModel.setState(BrowseInventoryViewModel.VIEW_NAME);
             viewManagerModel.notifyViewChanged();
         });
 
