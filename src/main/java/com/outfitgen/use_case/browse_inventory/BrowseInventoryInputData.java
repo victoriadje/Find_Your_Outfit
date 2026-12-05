@@ -13,7 +13,8 @@ public class BrowseInventoryInputData {
      *
      * @param type clothing type (ex "top", "bottom", etc) or null if there are no restrictions
      * @param style style of clothing or null for no decided style
-     * @param max highest price user is willing to pay for the item choice or null if there is no limit
+     * @param max highest price user is willing to pay for the item
+     *            choice or null if there is no limit
      */
     public BrowseInventoryInputData(String type, String style, Double max) {
         this.type = type;

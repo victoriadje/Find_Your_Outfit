@@ -4,7 +4,7 @@ import com.outfitgen.use_case.browse_inventory.BrowseInventoryInputBoundary;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInputData;
 
 /**
- *
+ * 
  */
 public class BrowseInventoryController {
     private final BrowseInventoryInputBoundary interactor;
