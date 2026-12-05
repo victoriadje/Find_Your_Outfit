@@ -86,7 +86,7 @@ void addInvalidClothingItemTest() {
     interactor.addToExistingFolder(new AddToFolderInputData( "Casual Outfits",  List.of("invalid-id")    ));
 
     assertNull(success);
-    assertEquals( "Sorry! Item/s could not be found.",fail);
+    assertEquals( "Sorry! One of the items could not be found.",fail);
 
     assertTrue(folderRepository.getFolder("Casual Outfits").getOutfitList().isEmpty());
 }

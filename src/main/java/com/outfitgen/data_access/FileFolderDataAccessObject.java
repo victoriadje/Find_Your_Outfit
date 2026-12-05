@@ -48,10 +48,6 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
             save();
         }
         else {
-            final Map<String, ClothingItems> itemsById = new HashMap<>();
-            for (ClothingItems item : clothingDAO.getAllItems()) {
-                itemsById.put(item.getId(), item);
-            }
 
             try (BufferedReader reader = new BufferedReader(new FileReader(csvFile))) {
                 final String header = reader.readLine();

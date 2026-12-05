@@ -16,11 +16,11 @@ public class ViewFoldersState {
     }
 
     public List<String> getOutfitItemIdsToSave() {
-        return outfitItemIdsToSave;
+        return new ArrayList<>(outfitItemIdsToSave);
     }
 
     public void setOutfitItemIdsToSave(List<String> outfitItemIdsToSave) {
-        this.outfitItemIdsToSave = outfitItemIdsToSave;
+        this.outfitItemIdsToSave = new ArrayList<>(outfitItemIdsToSave);
     }
 
     public String getReturnViewName() {

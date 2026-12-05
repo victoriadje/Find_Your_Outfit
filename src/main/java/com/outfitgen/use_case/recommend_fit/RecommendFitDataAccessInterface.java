@@ -5,4 +5,5 @@ import java.util.List;
 
 public interface RecommendFitDataAccessInterface {
     List<ClothingItems> getAllItems();
+    ClothingItems getItemById(String id);
 }

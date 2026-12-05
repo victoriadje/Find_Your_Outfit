@@ -7,7 +7,6 @@ import com.outfitgen.interface_adapter.recommend_fit.ItemDisplayData;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitController;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitState;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderViewModel;
 import com.outfitgen.interface_adapter.view_folders.ViewFoldersController;
 import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
 
@@ -127,20 +126,12 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
         saveToFolderButton.addActionListener(event -> saveOutfitToFolder());
 
         // Browse Inventory Button: Opens the Browse Inventory screen
-        JButton browseButton = new JButton("Browse Inventory / Handpick Outfit");
+        JButton browseButton = new JButton("Browse Inventory");
         logoutPanel.add(browseButton);
         browseButton.addActionListener(event -> {
            viewManagerModel.setState(BrowseInventoryViewModel.VIEW_NAME);
             viewManagerModel.notifyViewChanged();
         });
-
-//        // Handpick Outfit button: same screen as Browse Inventory, where items are added to My Outfit
-//        JButton handpickButton = new JButton("Handpick Outfit");
-//        logoutPanel.add(handpickButton);
-//        handpickButton.addActionListener(event -> {
-//            viewManagerModel.setState(BrowseInventoryViewModel.VIEW_NAME);
-//            viewManagerModel.notifyViewChanged();
-//        });
 
         logOutButton.addActionListener(event -> {
             logoutController.execute(browseInventoryViewModel.getState().getSelectedItemIds());
