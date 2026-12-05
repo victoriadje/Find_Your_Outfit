@@ -2,17 +2,25 @@ package com.outfitgen.data_access;
 
 import com.outfitgen.entity.Folder;
 import com.outfitgen.use_case.save_to_folder.SaveToFolderDataAccessInterface;
+import com.outfitgen.use_case.view_folders.ViewFoldersDataAccessInterface;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
  * In-memory implementation of the DAO for storing folder data. This implementation does
  * NOT persist data between runs of the program.
  */
-public class InMemoryFolderDataAccessObject implements SaveToFolderDataAccessInterface {
+public class InMemoryFolderDataAccessObject implements SaveToFolderDataAccessInterface, ViewFoldersDataAccessInterface {
 
     private final Map<String, Folder> folders = new HashMap<>();
+
+    @Override
+    public List<Folder> getAllFolders() {
+        return new ArrayList<>(folders.values());
+    }
 
     @Override
     public boolean folderExistsByName(String folderName) {

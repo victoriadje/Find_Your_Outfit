@@ -7,6 +7,7 @@ import com.outfitgen.interface_adapter.recommend_fit.ItemDisplayData;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitController;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitState;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
+import com.outfitgen.interface_adapter.save_preferences.SaveToFolderViewModel;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -103,11 +104,29 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
         JButton logOutButton = new JButton("Log out");
         JPanel logoutPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         logoutPanel.add(logOutButton);
+
+        // View Folders Menu Button: option to view folders and create a folder
+        JButton foldersButton = new JButton("Folders");
+        logoutPanel.add(foldersButton);
+        foldersButton.addActionListener(event -> {
+            viewManagerModel.setState(FoldersMenuView.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
+        });
+
+
         // Browse Inventory Button: Opens the Browse Inventory screen
         JButton browseButton = new JButton("Browse Inventory");
         logoutPanel.add(browseButton);
         browseButton.addActionListener(event -> {
             viewManagerModel.setState("Browse Inventory");
+            viewManagerModel.notifyViewChanged();
+        });
+
+        // Handpick Outfit button: same screen as Browse Inventory, where items are added to My Outfit
+        JButton handpickButton = new JButton("Handpick Outfit");
+        logoutPanel.add(handpickButton);
+        handpickButton.addActionListener(event -> {
+            viewManagerModel.setState(BrowseInventoryViewModel.VIEW_NAME);
             viewManagerModel.notifyViewChanged();
         });
 

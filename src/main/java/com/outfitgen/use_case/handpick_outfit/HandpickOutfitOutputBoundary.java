@@ -1,4 +1,8 @@
 package com.outfitgen.use_case.handpick_outfit;
 
-public class HandpickOutfitOutputBoundary {
+public interface HandpickOutfitOutputBoundary {
+
+    void prepareSuccessView(HandpickOutfitOutputData output);
+
+    void prepareFailView(String errorMessage);
 }

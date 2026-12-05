@@ -2,6 +2,7 @@ package com.outfitgen.view;
 
 import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.browse_inventory.*;
+import com.outfitgen.interface_adapter.handpick_outfit.HandpickOutfitController;
 import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
 import com.outfitgen.interface_adapter.save_outfit.SaveOutfitController;
@@ -17,6 +18,7 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
     private final ViewManagerModel viewManagerModel;
     private BrowseInventoryController browseController;
     private SaveOutfitController saveController;
+    private HandpickOutfitController handpickController;
 
     private final JComboBox<String> typeInput = new JComboBox<>(new String[]{
             "Any", "Top", "Bottom", "Dress", "Outerwear", "Shoes", "Accessory"});
@@ -42,7 +44,7 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         setLayout(new BorderLayout(10, 10));
 
         // Top: centered title, filters, then message (saved total / errors)
-        JLabel titleLabel = new JLabel("Browse Inventory", SwingConstants.CENTER);
+        JLabel titleLabel = new JLabel("Browse Inventory & Handpick your Outfit", SwingConstants.CENTER);
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
 
         JPanel filterPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -98,6 +100,10 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         this.saveController = saveController;
     }
 
+    public void setHandpickController(HandpickOutfitController handpickController) {
+        this.handpickController = handpickController;
+    }
+
     private void search() {
         Double maxPrice;
         try {
@@ -132,15 +138,24 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         return choice;
     }
 
-    // TODO (Sufia): Temporary "Add to outfit" so I could test Save Outfit
-    //  Replace this with the hand-pick panel
+//    // TODO (Sufia): Temporary "Add to outfit" so I could test Save Outfit
+//    //  Replace this with the hand-pick panel
+//    private void addToOutfit(BrowseInventoryDisplayItem item) {
+//        BrowseInventoryState state = viewModel.getState();
+//        List<BrowseInventoryDisplayItem> picked = new ArrayList<>(state.getSelectedItems());
+//        picked.add(item);
+//        state.setSelectedItems(picked);
+//        viewModel.setState(state);
+//        viewModel.notifyStateChanged();
+//    }
+
+    // The view only forwards the click, the rules for what can be picked are in the interactor.
     private void addToOutfit(BrowseInventoryDisplayItem item) {
-        BrowseInventoryState state = viewModel.getState();
-        List<BrowseInventoryDisplayItem> picked = new ArrayList<>(state.getSelectedItems());
-        picked.add(item);
-        state.setSelectedItems(picked);
-        viewModel.setState(state);
-        viewModel.notifyStateChanged();
+        handpickController.addItem(viewModel.getState().getSelectedItemIds(), item.getId());
+    }
+
+    private void removeFromOutfit(BrowseInventoryDisplayItem item) {
+        handpickController.removeItem(viewModel.getState().getSelectedItemIds(), item.getId());
     }
 
     @Override
@@ -159,7 +174,9 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
             outfitListPanel.add(new JLabel("(empty)"));
         }
         for (BrowseInventoryDisplayItem item : state.getSelectedItems()) {
-            outfitListPanel.add(new JLabel("• " + item.getName() + "  " + item.getPrice()));
+//            outfitListPanel.add(new JLabel("• " + item.getName() + "  " + item.getPrice()));
+            outfitListPanel.add(createOutfitRow(item));
+
         }
         outfitListPanel.revalidate();
         outfitListPanel.repaint();
@@ -173,6 +190,17 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
 
     // TODO (Sufia): I added this button so I could try out Save Outfit.
     //  You can remove it and replace with your hand-pick panel
+    // One row in My Outfit: the item and a button to take it out of the outfit
+    private JPanel createOutfitRow(BrowseInventoryDisplayItem item) {
+        JPanel row = new JPanel();
+        row.setLayout(new BoxLayout(row, BoxLayout.Y_AXIS));
+        row.setAlignmentX(Component.LEFT_ALIGNMENT);
+        row.add(new JLabel("• " + item.getName() + "  " + item.getPrice()));
+        JButton removeButton = new JButton("Remove");
+        removeButton.addActionListener(event -> removeFromOutfit(item));
+        row.add(removeButton);
+        return row;
+    }
     private JPanel createItemPanel(BrowseInventoryDisplayItem item) {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));

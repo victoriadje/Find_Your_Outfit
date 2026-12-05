@@ -6,6 +6,8 @@ import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryController;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryPresenter;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModel;
+import com.outfitgen.interface_adapter.handpick_outfit.HandpickOutfitController;
+import com.outfitgen.interface_adapter.handpick_outfit.HandpickOutfitPresenter;
 import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
 import com.outfitgen.interface_adapter.login.LoginController;
 import com.outfitgen.interface_adapter.login.LoginPresenter;
@@ -20,10 +22,16 @@ import com.outfitgen.interface_adapter.save_outfit.SaveOutfitPresenter;
 import com.outfitgen.interface_adapter.signup.SignupController;
 import com.outfitgen.interface_adapter.signup.SignupPresenter;
 import com.outfitgen.interface_adapter.signup.SignupViewModel;
+import com.outfitgen.interface_adapter.view_folders.ViewFoldersController;
+import com.outfitgen.interface_adapter.view_folders.ViewFoldersPresenter;
+import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryDataAccessInterface;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInputBoundary;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInteractor;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryOutputBoundary;
+import com.outfitgen.use_case.handpick_outfit.HandpickOutfitInputBoundary;
+import com.outfitgen.use_case.handpick_outfit.HandpickOutfitInteractor;
+import com.outfitgen.use_case.handpick_outfit.HandpickOutfitOutputBoundary;
 import com.outfitgen.use_case.login.LoginInputBoundary;
 import com.outfitgen.use_case.login.LoginInteractor;
 import com.outfitgen.use_case.login.LoginOutputBoundary;
@@ -37,6 +45,9 @@ import com.outfitgen.use_case.save_outfit.SaveOutfitOutputBoundary;
 import com.outfitgen.use_case.signup.SignupInputBoundary;
 import com.outfitgen.use_case.signup.SignupInteractor;
 import com.outfitgen.use_case.signup.SignupOutputBoundary;
+import com.outfitgen.use_case.view_folders.ViewFoldersInputBoundary;
+import com.outfitgen.use_case.view_folders.ViewFoldersInteractor;
+import com.outfitgen.use_case.view_folders.ViewFoldersOutputBoundary;
 import com.outfitgen.view.*;
 import com.outfitgen.entity.FolderFactory;
 import com.outfitgen.interface_adapter.save_preferences.SaveToFolderController;
@@ -71,7 +82,7 @@ public class AppBuilder {
     private final WeatherDataAccessInterface weatherDAO;
     private final FolderFactory folderFactory = new FolderFactory();
     private final FileFolderDataAccessObject folderDataAccessObject;
-    private final BrowseInventoryDataAccessInterface inventoryDAO;
+    private final CSVClothingRepository inventoryDAO;
     private final FileSavedOutfitDataAccessObject savedOutfitDAO;
     private final FileAutosaveDataAccessObject autosaveDAO;
 
@@ -219,6 +230,20 @@ public class AppBuilder {
         return this;
     }
 
+
+    // Connect the view folders use case and the Folders menu screen
+    public AppBuilder addFoldersUseCase() {
+        final ViewFoldersViewModel viewFoldersViewModel = new ViewFoldersViewModel();
+
+        final ViewFoldersOutputBoundary presenter = new ViewFoldersPresenter(viewFoldersViewModel);
+        final ViewFoldersInputBoundary interactor = new ViewFoldersInteractor(folderDataAccessObject, presenter);
+        final ViewFoldersController controller = new ViewFoldersController(interactor);
+
+        cardPanel.add(new FoldersMenuView(viewManagerModel, controller), FoldersMenuView.VIEW_NAME);
+        cardPanel.add(new ViewFoldersView(viewFoldersViewModel, viewManagerModel), ViewFoldersViewModel.VIEW_NAME);
+
+        return this;
+    }
     // Connect the save to folder use case
     public AppBuilder addSaveToFolderUseCase() {
         final SaveToFolderOutputBoundary presenter = new SaveToFolderPresenter(saveToFolderViewModel);
@@ -229,6 +254,7 @@ public class AppBuilder {
         saveToFolderController = new SaveToFolderController(saveToFolderInteractor);
 
         saveToFolderView = new SaveToFolderView(saveToFolderController, saveToFolderViewModel);
+        saveToFolderView.setViewManagerModel(viewManagerModel);
 
         cardPanel.add(saveToFolderView, SaveToFolderViewModel.VIEW_NAME);
         return this;
@@ -250,6 +276,9 @@ public class AppBuilder {
         recommendFitView.setBrowseInventoryViewModel(browseInventoryViewModel);
         cardPanel.add(browseInventoryView, BrowseInventoryViewModel.VIEW_NAME);
 
+        final HandpickOutfitOutputBoundary handpickPresenter = new HandpickOutfitPresenter(browseInventoryViewModel);
+        final HandpickOutfitInputBoundary handpickInteractor = new HandpickOutfitInteractor(inventoryDAO, handpickPresenter);
+        browseInventoryView.setHandpickController(new HandpickOutfitController(handpickInteractor));
         return this;
     }
 
