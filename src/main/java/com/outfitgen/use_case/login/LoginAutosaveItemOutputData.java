@@ -1,5 +1,8 @@
 package com.outfitgen.use_case.login;
 
+/**
+ * Holds one autosaved item's info to send to the login presenter.
+ */
 public class LoginAutosaveItemOutputData {
     private final String id;
     private final String name;
@@ -9,7 +12,20 @@ public class LoginAutosaveItemOutputData {
     private final String storeName;
     private final String imageLink;
 
-    public LoginAutosaveItemOutputData(String id, String name, String type, String style, double price, String storeName, String imageLink) {
+    /**
+     * Details of one of the autosaved items.
+     *
+     * @param id of the item
+     * @param name of the item
+     * @param type of the item
+     * @param style of the item
+     * @param price of the item
+     * @param storeName of the item
+     * @param imageLink of the item
+     */
+    public LoginAutosaveItemOutputData(String id, String name, String type,
+                                       String style, double price, String storeName,
+                                       String imageLink) {
         this.id = id;
         this.name = name;
         this.type = type;
