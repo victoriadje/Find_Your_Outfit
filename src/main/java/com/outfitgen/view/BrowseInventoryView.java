@@ -11,7 +11,7 @@ import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
+//import java.util.ArrayList;
 import java.util.List;
 
 public class BrowseInventoryView extends JPanel implements BrowseInventoryViewModelListener {
@@ -34,7 +34,7 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
     private final JPanel itemsPanel = new JPanel(new GridLayout(0, 2, 10, 10));
     private final JPanel outfitListPanel = new JPanel();
     private final JTextField outfitNameInput = new JTextField(15);
-    private final JButton saveButton = new JButton("Save Outfit");
+//    private final JButton saveButton = new JButton("Save Outfit");
     private final JButton saveToFolderButton = new JButton("Save to folder");
     private final JButton backButton = new JButton("Back");
     private final JLabel messageLabel = new JLabel(" ");
@@ -84,14 +84,14 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         bottomPanel.add(new JLabel("Outfit name:"));
         bottomPanel.add(outfitNameInput);
-        bottomPanel.add(saveButton);
+//        bottomPanel.add(saveButton);
         bottomPanel.add(saveToFolderButton);
         bottomPanel.add(backButton);
         add(bottomPanel, BorderLayout.SOUTH);
 
 
         searchButton.addActionListener(event -> search());
-        saveButton.addActionListener(event -> save());
+//        saveButton.addActionListener(event -> save());
         saveToFolderButton.addActionListener(event -> saveToFolder());
         backButton.addActionListener(event -> {
             viewManagerModel.setState(RecommendFitViewModel.VIEW_NAME);
@@ -137,20 +137,22 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         browseController.execute(type, style, maxPrice);
     }
 
-    private void save() {
-        String username = loggedInViewModel.getState().getUsername();
-        List<String> itemIds = new ArrayList<>();
-        for (BrowseInventoryDisplayItem item : viewModel.getState().getSelectedItems()) {
-            itemIds.add(item.getId());
-        }
-        saveController.execute(username, outfitNameInput.getText(), itemIds);
-    }
+//    private void save() {
+//        String username = loggedInViewModel.getState().getUsername();
+//        List<String> itemIds = new ArrayList<>();
+//        for (BrowseInventoryDisplayItem item : viewModel.getState().getSelectedItems()) {
+//            itemIds.add(item.getId());
+//        }
+//        saveController.execute(username, outfitNameInput.getText(), itemIds);
+//    }
 
     // Opens the list of folders so the handpicked outfit can be saved to one of them
     private void saveToFolder() {
+        String username = loggedInViewModel.getState().getUsername();
         List<String> itemIds = viewModel.getState().getSelectedItemIds();
-        if (itemIds.isEmpty()) {
-            messageLabel.setText("Add some items to your outfit first.");
+        saveController.execute(username, outfitNameInput.getText(), itemIds);
+        if (!viewModel.getState().getError().isEmpty()) {
+            // The outfit could not be saved (no name, empty outfit...), the error is shown on the screen
             return;
         }
         viewFoldersViewModel.getState().setOutfitItemIdsToSave(itemIds);
