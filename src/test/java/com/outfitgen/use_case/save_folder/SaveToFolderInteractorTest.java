@@ -27,6 +27,99 @@ class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
     private SaveToFolderInteractor interactor;
     private List<Outfit> outfits;
     private final Map<String, ClothingItems> items = new HashMap<>();
+@Test
+void addToExistingFolderSuccessTest() {
+    ClothingItems top = item("1", "Top", 20.0);
+    ClothingItems bottom = item("2", "Bottom", 30.0);
+    ClothingItems shoes = item("3", "Shoes", 40.0);
+
+    folderRepository.addItem(top);
+    folderRepository.addItem(bottom);
+    folderRepository.addItem(shoes);
+    Folder folder = new Folder( "Casual Outfits", "My outfits",new ArrayList<>()
+    folderRepository.save(folder);
+
+    );
+
+    interactor.addToExistingFolder(new AddToFolderInputData( "Casual Outfits", List.of("1", "2", "3")));
+
+    assertNotNull(success);
+    assertNull(fail);
+
+    Folder savedFolder = folderRepository.getFolder("Casual Outfits");
+
+    assertEquals(1,     savedFolder.getOutfitList().size());
+    assertEquals(3, savedFolder.getOutfitList().get(0).getItems().size());
+}
+
+@Test
+void addToNonexistentFolderTest() {
+    interactor.addToExistingFolder(new AddToFolderInputData("Nonexistent Folder",List.of("1") ));
+
+    assertNull(success);
+    assertEquals(  "Nonexistent Folder: Folder does not exist.",fail);
+}
+
+@Test
+void addToBlankFolderNameTest() {
+    interactor.addToExistingFolder(new AddToFolderInputData("", List.of("1") ));
+
+    assertNull(success);
+    assertEquals("Please choose a folder.", fail);
+}
+@Test
+void addEmptyOutfitTest() {
+    Folder folder = new Folder( "Casual Outfits", "My outfits",  new ArrayList<>()));
+    
+    folderRepository.save(folder);
+   
+
+    interactor.addToExistingFolder(new AddToFolderInputData( "Casual Outfits", List.of() ));
+
+    assertNull(success);
+    assertEquals("There is no outfit to save.", fail);
+
+    assertTrue(folderRepository.getFolder("Casual Outfits").getOutfitList().isEmpty());
+}
+
+@Test
+void addInvalidClothingItemTest() {
+   Folder folder = new Folder("Casual Outfits","My outfits",new ArrayList<>()));
+
+    folderRepository.save(folder);
+    
+
+    interactor.addToExistingFolder(new AddToFolderInputData( "Casual Outfits",  List.of("invalid-id")    ));
+
+    assertNull(success);
+    assertEquals( "Sorry! Item/s could not be found.",fail);
+
+    assertTrue(folderRepository.getFolder("Casual Outfits").getOutfitList().isEmpty());
+}
+
+@Test
+void addDuplicateOutfitTest() {
+    ClothingItems top = item("1", "Top", 20.0);
+    ClothingItems bottom = item("2", "Bottom", 30.0);
+
+    folderRepository.addItem(top);
+    folderRepository.addItem(bottom);
+
+    Outfit existingOutfit = new Outfit(List.of(top, bottom));
+
+   Folder folder = new Folder("Casual Outfits","My outfits",new ArrayList<>(List.of(existingOutfit))  ));
+
+   folderRepository.save(folder)
+    interactor.addToExistingFolder(new AddToFolderInputData(
+            "Casual Outfits",
+            List.of("1", "2")
+    ));
+
+    assertNull(success);
+    assertEquals( "That outfit is already in Casual Outfits.",fail);
+
+    assertEquals(1, folderRepository.getFolder("Casual Outfits").getOutfitList().size());
+}
 
     @Override
     public void prepareSuccessView(SaveToFolderOutputData outputData) {
