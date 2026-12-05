@@ -5,16 +5,11 @@ import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Folder;
 import com.outfitgen.entity.FolderFactory;
 import com.outfitgen.entity.Outfit;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderInputData;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderInteractor;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputBoundary;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputData;
+import com.outfitgen.use_case.save_to_folder.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,7 +21,6 @@ class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
     private InMemoryFolderDataAccessObject folderRepository;
     private SaveToFolderInteractor interactor;
     private List<Outfit> outfits;
-    private final Map<String, ClothingItems> items = new HashMap<>();
 @Test
 void addToExistingFolderSuccessTest() {
     ClothingItems top = item("1", "Top", 20.0);
@@ -36,10 +30,10 @@ void addToExistingFolderSuccessTest() {
     folderRepository.addItem(top);
     folderRepository.addItem(bottom);
     folderRepository.addItem(shoes);
-    Folder folder = new Folder( "Casual Outfits", "My outfits",new ArrayList<>()
+    Folder folder = new Folder("Casual Outfits", "My outfits", new ArrayList<>());
     folderRepository.save(folder);
 
-    );
+
 
     interactor.addToExistingFolder(new AddToFolderInputData( "Casual Outfits", List.of("1", "2", "3")));
 
@@ -69,7 +63,7 @@ void addToBlankFolderNameTest() {
 }
 @Test
 void addEmptyOutfitTest() {
-    Folder folder = new Folder( "Casual Outfits", "My outfits",  new ArrayList<>()));
+    Folder folder = new Folder( "Casual Outfits", "My outfits",  new ArrayList<>());
     
     folderRepository.save(folder);
    
@@ -84,7 +78,7 @@ void addEmptyOutfitTest() {
 
 @Test
 void addInvalidClothingItemTest() {
-   Folder folder = new Folder("Casual Outfits","My outfits",new ArrayList<>()));
+   Folder folder = new Folder("Casual Outfits","My outfits",new ArrayList<>());
 
     folderRepository.save(folder);
     
@@ -107,9 +101,10 @@ void addDuplicateOutfitTest() {
 
     Outfit existingOutfit = new Outfit(List.of(top, bottom));
 
-   Folder folder = new Folder("Casual Outfits","My outfits",new ArrayList<>(List.of(existingOutfit))  ));
+   Folder folder = new Folder("Casual Outfits","My outfits",
+           new ArrayList<>(List.of(existingOutfit))  );
 
-   folderRepository.save(folder)
+   folderRepository.save(folder);
     interactor.addToExistingFolder(new AddToFolderInputData(
             "Casual Outfits",
             List.of("1", "2")
