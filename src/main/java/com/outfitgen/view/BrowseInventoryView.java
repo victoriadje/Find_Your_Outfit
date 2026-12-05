@@ -6,6 +6,8 @@ import com.outfitgen.interface_adapter.handpick_outfit.HandpickOutfitController;
 import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
 import com.outfitgen.interface_adapter.save_outfit.SaveOutfitController;
+import com.outfitgen.interface_adapter.view_folders.ViewFoldersController;
+import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -19,6 +21,8 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
     private BrowseInventoryController browseController;
     private SaveOutfitController saveController;
     private HandpickOutfitController handpickController;
+    private ViewFoldersController viewFoldersController;
+    private ViewFoldersViewModel viewFoldersViewModel;
 
     private final JComboBox<String> typeInput = new JComboBox<>(new String[]{
             "Any", "Top", "Bottom", "Dress", "Outerwear", "Shoes", "Accessory"});
@@ -31,6 +35,7 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
     private final JPanel outfitListPanel = new JPanel();
     private final JTextField outfitNameInput = new JTextField(15);
     private final JButton saveButton = new JButton("Save Outfit");
+    private final JButton saveToFolderButton = new JButton("Save to folder");
     private final JButton backButton = new JButton("Back");
     private final JLabel messageLabel = new JLabel(" ");
 
@@ -44,7 +49,7 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         setLayout(new BorderLayout(10, 10));
 
         // Top: centered title, filters, then message (saved total / errors)
-        JLabel titleLabel = new JLabel("Browse Inventory & Handpick your Outfit", SwingConstants.CENTER);
+        JLabel titleLabel = new JLabel("Browse Inventory or Handpick an outfit!", SwingConstants.CENTER);
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
 
         JPanel filterPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -80,12 +85,14 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         bottomPanel.add(new JLabel("Outfit name:"));
         bottomPanel.add(outfitNameInput);
         bottomPanel.add(saveButton);
+        bottomPanel.add(saveToFolderButton);
         bottomPanel.add(backButton);
         add(bottomPanel, BorderLayout.SOUTH);
 
 
         searchButton.addActionListener(event -> search());
         saveButton.addActionListener(event -> save());
+        saveToFolderButton.addActionListener(event -> saveToFolder());
         backButton.addActionListener(event -> {
             viewManagerModel.setState(RecommendFitViewModel.VIEW_NAME);
             viewManagerModel.notifyViewChanged();
@@ -102,6 +109,14 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
 
     public void setHandpickController(HandpickOutfitController handpickController) {
         this.handpickController = handpickController;
+    }
+
+    public void setViewFoldersController(ViewFoldersController viewFoldersController) {
+        this.viewFoldersController = viewFoldersController;
+    }
+
+    public void setViewFoldersViewModel(ViewFoldersViewModel viewFoldersViewModel) {
+        this.viewFoldersViewModel = viewFoldersViewModel;
     }
 
     private void search() {
@@ -129,6 +144,20 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
             itemIds.add(item.getId());
         }
         saveController.execute(username, outfitNameInput.getText(), itemIds);
+    }
+
+    // Opens the list of folders so the handpicked outfit can be saved to one of them
+    private void saveToFolder() {
+        List<String> itemIds = viewModel.getState().getSelectedItemIds();
+        if (itemIds.isEmpty()) {
+            messageLabel.setText("Add some items to your outfit first.");
+            return;
+        }
+        viewFoldersViewModel.getState().setOutfitItemIdsToSave(itemIds);
+        viewFoldersViewModel.getState().setReturnViewName(BrowseInventoryViewModel.VIEW_NAME);
+        viewFoldersController.execute();
+        viewManagerModel.setState(ViewFoldersViewModel.VIEW_NAME);
+        viewManagerModel.notifyViewChanged();
     }
 
     private String anyToNull(String choice) {

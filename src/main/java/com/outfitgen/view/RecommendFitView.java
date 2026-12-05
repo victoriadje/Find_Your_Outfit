@@ -127,20 +127,20 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
         saveToFolderButton.addActionListener(event -> saveOutfitToFolder());
 
         // Browse Inventory Button: Opens the Browse Inventory screen
-        JButton browseButton = new JButton("Browse Inventory");
+        JButton browseButton = new JButton("Browse Inventory / Handpick Outfit");
         logoutPanel.add(browseButton);
         browseButton.addActionListener(event -> {
             viewManagerModel.setState("Browse Inventory");
             viewManagerModel.notifyViewChanged();
         });
 
-        // Handpick Outfit button: same screen as Browse Inventory, where items are added to My Outfit
-        JButton handpickButton = new JButton("Handpick Outfit");
-        logoutPanel.add(handpickButton);
-        handpickButton.addActionListener(event -> {
-            viewManagerModel.setState(BrowseInventoryViewModel.VIEW_NAME);
-            viewManagerModel.notifyViewChanged();
-        });
+//        // Handpick Outfit button: same screen as Browse Inventory, where items are added to My Outfit
+//        JButton handpickButton = new JButton("Handpick Outfit");
+//        logoutPanel.add(handpickButton);
+//        handpickButton.addActionListener(event -> {
+//            viewManagerModel.setState(BrowseInventoryViewModel.VIEW_NAME);
+//            viewManagerModel.notifyViewChanged();
+//        });
 
         logOutButton.addActionListener(event -> {
             logoutController.execute(browseInventoryViewModel.getState().getSelectedItemIds());
@@ -200,6 +200,7 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
             itemIds.add(item.getId());
         }
         viewFoldersViewModel.getState().setOutfitItemIdsToSave(itemIds);
+        viewFoldersViewModel.getState().setReturnViewName(RecommendFitViewModel.VIEW_NAME);
         viewFoldersController.execute();
         viewManagerModel.setState(ViewFoldersViewModel.VIEW_NAME);
         viewManagerModel.notifyViewChanged();

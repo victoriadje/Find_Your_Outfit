@@ -114,7 +114,7 @@ public class ViewFoldersView extends JPanel implements PropertyChangeListener {
     private void finishSavingOutfit() {
         viewModel.getState().setOutfitItemIdsToSave(new ArrayList<>());
         updateMode();
-        viewManagerModel.setState(RecommendFitViewModel.VIEW_NAME);
+        viewManagerModel.setState(viewModel.getState().getReturnViewName());
         viewManagerModel.notifyViewChanged();
     }
 
