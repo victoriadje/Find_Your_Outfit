@@ -23,6 +23,7 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
     private final File csvFile;
     private final Map<String, Integer> headers = new LinkedHashMap<>();
     private final Map<String, Folder> folders = new HashMap<>();
+    private final Map<String, ClothingItems> itemsById = new HashMap<>();
     /**
      * For saving to and reading from a local file.
      * @param csvPath the path of the file to save to
@@ -34,6 +35,11 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
                                       RecommendFitDataAccessInterface clothingDAO){
 
         csvFile = new File(csvPath);
+
+        for (ClothingItems item : clothingDAO.getAllItems()) {
+            itemsById.put(item.getId(), item);
+        }
+
         headers.put("folderName", 0);
         headers.put("description", 1);
         headers.put("outfits", 2);
@@ -83,6 +89,9 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
         }
 
     }
+    @Override
+    public ClothingItems getItemById(String id) {
+        return itemsById.get(id);}
 
     private void save() {
         final BufferedWriter writer;
