@@ -60,7 +60,8 @@ public class SaveToFolderInteractor implements SaveToFolderInputBoundary {
             folderPresenter.prepareFailView("Please choose a folder.");
             return;
         }
-        if (!folderDAO.folderExistsByName(folderName)) {
+        final Folder folder = folderDAO.getFolder(folderName);
+        if (folder == null) {
             folderPresenter.prepareFailView(folderName + ": Folder does not exist.");
             return;
         }
@@ -79,8 +80,6 @@ public class SaveToFolderInteractor implements SaveToFolderInputBoundary {
             }
             items.add(item);
         }
-
-        final Folder folder = folderDAO.getFolder(folderName);
 
         // The same outfit (same items) should not be added to a folder twice
         final Set<String> newIds = new HashSet<>(itemIds);

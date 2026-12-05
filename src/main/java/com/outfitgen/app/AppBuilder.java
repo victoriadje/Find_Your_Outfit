@@ -240,7 +240,6 @@ public class AppBuilder {
         final ViewFoldersController controller = new ViewFoldersController(interactor);
 
         cardPanel.add(new FoldersMenuView(viewManagerModel, controller), FoldersMenuView.VIEW_NAME);
-//        cardPanel.add(new ViewFoldersView(viewFoldersViewModel, viewManagerModel), ViewFoldersViewModel.VIEW_NAME);
         cardPanel.add(new ViewFoldersView(viewFoldersViewModel, viewManagerModel,
                 saveToFolderController, saveToFolderViewModel), ViewFoldersViewModel.VIEW_NAME);
 
