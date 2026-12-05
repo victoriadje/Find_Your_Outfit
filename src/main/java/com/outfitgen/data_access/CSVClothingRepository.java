@@ -4,6 +4,7 @@ package com.outfitgen.data_access;
 
 import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryDataAccessInterface;
+import com.outfitgen.use_case.handpick_outfit.HandpickOutfitDataAccessInterface;
 import com.outfitgen.use_case.recommend_fit.RecommendFitDataAccessInterface;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
@@ -20,7 +21,8 @@ import java.util.List;
 /**
  * Reads the CSV clothing repository and creates ClothingItem objects
  */
-public class CSVClothingRepository implements RecommendFitDataAccessInterface, BrowseInventoryDataAccessInterface {
+public class CSVClothingRepository implements RecommendFitDataAccessInterface, BrowseInventoryDataAccessInterface,
+        HandpickOutfitDataAccessInterface {
 
     private final String filePath;
 
@@ -67,5 +69,15 @@ public class CSVClothingRepository implements RecommendFitDataAccessInterface, B
             throw new IllegalStateException("Unable to read clothing database file", e);
         }
         return clothingItems;
+    }
+
+    @Override
+    public ClothingItems getItemById(String id) {
+        for (ClothingItems item : getAllItems()) {
+            if (item.getId().equals(id)) {
+                return item;
+            }
+        }
+        return null;
     }
 }
