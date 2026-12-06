@@ -1,6 +1,6 @@
 package com.outfitgen.use_case.recommend_fit;
 
-public class ClothingItemDataTransferObject {
+public class RecommendFitItemOutputData {
 
     private final String id;
     private final String name;
@@ -11,7 +11,7 @@ public class ClothingItemDataTransferObject {
     private final String itemLink;
     private final String imageLink;
 
-    public ClothingItemDataTransferObject(
+    public RecommendFitItemOutputData(
             String id,
             String name,
             String type,
