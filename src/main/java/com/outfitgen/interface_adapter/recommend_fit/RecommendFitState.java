@@ -3,6 +3,9 @@ package com.outfitgen.interface_adapter.recommend_fit;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The State information representing the user's outfit choices.
+ */
 public class RecommendFitState {
 
     private List<ItemDisplayData> items = new ArrayList<>();
