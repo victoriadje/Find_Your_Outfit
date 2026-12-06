@@ -20,9 +20,9 @@ import com.outfitgen.interface_adapter.recommend_fit.RecommendFitPresenter;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
 import com.outfitgen.interface_adapter.save_outfit.SaveOutfitController;
 import com.outfitgen.interface_adapter.save_outfit.SaveOutfitPresenter;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderController;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderPresenter;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderViewModel;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderController;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderPresenter;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
 import com.outfitgen.interface_adapter.signup.SignupController;
 import com.outfitgen.interface_adapter.signup.SignupPresenter;
 import com.outfitgen.interface_adapter.signup.SignupViewModel;
@@ -42,7 +42,6 @@ import com.outfitgen.use_case.logout.LogoutInputBoundary;
 import com.outfitgen.use_case.logout.LogoutInteractor;
 import com.outfitgen.use_case.logout.LogoutOutputBoundary;
 import com.outfitgen.use_case.recommend_fit.*;
-//import com.outfitgen.use_case.recommend_fit.strategy.BestMatchFitStrategy;
 import com.outfitgen.use_case.recommend_fit.strategy.CheapestFitStrategy;
 import com.outfitgen.use_case.recommend_fit.strategy.FitGenerationStrategy;
 import com.outfitgen.use_case.recommend_fit.strategy.RandomFitStrategy;
@@ -72,6 +71,7 @@ public class AppBuilder {
     private final UserFactory userFactory = new UserFactory();
 
     private final ViewManagerModel viewManagerModel = new ViewManagerModel();
+    private final ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
 
     // Data access objects
     private final FileUserDataAccessObject userDataAccessObject = new FileUserDataAccessObject("users.csv", userFactory);
