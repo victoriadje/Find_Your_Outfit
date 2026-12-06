@@ -3,7 +3,7 @@ package com.outfitgen.interface_adapter;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 
-public class ViewModel<T> {
+public abstract class ViewModel<T> {
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
     private T state;
     private final String viewName;
@@ -26,6 +26,11 @@ public class ViewModel<T> {
 
     public void addPropertyChangeListener(PropertyChangeListener listener) {
         this.support.addPropertyChangeListener(listener);
+    }
+
+    public void removePropertyChangeListener(
+            PropertyChangeListener listener) {
+        support.removePropertyChangeListener(listener);
     }
 
     // This gets called by the Presenter when it is done updating the RecommendFitViewModel. (Note that this delegates to a helper method.)
