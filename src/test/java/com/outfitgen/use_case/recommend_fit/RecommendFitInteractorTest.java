@@ -57,6 +57,15 @@ public class RecommendFitInteractorTest {
         public List<ClothingItems> getAllItems() {
             return new ArrayList<>(items);
         }
+        @Override
+        public ClothingItems getItemById(String id) {
+            for (ClothingItems item : items) {
+                if (item.getId().equals(id)) {
+                    return item;
+                }
+            }
+            return null;
+        }
     }
 
     @BeforeEach

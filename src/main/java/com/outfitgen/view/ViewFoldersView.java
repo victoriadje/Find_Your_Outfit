@@ -1,6 +1,9 @@
 package com.outfitgen.view;
 
 import com.outfitgen.interface_adapter.ViewManagerModel;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderController;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderState;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
 import com.outfitgen.interface_adapter.view_folders.FolderDisplayData;
 import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
 
@@ -22,9 +25,23 @@ public class ViewFoldersView extends JPanel implements PropertyChangeListener {
 
     private List<FolderDisplayData> folders = new ArrayList<>();
 
-    public ViewFoldersView(ViewFoldersViewModel viewModel, ViewManagerModel viewManagerModel) {
+    private final JLabel subtitleLabel = new JLabel("Select a folder to view its saved outfits.");
+    // Only shown when a generated outfit is waiting to be saved
+    private final JButton saveHereButton = new JButton("Save outfit to this folder");
+    private final ViewManagerModel viewManagerModel;
+    private final SaveToFolderController saveToFolderController;
+    private final SaveToFolderViewModel saveToFolderViewModel;
+    private String folderBeingSavedTo;
+
+    public ViewFoldersView(ViewFoldersViewModel viewModel, ViewManagerModel viewManagerModel,
+                           SaveToFolderController saveToFolderController,
+                           SaveToFolderViewModel saveToFolderViewModel) {
         this.viewModel = viewModel;
+        this.viewManagerModel = viewManagerModel;
+        this.saveToFolderController = saveToFolderController;
+        this.saveToFolderViewModel = saveToFolderViewModel;
         viewModel.addPropertyChangeListener(this);
+        saveToFolderViewModel.addPropertyChangeListener(this::saveToFolderResult);
 
         setLayout(new BorderLayout(10, 10));
 
@@ -32,7 +49,7 @@ public class ViewFoldersView extends JPanel implements PropertyChangeListener {
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
         titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel subtitleLabel = new JLabel("Select a folder to view its saved outfits.");
+//        JLabel subtitleLabel = new JLabel("Select a folder to view its saved outfits.");
         subtitleLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
         subtitleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
@@ -55,23 +72,74 @@ public class ViewFoldersView extends JPanel implements PropertyChangeListener {
 
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton backButton = new JButton("Back");
+        saveHereButton.setVisible(false);
+        bottomPanel.add(saveHereButton);
         bottomPanel.add(backButton);
 
         add(topPanel, BorderLayout.NORTH);
         add(listScrollPane, BorderLayout.WEST);
         add(detailsScrollPane, BorderLayout.CENTER);
         add(bottomPanel, BorderLayout.SOUTH);
-
         folderList.addListSelectionListener(event -> {
             if (!event.getValueIsAdjusting()) {
                 showDetails(folderList.getSelectedIndex());
             }
         });
 
-        backButton.addActionListener(event -> {
-            viewManagerModel.setState(FoldersMenuView.VIEW_NAME);
-            viewManagerModel.notifyViewChanged();
+        saveHereButton.addActionListener(event -> {
+            final int index = folderList.getSelectedIndex();
+            if (index >= 0 && index < folders.size()) {
+                folderBeingSavedTo = folders.get(index).getName();
+                saveToFolderController.addToFolder(folderBeingSavedTo,
+                        viewModel.getState().getOutfitItemIdsToSave());
+            }
         });
+
+        backButton.addActionListener(event -> {
+//            viewManagerModel.setState(FoldersMenuView.VIEW_NAME);
+//            viewManagerModel.notifyViewChanged();
+            if (viewModel.getState().isSavingOutfit()) {
+                // Cancel: forget the outfit and go back to the generated outfit
+                finishSavingOutfit();
+            }
+            else {
+                viewManagerModel.setState(FoldersMenuView.VIEW_NAME);
+                viewManagerModel.notifyViewChanged();
+            }
+        });
+    }
+
+    // Leave "save outfit" mode and go back to the screen the outfit was generated on.
+    private void finishSavingOutfit() {
+        viewModel.getState().setOutfitItemIdsToSave(new ArrayList<>());
+        updateMode();
+        viewManagerModel.setState(viewModel.getState().getReturnViewName());
+        viewManagerModel.notifyViewChanged();
+    }
+
+    // Shows the "Save outfit to this folder" button only when there is an outfit to save.
+    private void updateMode() {
+        final boolean saving = viewModel.getState().isSavingOutfit();
+        saveHereButton.setVisible(saving);
+        saveHereButton.setEnabled(!folders.isEmpty());
+        subtitleLabel.setText(saving
+                ? "Select a folder to save your outfit to."
+                : "Select a folder to view its saved outfits.");
+    }
+
+    // Called when the save to folder use case finishes (only matters while saving a generated outfit).
+    private void saveToFolderResult(PropertyChangeEvent event) {
+        if (!"state".equals(event.getPropertyName()) || !viewModel.getState().isSavingOutfit()) {
+            return;
+        }
+        final SaveToFolderState state = saveToFolderViewModel.getState();
+        if (state.getError() != null) {
+            JOptionPane.showMessageDialog(this, state.getError());
+        }
+        else {
+            JOptionPane.showMessageDialog(this, "Outfit saved to \"" + folderBeingSavedTo + "\".");
+            finishSavingOutfit();
+        }
     }
 
     @Override
@@ -85,6 +153,7 @@ public class ViewFoldersView extends JPanel implements PropertyChangeListener {
                     folderListModel.addElement(folder.getName());
                 }
 
+                updateMode();
                 if (folders.isEmpty()) {
                     detailsArea.setText("No folders yet. Go back and choose New Folder to make one.");
                 } else {

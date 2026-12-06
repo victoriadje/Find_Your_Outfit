@@ -2,7 +2,7 @@ package com.outfitgen.view;
 
 import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderViewModel;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
 import com.outfitgen.interface_adapter.view_folders.ViewFoldersController;
 import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
 

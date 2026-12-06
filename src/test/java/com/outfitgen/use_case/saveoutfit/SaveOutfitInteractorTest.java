@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -138,7 +139,7 @@ public class SaveOutfitInteractorTest {
         // Victoria previously has a gym outfit saved, can't save with the same name
         List<ClothingItems> saved = new ArrayList<>();
         saved.add(item("T1", "top", 20));
-        savedOutfit.save("Victoria", "Gym", new Outfit(saved));
+        savedOutfit.save("Victoria", "Gym", new Outfit(UUID.randomUUID().toString(), saved));
 
         SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "Gym", fit);
 
@@ -151,7 +152,7 @@ public class SaveOutfitInteractorTest {
     @Test
     void sameNameDiffUserTest() {
         // Sufia is her own user and her outfit name should not interrupt Victoria's outfit name
-        savedOutfit.save("Sufia", "Gym", new Outfit(new ArrayList<>()));
+        savedOutfit.save("Sufia", "Gym", new Outfit(UUID.randomUUID().toString(), new ArrayList<>()));
 
         SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "Gym", fit);
 

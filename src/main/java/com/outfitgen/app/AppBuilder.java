@@ -113,9 +113,10 @@ public class AppBuilder {
 
         weatherDAO = new WeatherDataAccessObject();
 
-        folderDataAccessObject = new FileFolderDataAccessObject("folders.csv", folderFactory, clothingDAO);
+//        folderDataAccessObject = new FileFolderDataAccessObject("folders.csv", folderFactory, clothingDAO);
         inventoryDAO = new CSVClothingRepository("src/main/java/com/outfitgen/data_access/SavedRepository");
 
+        folderDataAccessObject = new FileFolderDataAccessObject("folders.csv", folderFactory, inventoryDAO);
         savedOutfitDAO = new FileSavedOutfitDataAccessObject("saved_outfits.csv", inventoryDAO);
 
         autosaveDAO = new FileAutosaveDataAccessObject("autosave.csv", inventoryDAO);
@@ -252,8 +253,16 @@ public class AppBuilder {
         final ViewFoldersController controller = new ViewFoldersController(interactor);
 
         cardPanel.add(new FoldersMenuView(viewManagerModel, controller), FoldersMenuView.VIEW_NAME);
-        cardPanel.add(new ViewFoldersView(viewFoldersViewModel, viewManagerModel), ViewFoldersViewModel.VIEW_NAME);
+        cardPanel.add(new ViewFoldersView(viewFoldersViewModel, viewManagerModel,
+                saveToFolderController, saveToFolderViewModel), ViewFoldersViewModel.VIEW_NAME);
 
+        // The generated outfit screen's Save to folder button opens that folder list.
+        recommendFitView.setViewFoldersController(controller);
+        recommendFitView.setViewFoldersViewModel(viewFoldersViewModel);
+
+        // The handpick screen's Save to folder button opens the same folder list
+        browseInventoryView.setViewFoldersController(controller);
+        browseInventoryView.setViewFoldersViewModel(viewFoldersViewModel);
         return this;
     }
     // Connect the save to folder use case

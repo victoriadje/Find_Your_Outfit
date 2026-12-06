@@ -1,24 +1,20 @@
 package com.outfitgen.use_case.save_to_folder;
 
-import com.outfitgen.entity.Outfit;
-
-import java.util.List;
-
 /**
  * Output data for the UserChoices use case
  */
 public class SaveToFolderOutputData {
     private final String folderName;
-    private final List<Outfit> outfits;
+    private final int outfitCount;
     private final String description ;
 
-    public SaveToFolderOutputData(String folderName, List<Outfit> outfits, String description) {
+    public SaveToFolderOutputData(String folderName, int outfitCount, String description) {
         this.folderName = folderName;
-        this.outfits = outfits;
+        this.outfitCount = outfitCount;
         this.description = description;
     }
 
     public String getFolderName() { return folderName; }
-    public List<Outfit> getOutfits() { return outfits; }
+    public int getOutfitCount() { return outfitCount; }
     public String getDescription() { return description; }
 }

@@ -1,36 +1,24 @@
 package com.outfitgen.use_case.save_to_folder;
 
-import com.outfitgen.entity.Outfit;
-
 import java.util.List;
-
+/**
+ * Input data for creating a folder containing outfits.
+ */
 public class SaveToFolderInputData {
-    private String folderName;
-    private String description;
-    private List<Outfit> outfits;
-    public SaveToFolderInputData(String folderName, String description, List<Outfit> outfits) {
+    private final String folderName;
+    private final String description;
+    private final List<String> itemIds;
+
+    public SaveToFolderInputData(String folderName, String description, List<String> itemIds) {
         this.folderName = folderName;
         this.description = description;
-        this.outfits = outfits;
+        this.itemIds = List.copyOf(itemIds);
 
     }
 
     public String getFolderName() { return folderName; }
-    public void setFolderName(String folderName) {
-        this.folderName = folderName;
-    }
 
-    public List<Outfit> getOutfits() { return outfits; }
-    public void setOutfits(List<Outfit> outfits) {
-        this.outfits = outfits;
-    }
-    public void addOutfit(Outfit outfit) {
-        this.outfits.add(outfit);
-    }
+    public List<String> getItemIds() { return itemIds; }
 
     public String getDescription() {return description; }
-    public void setDescription(String description){
-        this.description = description;
-    }
-
 }

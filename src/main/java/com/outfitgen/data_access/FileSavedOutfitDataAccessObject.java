@@ -5,17 +5,8 @@ import com.outfitgen.entity.Outfit;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryDataAccessInterface;
 import com.outfitgen.use_case.save_outfit.SaveOutfitDataAccessInterface;
 
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.io.*;
+import java.util.*;
 
 /**
  * CSV file so outfits are kept after the program closes.
@@ -65,7 +56,7 @@ public class FileSavedOutfitDataAccessObject implements SaveOutfitDataAccessInte
                     }
                 }
                 outfitsByUser.putIfAbsent(username, new LinkedHashMap<>());
-                outfitsByUser.get(username).put(outfitName, new Outfit(items));
+                outfitsByUser.get(username).put(outfitName, new Outfit(UUID.randomUUID().toString(), items));
             }
         } catch (IOException e) {
             throw new RuntimeException(e);

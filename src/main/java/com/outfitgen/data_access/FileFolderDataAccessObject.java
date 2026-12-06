@@ -1,20 +1,17 @@
 package com.outfitgen.data_access;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderDataAccessInterface;
-
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.*;
 
 import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Folder;
 import com.outfitgen.entity.FolderFactory;
 import com.outfitgen.entity.Outfit;
-import com.outfitgen.use_case.recommend_fit.RecommendFitDataAccessInterface;
+import com.outfitgen.use_case.browse_inventory.ClothingLookupInterface;
+import com.outfitgen.use_case.save_to_folder.SaveToFolderDataAccessInterface;
 import com.outfitgen.use_case.view_folders.ViewFoldersDataAccessInterface;
+
+import java.io.*;
+import java.util.*;
+
+//import com.outfitgen.use_case.recommend_fit.RecommendFitDataAccessInterface;
 
 public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterface, ViewFoldersDataAccessInterface {
 
@@ -23,17 +20,26 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
     private final File csvFile;
     private final Map<String, Integer> headers = new LinkedHashMap<>();
     private final Map<String, Folder> folders = new HashMap<>();
+//    private final Map<String, ClothingItems> itemsById = new HashMap<>();
+    private final ClothingLookupInterface clothingLookup;
+
     /**
      * For saving to and reading from a local file.
      * @param csvPath the path of the file to save to
      * @param folderFactory factory for creating folder objects
-     * @param clothingDAO used to turn saved item ids back into clothing items
-     * @throws RuntimeException if there is an IOException when accessing the file
+     * @param clothingLookup used to turn saved item ids back into clothing items     * @throws RuntimeException if there is an IOException when accessing the file
      */
-    public FileFolderDataAccessObject(String csvPath, FolderFactory folderFactory,
-                                      RecommendFitDataAccessInterface clothingDAO){
+    public FileFolderDataAccessObject(String csvPath,
+                                      FolderFactory folderFactory,
+                                      ClothingLookupInterface clothingLookup){
 
+        this.clothingLookup = clothingLookup;
         csvFile = new File(csvPath);
+
+//        for (ClothingItems item : clothingDAO.getAllItems()) {
+//            itemsById.put(item.getId(), item);
+//        }
+
         headers.put("folderName", 0);
         headers.put("description", 1);
         headers.put("outfits", 2);
@@ -42,10 +48,6 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
             save();
         }
         else {
-            final Map<String, ClothingItems> itemsById = new HashMap<>();
-            for (ClothingItems item : clothingDAO.getAllItems()) {
-                itemsById.put(item.getId(), item);
-            }
 
             try (BufferedReader reader = new BufferedReader(new FileReader(csvFile))) {
                 final String header = reader.readLine();
@@ -66,11 +68,15 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
                         for (String outfitIds : outfitText.split(";")) {
                             final List<ClothingItems> items = new ArrayList<>();
                             for (String id : outfitIds.split("\\|")) {
-                                if (itemsById.containsKey(id)) {
-                                    items.add(itemsById.get(id));
-                                }
+//                                if (itemsById.containsKey(id)) {
+//                                    items.add(itemsById.get(id));
+//                                }
+                                final ClothingItems item = clothingLookup.getItemById(id);
+                                    if (item != null) {
+                                        items.add(item);
+                                    }
                             }
-                            outfits.add(new Outfit(items));
+                            outfits.add(new Outfit(UUID.randomUUID().toString(), items));
                         }
                     }
 
@@ -83,6 +89,10 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
         }
 
     }
+    @Override
+    public ClothingItems getItemById(String id) {
+//        return itemsById.get(id);}
+        return clothingLookup.getItemById(id);}
 
     private void save() {
         final BufferedWriter writer;
