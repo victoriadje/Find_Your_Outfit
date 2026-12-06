@@ -116,9 +116,10 @@ public class AppBuilder {
 
         weatherDAO = new WeatherDataAccessObject();
 
-        folderDataAccessObject = new FileFolderDataAccessObject("folders.csv", folderFactory, clothingDAO);
+//        folderDataAccessObject = new FileFolderDataAccessObject("folders.csv", folderFactory, clothingDAO);
         inventoryDAO = new CSVClothingRepository("src/main/java/com/outfitgen/data_access/SavedRepository");
 
+        folderDataAccessObject = new FileFolderDataAccessObject("folders.csv", folderFactory, inventoryDAO);
         savedOutfitDAO = new FileSavedOutfitDataAccessObject("saved_outfits.csv", inventoryDAO);
 
         autosaveDAO = new FileAutosaveDataAccessObject("autosave.csv", inventoryDAO);
