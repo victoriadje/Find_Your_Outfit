@@ -7,7 +7,9 @@ import com.outfitgen.use_case.recommend_fit.RecommendFitOutputData;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-
+/**
+ * The Presenter for the Recommend fit Use Case.
+ */
 public class RecommendFitPresenter implements RecommendFitOutputBoundary {
 
     private final RecommendFitViewModel viewModel;
