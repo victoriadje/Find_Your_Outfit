@@ -25,13 +25,16 @@ public class SignupPresenter implements SignupOutputBoundary {
 
     @Override
     public void prepareSuccessView(SignupOutputData response) {
-        // Log in screen starts with empty boxes
+
+        // Reset login fields
         loginViewModel.setState(new LoginState());
         loginViewModel.firePropertyChanged();
-        // Log in screen starts with empty boxes
-        signupViewModel.setState(new SignupState());
-        signupViewModel.notifyStateChanged();
 
+        // Reset signup fields
+        signupViewModel.setState(new SignupState());
+        signupViewModel.firePropertyChanged();
+
+        //Navigste login screen
         viewManagerModel.setState(LoginViewModel.VIEW_NAME);
         viewManagerModel.notifyViewChanged();
     }
@@ -39,8 +42,11 @@ public class SignupPresenter implements SignupOutputBoundary {
     @Override
     public void prepareFailView(String error) {
         final SignupState signupState = signupViewModel.getState();
+
         signupState.setUsernameError(error);
-        signupViewModel.notifyStateChanged();
+
+        signupViewModel.setState(signupState);
+        signupViewModel.firePropertyChanged();
     }
 
     @Override
