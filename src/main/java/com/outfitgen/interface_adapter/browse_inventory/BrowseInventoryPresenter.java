@@ -32,21 +32,25 @@ public class BrowseInventoryPresenter implements BrowseInventoryOutputBoundary {
         }
 
         BrowseInventoryState state = viewModel.getState();
+
         state.setItems(items);
         state.setError("");
-        // Old saved message from last save shouldn't stay on screen
         state.setMessage("");
+
         viewModel.setState(state);
-        viewModel.notifyStateChanged();
+        viewModel.firePropertyChanged();
     }
 
     @Override
     public void prepareFailView(String errorMessage) {
+
         BrowseInventoryState state = viewModel.getState();
+
         state.setItems(new ArrayList<>());
         state.setError(errorMessage);
         state.setMessage("");
+
         viewModel.setState(state);
-        viewModel.notifyStateChanged();
+        viewModel.firePropertyChanged();
     }
 }

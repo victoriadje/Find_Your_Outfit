@@ -6,7 +6,7 @@ import java.beans.PropertyChangeSupport;
 public class ViewModel<T> {
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
     private T state;
-    public String viewName = "recommend outfit";
+    private final String viewName;
 
     public ViewModel(String viewName) {
         this.viewName = viewName;
@@ -28,13 +28,9 @@ public class ViewModel<T> {
         this.support.addPropertyChangeListener(listener);
     }
 
-    // This gets called by the Presenter when it is done updating the RecommendFitViewModel. (Note that this delegates to a helper method.
+    // This gets called by the Presenter when it is done updating the RecommendFitViewModel. (Note that this delegates to a helper method.)
     public void firePropertyChanged() {
+
         this.support.firePropertyChange("state", null, this.state);
     }
-
-    public void firePropertyChanged(String propertyName) {
-        this.support.firePropertyChange(propertyName, null, this.state);
-    }
-
 }

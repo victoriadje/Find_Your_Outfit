@@ -23,7 +23,7 @@ public class RecommendFitPresenterTest {
 
     @Test
     void testPrepareSuccessView() {
-        ClothingItemDataTransferObject item = new ClothingItemDataTransferObject(
+        RecommendFitItemOutputData item = new RecommendFitItemOutputData(
                 "1000",
                 "White T-Shirt",
                 "Top",

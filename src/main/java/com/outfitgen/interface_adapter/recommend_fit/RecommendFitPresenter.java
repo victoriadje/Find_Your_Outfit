@@ -1,13 +1,15 @@
 package com.outfitgen.interface_adapter.recommend_fit;
 
-import com.outfitgen.use_case.recommend_fit.ClothingItemDataTransferObject;
+import com.outfitgen.use_case.recommend_fit.RecommendFitItemOutputData;
 import com.outfitgen.use_case.recommend_fit.RecommendFitOutputBoundary;
 import com.outfitgen.use_case.recommend_fit.RecommendFitOutputData;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-
+/**
+ * The Presenter for the Recommend fit Use Case.
+ */
 public class RecommendFitPresenter implements RecommendFitOutputBoundary {
 
     private final RecommendFitViewModel viewModel;
@@ -22,7 +24,7 @@ public class RecommendFitPresenter implements RecommendFitOutputBoundary {
 
         List<ItemDisplayData> displayItems = new ArrayList<>();
 
-        for(ClothingItemDataTransferObject item: outputData.getClothingItems()) {
+        for(RecommendFitItemOutputData item: outputData.getClothingItems()) {
             displayItems.add(new ItemDisplayData(item.getId(),
                     item.getName(),
                     item.getType(),
