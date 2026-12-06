@@ -1,7 +1,8 @@
 package com.outfitgen.app;
 
 import com.outfitgen.data_access.*;
-import com.outfitgen.entity.*;
+import com.outfitgen.entity.FolderFactory;
+import com.outfitgen.entity.UserFactory;
 import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryController;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryPresenter;
@@ -41,6 +42,10 @@ import com.outfitgen.use_case.logout.LogoutInputBoundary;
 import com.outfitgen.use_case.logout.LogoutInteractor;
 import com.outfitgen.use_case.logout.LogoutOutputBoundary;
 import com.outfitgen.use_case.recommend_fit.*;
+import com.outfitgen.use_case.recommend_fit.strategy.BestMatchFitStrategy;
+import com.outfitgen.use_case.recommend_fit.strategy.CheapestFitStrategy;
+import com.outfitgen.use_case.recommend_fit.strategy.FitGenerationStrategy;
+import com.outfitgen.use_case.recommend_fit.strategy.RandomFitStrategy;
 import com.outfitgen.use_case.save_outfit.SaveOutfitInputBoundary;
 import com.outfitgen.use_case.save_outfit.SaveOutfitInteractor;
 import com.outfitgen.use_case.save_outfit.SaveOutfitOutputBoundary;
@@ -57,7 +62,7 @@ import com.outfitgen.view.*;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 public class AppBuilder {
@@ -203,16 +208,23 @@ public class AppBuilder {
     // Connect the recommend outfit use case
     public AppBuilder addRecommendOutfitUseCase() {
         final RecommendFitOutputBoundary presenter = new RecommendFitPresenter(recommendFitViewModel);
+        Map<RecommendationType, FitGenerationStrategy> strategies =
+                Map.of(
+                        RecommendationType.RANDOM,
+                        new RandomFitStrategy(new Random()),
 
+                        RecommendationType.CHEAPEST,
+                        new CheapestFitStrategy(),
+
+                        RecommendationType.BEST_MATCH,
+                        new BestMatchFitStrategy()
+                );
         final RecommendFitInputBoundary recommendFitInteractor = new RecommendFitInteractor(clothingDAO, 
                 weatherDAO, 
                 presenter, 
-                new RandomFitGenerationStrategy(new Random()) {
-            @Override
-            public Outfit generateOutfit(List<ClothingItems> items, WeatherData weatherData, Double budget) {
-                return null;
-            }
-        });
+                strategies) {
+
+        };
 
         recommendController = new RecommendFitController(recommendFitInteractor);
 
