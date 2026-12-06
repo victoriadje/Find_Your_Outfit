@@ -39,9 +39,14 @@ public class ClothingItems {
      * @param storeName the name of the store
      * @param itemLink the link to the item
      * @param imageLink the link of the items image
-     * //TODO: finish comment
+     * @param gender the preferred gender
+     * @param colorPalettes the color pallete of the item
+     * @param waterproof if the item is waterproof
+     * @param windproof if the item is windproof
+     * @param snowSuitable if the item is snow suitable
+     * @param breathable if the item is breathable
+     * @param layer what is the layer of the outfit. Is it a base? a coat?
      */
-
     public ClothingItems(String id,
                          String name,
                          String type,
