@@ -1,7 +1,7 @@
 package com.outfitgen.app;
 
 import com.outfitgen.data_access.*;
-import com.outfitgen.entity.UserFactory;
+import com.outfitgen.entity.*;
 import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryController;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryPresenter;
@@ -19,13 +19,15 @@ import com.outfitgen.interface_adapter.recommend_fit.RecommendFitPresenter;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
 import com.outfitgen.interface_adapter.save_outfit.SaveOutfitController;
 import com.outfitgen.interface_adapter.save_outfit.SaveOutfitPresenter;
+import com.outfitgen.interface_adapter.save_preferences.SaveToFolderController;
+import com.outfitgen.interface_adapter.save_preferences.SaveToFolderPresenter;
+import com.outfitgen.interface_adapter.save_preferences.SaveToFolderViewModel;
 import com.outfitgen.interface_adapter.signup.SignupController;
 import com.outfitgen.interface_adapter.signup.SignupPresenter;
 import com.outfitgen.interface_adapter.signup.SignupViewModel;
 import com.outfitgen.interface_adapter.view_folders.ViewFoldersController;
 import com.outfitgen.interface_adapter.view_folders.ViewFoldersPresenter;
 import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
-import com.outfitgen.use_case.browse_inventory.BrowseInventoryDataAccessInterface;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInputBoundary;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInteractor;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryOutputBoundary;
@@ -42,6 +44,9 @@ import com.outfitgen.use_case.recommend_fit.*;
 import com.outfitgen.use_case.save_outfit.SaveOutfitInputBoundary;
 import com.outfitgen.use_case.save_outfit.SaveOutfitInteractor;
 import com.outfitgen.use_case.save_outfit.SaveOutfitOutputBoundary;
+import com.outfitgen.use_case.save_to_folder.SaveToFolderInputBoundary;
+import com.outfitgen.use_case.save_to_folder.SaveToFolderInteractor;
+import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputBoundary;
 import com.outfitgen.use_case.signup.SignupInputBoundary;
 import com.outfitgen.use_case.signup.SignupInteractor;
 import com.outfitgen.use_case.signup.SignupOutputBoundary;
@@ -49,23 +54,11 @@ import com.outfitgen.use_case.view_folders.ViewFoldersInputBoundary;
 import com.outfitgen.use_case.view_folders.ViewFoldersInteractor;
 import com.outfitgen.use_case.view_folders.ViewFoldersOutputBoundary;
 import com.outfitgen.view.*;
-import com.outfitgen.entity.FolderFactory;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderController;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderPresenter;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderViewModel;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderInputBoundary;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderInteractor;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputBoundary;
-import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryController;
-import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryPresenter;
-import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModel;
-import com.outfitgen.interface_adapter.save_outfit.SaveOutfitController;
-import com.outfitgen.interface_adapter.save_outfit.SaveOutfitPresenter;
-import com.outfitgen.use_case.browse_inventory.*;
-import com.outfitgen.use_case.save_outfit.*;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.List;
+import java.util.Random;
 
 public class AppBuilder {
     private final JPanel cardPanel = new JPanel();
@@ -211,7 +204,15 @@ public class AppBuilder {
     public AppBuilder addRecommendOutfitUseCase() {
         final RecommendFitOutputBoundary presenter = new RecommendFitPresenter(recommendFitViewModel);
 
-        final RecommendFitInputBoundary recommendFitInteractor = new RecommendFitInteractor(clothingDAO, weatherDAO, presenter);
+        final RecommendFitInputBoundary recommendFitInteractor = new RecommendFitInteractor(clothingDAO, 
+                weatherDAO, 
+                presenter, 
+                new RandomFitGenerationStrategy(new Random()) {
+            @Override
+            public Outfit generateOutfit(List<ClothingItems> items, WeatherData weatherData, Double budget) {
+                return null;
+            }
+        });
 
         recommendController = new RecommendFitController(recommendFitInteractor);
 
