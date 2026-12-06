@@ -3,7 +3,7 @@ package com.outfitgen.app;
 import javax.swing.*;
 
 public class Main {
-
+//test
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(()-> {
@@ -21,8 +21,8 @@ public class Main {
                     .addLogoutUseCase()
                     .addRecommendOutfitUseCase()
                     .addSaveToFolderUseCase()
-                    .addFoldersUseCase()
                     .addBrowseInventoryUseCase()
+                    .addFoldersUseCase()
                     .build();
 
             application.pack();

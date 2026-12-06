@@ -7,4 +7,6 @@ public interface SaveToFolderInputBoundary {
      */
 
     void execute (SaveToFolderInputData inputData);
+
+    void addToExistingFolder(AddToFolderInputData inputData);
 }

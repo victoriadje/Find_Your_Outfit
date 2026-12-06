@@ -5,14 +5,12 @@ import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Folder;
 import com.outfitgen.entity.FolderFactory;
 import com.outfitgen.entity.Outfit;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderInputData;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderInteractor;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputBoundary;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputData;
+import com.outfitgen.use_case.save_to_folder.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 // What the interactor sends to the presenter
@@ -23,6 +21,100 @@ class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
     private InMemoryFolderDataAccessObject folderRepository;
     private SaveToFolderInteractor interactor;
     private List<Outfit> outfits;
+@Test
+void addToExistingFolderSuccessTest() {
+    ClothingItems top = item("1", "Top", 20.0);
+    ClothingItems bottom = item("2", "Bottom", 30.0);
+    ClothingItems shoes = item("3", "Shoes", 40.0);
+
+    folderRepository.addItem(top);
+    folderRepository.addItem(bottom);
+    folderRepository.addItem(shoes);
+    Folder folder = new Folder("Casual Outfits", "My outfits", new ArrayList<>());
+    folderRepository.save(folder);
+
+
+
+    interactor.addToExistingFolder(new AddToFolderInputData( "Casual Outfits", List.of("1", "2", "3")));
+
+    assertNotNull(success);
+    assertNull(fail);
+
+    Folder savedFolder = folderRepository.getFolder("Casual Outfits");
+
+    assertEquals(1,     savedFolder.getOutfitList().size());
+    assertEquals(3, savedFolder.getOutfitList().get(0).getItems().size());
+}
+
+@Test
+void addToNonexistentFolderTest() {
+    interactor.addToExistingFolder(new AddToFolderInputData("Nonexistent Folder",List.of("1") ));
+
+    assertNull(success);
+    assertEquals(  "Nonexistent Folder: Folder does not exist.",fail);
+}
+
+@Test
+void addToBlankFolderNameTest() {
+    interactor.addToExistingFolder(new AddToFolderInputData("", List.of("1") ));
+
+    assertNull(success);
+    assertEquals("Please choose a folder.", fail);
+}
+@Test
+void addEmptyOutfitTest() {
+    Folder folder = new Folder( "Casual Outfits", "My outfits",  new ArrayList<>());
+    
+    folderRepository.save(folder);
+   
+
+    interactor.addToExistingFolder(new AddToFolderInputData( "Casual Outfits", List.of() ));
+
+    assertNull(success);
+    assertEquals("There is no outfit to save.", fail);
+
+    assertTrue(folderRepository.getFolder("Casual Outfits").getOutfitList().isEmpty());
+}
+
+@Test
+void addInvalidClothingItemTest() {
+   Folder folder = new Folder("Casual Outfits","My outfits",new ArrayList<>());
+
+    folderRepository.save(folder);
+    
+
+    interactor.addToExistingFolder(new AddToFolderInputData( "Casual Outfits",  List.of("invalid-id")    ));
+
+    assertNull(success);
+    assertEquals( "Sorry! One of the items could not be found.",fail);
+
+    assertTrue(folderRepository.getFolder("Casual Outfits").getOutfitList().isEmpty());
+}
+
+@Test
+void addDuplicateOutfitTest() {
+    ClothingItems top = item("1", "Top", 20.0);
+    ClothingItems bottom = item("2", "Bottom", 30.0);
+
+    folderRepository.addItem(top);
+    folderRepository.addItem(bottom);
+
+    Outfit existingOutfit = new Outfit(List.of(top, bottom));
+
+   Folder folder = new Folder("Casual Outfits","My outfits",
+           new ArrayList<>(List.of(existingOutfit))  );
+
+   folderRepository.save(folder);
+    interactor.addToExistingFolder(new AddToFolderInputData(
+            "Casual Outfits",
+            List.of("1", "2")
+    ));
+
+    assertNull(success);
+    assertEquals( "That outfit is already in Casual Outfits.",fail);
+
+    assertEquals(1, folderRepository.getFolder("Casual Outfits").getOutfitList().size());
+}
 
     @Override
     public void prepareSuccessView(SaveToFolderOutputData outputData) {
