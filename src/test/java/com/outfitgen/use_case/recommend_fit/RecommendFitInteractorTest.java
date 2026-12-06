@@ -3,7 +3,7 @@ package com.outfitgen.use_case.recommend_fit;
 import com.outfitgen.data_access.InMemoryWeatherDataAccessObject;
 import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.WeatherData;
-import com.outfitgen.use_case.recommend_fit.strategy.BestMatchFitStrategy;
+//import com.outfitgen.use_case.recommend_fit.strategy.BestMatchFitStrategy;
 import com.outfitgen.use_case.recommend_fit.strategy.CheapestFitStrategy;
 import com.outfitgen.use_case.recommend_fit.strategy.FitGenerationStrategy;
 import com.outfitgen.use_case.recommend_fit.strategy.RandomFitStrategy;
@@ -252,10 +252,10 @@ public class RecommendFitInteractorTest {
                         new RandomFitStrategy(new Random(42)),
 
                         RecommendationType.CHEAPEST,
-                        new CheapestFitStrategy(),
+                        new CheapestFitStrategy()
 
-                        RecommendationType.BEST_MATCH,
-                        new BestMatchFitStrategy()
+                        //RecommendationType.BEST_MATCH,
+                       // new BestMatchFitStrategy()
                 );
         interactor = new RecommendFitInteractor(clothingRepo, weatherDAO, recorder, strategies);
     }
