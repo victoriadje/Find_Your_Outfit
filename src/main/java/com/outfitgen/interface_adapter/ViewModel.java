@@ -3,6 +3,10 @@ package com.outfitgen.interface_adapter;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 
+/**
+ * ViewModel base that provides state management and observer support.
+ * @param <T> the type of state managed by the ViewModel
+ */
 public abstract class ViewModel<T> {
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
     private T state;
@@ -35,7 +39,6 @@ public abstract class ViewModel<T> {
 
     // This gets called by the Presenter when it is done updating the RecommendFitViewModel. (Note that this delegates to a helper method.)
     public void firePropertyChanged() {
-
         this.support.firePropertyChange("state", null, this.state);
     }
 }
