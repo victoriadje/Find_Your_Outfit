@@ -72,7 +72,7 @@ public class ClothingItems {
         this.itemLink = itemLink;
         this.imageLink = imageLink;
         this.gender = gender;
-        this.colorPalettes = colorPalettes;
+        this.colorPalettes = List.copyOf(colorPalettes);
         this.waterproof = waterproof;
         this.windproof = windproof;
         this.snowSuitable = snowSuitable;
