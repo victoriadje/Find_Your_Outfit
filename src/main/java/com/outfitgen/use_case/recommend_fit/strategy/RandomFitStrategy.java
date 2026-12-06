@@ -7,6 +7,7 @@ import com.outfitgen.entity.WeatherData;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.UUID;
 
 public class RandomFitStrategy implements FitGenerationStrategy{
 
@@ -44,7 +45,7 @@ public class RandomFitStrategy implements FitGenerationStrategy{
                                       List<ClothingItems> selectedItems, Double budget,
                                       List<Outfit> validOutfits) {
         if (index == categories.size()) {
-            Outfit outfit = new Outfit(new ArrayList<>(selectedItems));
+            Outfit outfit = new Outfit(UUID.randomUUID().toString(),new ArrayList<>(selectedItems));
             if (FitGenerationUtils.isWithinBudget(outfit, budget)) {
                 validOutfits.add(outfit);
             }

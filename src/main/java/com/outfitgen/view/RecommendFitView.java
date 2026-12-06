@@ -49,7 +49,8 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
     private final JComboBox<String> paletteInput = new JComboBox<>(new String[]{"Any", "Neutral", "Earthy",
             "Pastel", "Monochrome", "Cool", "Warm", "Vibrant"});
 
-    private final JComboBox<String> strategyInput = new JComboBox<>(new String[]{"Random","Cheapest", "Best Match"});
+    //TODO: add Best match
+    private final JComboBox<String> strategyInput = new JComboBox<>(new String[]{"Random","Cheapest"});
 
     private final JLabel weatherLabel = new JLabel();
 
