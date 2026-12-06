@@ -62,8 +62,6 @@ public class RecommendFitInteractorTest {
         weatherDAO = new InMemoryWeatherDataAccessObject();
         recorder = new OutputRecorder();
 
-        interactor = new RecommendFitInteractor(clothingRepo, weatherDAO, recorder);
-
         clothingRepo.addClothingItem(new ClothingItems(
                 "1", "Going out Top", "Top", "Casual", "Black", 15.66,
                 17,
@@ -252,7 +250,7 @@ public class RecommendFitInteractorTest {
     @Test
     void successTest() {
 
-        RecommendFitInputData inputData = new RecommendFitInputData("Casual", 200.0, "Toronto", "WOmen", "Neutral");
+        RecommendFitInputData inputData = new RecommendFitInputData("Casual", 200.0, "Toronto", "Women", "Neutral");
 
         interactor.execute(inputData);
 
@@ -282,7 +280,7 @@ public class RecommendFitInteractorTest {
     @Test
     void failureBudgetTest() {
 
-        RecommendFitInputData inputData = new RecommendFitInputData("Formal", 100.0, "Toronto", null, null);
+        RecommendFitInputData inputData = new RecommendFitInputData("Casual", 100.0, "Toronto", "Women", "Neutral");
 
         interactor.execute(inputData);
 
@@ -343,6 +341,16 @@ public class RecommendFitInteractorTest {
     @Test
     void testTemperatureBoundary() {
 
+        ClothingItems top = findOriginalItem("4");
+        ClothingItems bottom = findOriginalItem("5");
+        ClothingItems shoes = findOriginalItem("6");
+
+        clothingRepo.clear();
+
+        clothingRepo.addClothingItem(top);
+        clothingRepo.addClothingItem(bottom);
+        clothingRepo.addClothingItem(shoes);
+
         weatherDAO.addWeather(new WeatherData(
                 "Buenos Aires",
                 20.0,
@@ -372,6 +380,7 @@ public class RecommendFitInteractorTest {
         assertTemperatureSuitable(20.0);
 
         assertEquals(60.0, recorder.success.getTotalCost(), 0.001);
+
     }
 
     @Test

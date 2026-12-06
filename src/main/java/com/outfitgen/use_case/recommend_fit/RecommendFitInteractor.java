@@ -5,9 +5,8 @@ import com.outfitgen.entity.Outfit;
 import com.outfitgen.entity.WeatherData;
 
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Random;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
 * The Recommend Outfit Interactor
@@ -53,19 +52,17 @@ public class RecommendFitInteractor implements RecommendFitInputBoundary {
             return;
         }
 
-        List<ClothingItems> filteredItems;
+        List<ClothingItems> filteredItems = new ArrayList<>();
         try {
-            filteredItems = clothingDataAccessObject.getAllItems()
-                    .stream()
-                    .filter(item -> matchesStyle(
-                            item, inputData.getStyle()))
-                    .filter(item -> matchesGender(
-                            item, inputData.getGender()))
-                    .filter(item -> matchesPalette(item, inputData.getColorPalette()))
-                    .filter(item -> matchesWeather(item, weather))
-                    .collect(Collectors.toList());
+            for(ClothingItems item : clothingDataAccessObject.getAllItems()) {
+                if(matchesGender(item, inputData.getGender())
+                        && matchesStyle(item, inputData.getStyle())
+                        && matchesPalette(item, inputData.getColorPalette())
+                        && matchesWeather(item, weather)) {
 
-
+                    filteredItems.add(item);
+                }
+            }
         } catch (IllegalStateException e) {
             presenter.prepareFailView(e.getMessage());
             return;
@@ -124,68 +121,66 @@ public class RecommendFitInteractor implements RecommendFitInputBoundary {
 
     private Outfit generateOutfit(List<ClothingItems> items, WeatherData weather, Double budget) {
 
-        List<ClothingItems> selectedItems = new ArrayList<>();
+        List<ClothingItems> tops =  getItemsByType(items, "Top");
+        List<ClothingItems> bottoms = getItemsByType(items, "Bottom");
+        List<ClothingItems> shoes = getItemsByType(items, "Shoes");
+        List<ClothingItems> outerwear = getItemsByType(items, "Outerwear");
 
-        List<String> requiredTypes = new ArrayList<>(List.of("Top", "Bottom", "Shoes"));
+        boolean requiresOuterwear= weather.isCold() || weather.isRaining() || weather.isSnowing() || weather.isWindy();
 
-        if (weather.isCold() || weather.isRaining() || weather.isSnowing() || weather.isWindy()) {
-            requiredTypes.add("Outerwear");
-        }
+        List<Outfit> validOutfits = new ArrayList<>();
 
+        for (ClothingItems top : tops) {
+            for (ClothingItems bottom : bottoms) {
+                for (ClothingItems shoe : shoes) {
 
-        // Temporary debugging.
-        System.out.println("Apparent temperature: "
-                + weather.getApparentTemperature());
-        System.out.println("Raining: " + weather.isRaining());
-        System.out.println("Snowing: " + weather.isSnowing());
-        System.out.println("Windy: " + weather.isWindy());
-        System.out.println("Cold: " + weather.isCold());
-        System.out.println("Required types: " + requiredTypes);
+                    if (requiresOuterwear) {
 
-        System.out.println("Filtered items:");
-        for (ClothingItems item : items) {
-            System.out.println(
-                    item.getName()
-                            + " | " + item.getType()
-                            + " | $" + item.getPrice()
-            );
-        }
+                        for (ClothingItems coat : outerwear) {
+                            Outfit outfit = new Outfit(List.of(top, bottom, shoe, coat));
 
-        for (String type : requiredTypes) {
+                            if (isWithinBudget(outfit, budget)) {
+                                validOutfits.add(outfit);
+                            }
+                        }
 
-            ClothingItems selected = findCheapestItem(items, type);
-            if (selected == null) {
-                System.out.println("Missing clothing type: " + type);
+                    } else {
 
-                return null;
+                        Outfit outfit = new Outfit(List.of(top, bottom, shoe));
+
+                        if (isWithinBudget(outfit, budget)) {
+                            validOutfits.add(outfit);
+                        }
+                    }
+                }
             }
-            System.out.println("Selected: " + selected.getName());
-
-            selectedItems.add(selected);
         }
-
-        Outfit outfit = new Outfit(selectedItems);
-
-        System.out.println("Total cost: " + outfit.getTotalCost());
-        System.out.println("Budget: " + budget);
-
-        if (budget != null && outfit.getTotalCost() > budget) {
+        if (validOutfits.isEmpty()) {
             return null;
         }
 
-        return outfit;
+        Random random = new Random();
+
+        return validOutfits.get(random.nextInt(validOutfits.size()));
     }
 
-    private ClothingItems findCheapestItem(
+    private boolean isWithinBudget(Outfit outfit, Double budget) {
+        return budget == null || outfit.getTotalCost() <= budget;
+    }
+
+    private List<ClothingItems> getItemsByType(
             List<ClothingItems> items, String type) {
-        return items.stream()
-                .filter(item -> item.getType()
-                        .equalsIgnoreCase(type))
-                .min(Comparator.comparingDouble(
-                        ClothingItems::getPrice))
-                .orElse(null);
-    }
 
+        List<ClothingItems> matchingItems = new ArrayList<>();
+
+        for (ClothingItems item : items) {
+            if (item.getType().equalsIgnoreCase(type)) {
+                matchingItems.add(item);
+            }
+        }
+
+        return matchingItems;
+    }
     private RecommendFitOutputData createOutputData(Outfit outfit, WeatherData weather) {
         List<ClothingItemDataTransferObject> outputItems = new ArrayList<>();
 
