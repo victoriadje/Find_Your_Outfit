@@ -3,7 +3,6 @@ package com.outfitgen.entity;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
-//TODO: figure out if id is needed.
 
 /**
  * A simple entity representing an outfit.
@@ -11,17 +10,11 @@ import java.util.List;
  */
 public class Outfit {
 
-    //private final String id;
     private final List<ClothingItems> items;
 
     public Outfit(List<ClothingItems> items) {
-        //this.id = id;
-        this.items = items;
+        this.items = List.copyOf(items);
     }
-
-//    public String getId() {
-//        return id;
-//    }
 
     public List<ClothingItems> getItems() {
         return items;
@@ -29,12 +22,12 @@ public class Outfit {
 
     //Gets the cost of the whole outfit.
     public double getTotalCost() {
-        double totalCost = 0;
-        for(ClothingItems i : items){
-            totalCost += i.getPrice();
+        BigDecimal total = BigDecimal.ZERO;
+
+        for (ClothingItems item : items) {
+            total = total.add(BigDecimal.valueOf(item.getPrice()));
         }
-        BigDecimal roundedTotal = BigDecimal.valueOf(totalCost);
-        roundedTotal = roundedTotal.setScale(2, RoundingMode.HALF_UP);
-        return roundedTotal.doubleValue();
+
+        return total.setScale(2, RoundingMode.HALF_UP).doubleValue();
     }
 }

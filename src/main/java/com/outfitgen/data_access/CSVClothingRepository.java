@@ -1,5 +1,4 @@
 //created repository instead of paid API
-//TODO: Should we change name for InMemoryClothingRepository?
 package com.outfitgen.data_access;
 
 import com.outfitgen.entity.ClothingItems;

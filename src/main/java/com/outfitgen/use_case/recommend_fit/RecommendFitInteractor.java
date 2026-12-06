@@ -3,10 +3,11 @@ package com.outfitgen.use_case.recommend_fit;
 import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Outfit;
 import com.outfitgen.entity.WeatherData;
+import com.outfitgen.use_case.recommend_fit.strategy.FitGenerationStrategy;
 
 import java.util.ArrayList;
-import java.util.Random;
 import java.util.List;
+import java.util.Map;
 
 /**
 * The Recommend Outfit Interactor
@@ -16,12 +17,18 @@ public class RecommendFitInteractor implements RecommendFitInputBoundary {
     private final RecommendFitDataAccessInterface clothingDataAccessObject;
     private final WeatherDataAccessInterface weatherDataAccessObject;
     private final RecommendFitOutputBoundary presenter;
+    private final Map<RecommendationType, FitGenerationStrategy> outfitStrategy;
 
-    public RecommendFitInteractor(RecommendFitDataAccessInterface clothingDataAccessObject, WeatherDataAccessInterface weatherDataAccessObject, RecommendFitOutputBoundary presenter) {
+    public RecommendFitInteractor(RecommendFitDataAccessInterface clothingDataAccessObject,
+                                  WeatherDataAccessInterface weatherDataAccessObject,
+                                  RecommendFitOutputBoundary presenter,
+
+                                  Map<RecommendationType, FitGenerationStrategy> outfitStrategy) {
 
         this.clothingDataAccessObject = clothingDataAccessObject;
         this.weatherDataAccessObject = weatherDataAccessObject;
         this.presenter = presenter;
+        this.outfitStrategy = Map.copyOf(outfitStrategy);
     }
 
     @Override
@@ -68,8 +75,14 @@ public class RecommendFitInteractor implements RecommendFitInputBoundary {
             return;
         }
 
-        Outfit outfit = generateOutfit(filteredItems, weather, inputData.getBudget());
+        FitGenerationStrategy strategy = outfitStrategy.get(inputData.getRecommendationType());
 
+        if (strategy == null) {
+            presenter.prepareFailView("Invalid recommendation strategy");
+            return;
+        }
+
+        Outfit outfit = strategy.generate(filteredItems, weather, inputData.getBudget());
         if (outfit == null) {
             presenter.prepareFailView("No outfits match your preferences");
         } else {
@@ -119,68 +132,6 @@ public class RecommendFitInteractor implements RecommendFitInputBoundary {
 
     }
 
-    private Outfit generateOutfit(List<ClothingItems> items, WeatherData weather, Double budget) {
-
-        List<ClothingItems> tops =  getItemsByType(items, "Top");
-        List<ClothingItems> bottoms = getItemsByType(items, "Bottom");
-        List<ClothingItems> shoes = getItemsByType(items, "Shoes");
-        List<ClothingItems> outerwear = getItemsByType(items, "Outerwear");
-
-        boolean requiresOuterwear= weather.isCold() || weather.isRaining() || weather.isSnowing() || weather.isWindy();
-
-        List<Outfit> validOutfits = new ArrayList<>();
-
-        for (ClothingItems top : tops) {
-            for (ClothingItems bottom : bottoms) {
-                for (ClothingItems shoe : shoes) {
-
-                    if (requiresOuterwear) {
-
-                        for (ClothingItems coat : outerwear) {
-                            Outfit outfit = new Outfit(List.of(top, bottom, shoe, coat));
-
-                            if (isWithinBudget(outfit, budget)) {
-                                validOutfits.add(outfit);
-                            }
-                        }
-
-                    } else {
-
-                        Outfit outfit = new Outfit(List.of(top, bottom, shoe));
-
-                        if (isWithinBudget(outfit, budget)) {
-                            validOutfits.add(outfit);
-                        }
-                    }
-                }
-            }
-        }
-        if (validOutfits.isEmpty()) {
-            return null;
-        }
-
-        Random random = new Random();
-
-        return validOutfits.get(random.nextInt(validOutfits.size()));
-    }
-
-    private boolean isWithinBudget(Outfit outfit, Double budget) {
-        return budget == null || outfit.getTotalCost() <= budget;
-    }
-
-    private List<ClothingItems> getItemsByType(
-            List<ClothingItems> items, String type) {
-
-        List<ClothingItems> matchingItems = new ArrayList<>();
-
-        for (ClothingItems item : items) {
-            if (item.getType().equalsIgnoreCase(type)) {
-                matchingItems.add(item);
-            }
-        }
-
-        return matchingItems;
-    }
     private RecommendFitOutputData createOutputData(Outfit outfit, WeatherData weather) {
         List<RecommendFitItemOutputData> outputItems = new ArrayList<>();
 

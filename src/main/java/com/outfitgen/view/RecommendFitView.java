@@ -7,7 +7,6 @@ import com.outfitgen.interface_adapter.recommend_fit.ItemDisplayData;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitController;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitState;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderViewModel;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -41,6 +40,8 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
 
     private final JComboBox<String> paletteInput = new JComboBox<>(new String[]{"Any", "Neutral", "Earthy",
             "Pastel", "Monochrome", "Cool", "Warm", "Vibrant"});
+
+    private final JComboBox<String> strategyInput = new JComboBox<>(new String[]{"Random","Cheapest", "Best Match"});
 
     private final JLabel weatherLabel = new JLabel();
 
@@ -91,6 +92,9 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
 
         inputPanel.add(new JLabel("Colour Palette:"));
         inputPanel.add(paletteInput);
+
+        inputPanel.add(new JLabel("Recommendation strategy:"));
+        inputPanel.add(strategyInput);
 
         JPanel topPanel = new JPanel();
         topPanel.setLayout(new BoxLayout(topPanel, BoxLayout.Y_AXIS));
@@ -183,13 +187,15 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
 
         String palette = (String) paletteInput.getSelectedItem();
 
+        String strategy = (String) strategyInput.getSelectedItem();
+
         generateButton.setText("Generating Outfit...");
         generateButton.setEnabled(false);
 
         new SwingWorker<Void, Void>() {
             @Override
             protected Void doInBackground() {
-                controller.execute(style, budget, location, gender, palette);
+                controller.execute(style, budget, location, gender, palette, strategy);
                 return null;
             }
 
