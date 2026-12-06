@@ -1,16 +1,14 @@
 package com.outfitgen.use_case.save_to_folder;
+
 import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Folder;
 import com.outfitgen.entity.FolderFactory;
 import com.outfitgen.entity.Outfit;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 /**
- * Validates and saves user choices
+ *Interactor responsible for saving outfits to folders.
  */
 public class SaveToFolderInteractor implements SaveToFolderInputBoundary {
     private final SaveToFolderDataAccessInterface folderDAO;
@@ -18,37 +16,49 @@ public class SaveToFolderInteractor implements SaveToFolderInputBoundary {
     private final FolderFactory folderFactory;
 
     public SaveToFolderInteractor(SaveToFolderDataAccessInterface folderDAO,
-                                  SaveToFolderOutputBoundary folderPresenter, FolderFactory folderFactory){
+                                  SaveToFolderOutputBoundary folderPresenter, FolderFactory folderFactory) {
         this.folderDAO = folderDAO;
         this.folderPresenter = folderPresenter;
         this.folderFactory = folderFactory;
     }
 
     @Override
-    public void execute(SaveToFolderInputData inputData){
+    public void execute(SaveToFolderInputData inputData) {
         final String folderName = inputData.getFolderName();
         final String description = inputData.getDescription();
+        final List<String> itemIds = inputData.getItemIds();
 
         // Validate the folder name
         if (folderName == null || folderName.isBlank()) {
             folderPresenter.prepareFailView("Folder name cannot be empty.");
+            return;
         }
         // Check for duplicates
-        else if (folderDAO.folderExistsByName(folderName)) {
+        if (folderDAO.folderExistsByName(folderName)) {
             folderPresenter.prepareFailView(folderName + ": Folder already exists.");
+            return;
         }
-        else {
-            // Create the folder, with the outfit(s) to save (recommended or handpicked)
-            final Folder folder = folderFactory.create(folderName, description, inputData.getOutfits());
-
-            // Save via the DAO interface
-            folderDAO.save(folder);
-
-            // Tell the OutputBoundary the result
-            final SaveToFolderOutputData outputData = new SaveToFolderOutputData(
-                    folder.getFolderName(), folder.getOutfitList(), folder.getDescription());
-            folderPresenter.prepareSuccessView(outputData);
+        //Reconstruct outfits from clothing item IDs.
+        final List<Outfit> outfits = new ArrayList<>();
+        if (!itemIds.isEmpty()) {
+            final Outfit outfit = createOutfit(itemIds);
+            if (outfit != null) {
+                outfits.add(outfit);
+            } else {
+                folderPresenter.prepareFailView("One or more of the items couldnt be found.");
+                return;
+            }
         }
+
+        //create amd save the folder
+        final Folder folder = folderFactory.create(folderName, description, outfits);
+
+        folderDAO.save(folder);
+
+        final SaveToFolderOutputData outputData = new SaveToFolderOutputData(
+                folder.getFolderName(), folder.getOutfitList().size(), folder.getDescription());
+
+        folderPresenter.prepareSuccessView(outputData);
     }
 
     @Override
@@ -60,45 +70,59 @@ public class SaveToFolderInteractor implements SaveToFolderInputBoundary {
             folderPresenter.prepareFailView("Please choose a folder.");
             return;
         }
+
         final Folder folder = folderDAO.getFolder(folderName);
         if (folder == null) {
             folderPresenter.prepareFailView(folderName + ": Folder does not exist.");
             return;
         }
+
         if (itemIds == null || itemIds.isEmpty()) {
             folderPresenter.prepareFailView("There is no outfit to save.");
             return;
         }
 
-        // Turn each item id into the real clothing item using the DAO
-        final List<ClothingItems> items = new ArrayList<>();
-        for (String id : itemIds) {
-            final ClothingItems item = folderDAO.getItemById(id);
-            if (item == null) {
-                folderPresenter.prepareFailView("Sorry! One of the items could not be found.");
-                return;
-            }
-            items.add(item);
+        final Outfit outfit = createOutfit(itemIds);
+        if (outfit == null) {
+            folderPresenter.prepareFailView("One or more of the items could not be found");
+            return;
         }
 
-        // The same outfit (same items) should not be added to a folder twice
-        final Set<String> newIds = new HashSet<>(itemIds);
-        for (Outfit existing : folder.getOutfitList()) {
-            final Set<String> existingIds = new HashSet<>();
-            for (ClothingItems item : existing.getItems()) {
-                existingIds.add(item.getId());
-            }
-            if (existingIds.equals(newIds)) {
-                folderPresenter.prepareFailView("That outfit is already in " + folderName + ".");
-                return;
-            }
+        if (containsOutfit(folder, itemIds)) {
+            folderPresenter.prepareFailView("The outfit is already saved in this folder.");
+            return;
         }
 
-        folder.addOutfit(new Outfit(items));
+        folder.addOutfit(outfit);
         folderDAO.save(folder);
-
-        folderPresenter.prepareSuccessView(new SaveToFolderOutputData(
-                folder.getFolderName(), folder.getOutfitList(), folder.getDescription()));
+        final SaveToFolderOutputData outputData = new SaveToFolderOutputData(folder.getFolderName(),
+                folder.getOutfitList().size(), folder.getDescription());
+        folderPresenter.prepareSuccessView(outputData);
     }
 
+    private Outfit createOutfit(List<String> itemIds) {
+        final List<ClothingItems> clothingItems = new ArrayList<>();
+        for (String itemId : itemIds) {
+            final ClothingItems item = folderDAO.getItemById(itemId);
+            if (item == null) {
+                return null;
+            }
+            clothingItems.add(item);
+        }
+        return new Outfit(UUID.randomUUID().toString(), clothingItems);
+    }
+
+    private boolean containsOutfit(Folder folder, List<String> itemIds) {
+        final Set<String> newIds = new HashSet<>(itemIds);
+        for (Outfit existingOutfit : folder.getOutfitList()) {
+            final Set<String> existingIds = new HashSet<>();
+            for (ClothingItems item : existingOutfit.getItems()) {
+                existingIds.add(item.getId());
+            }
+            if (existingIds.containsAll(newIds)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

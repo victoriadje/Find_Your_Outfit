@@ -25,8 +25,8 @@ public class FolderTest {
     @BeforeEach
     public void setUp() {
         factory = new FolderFactory();
-        outfitOne = new Outfit(new ArrayList<>());
-        outfitTwo = new Outfit(new ArrayList<>());
+        outfitOne = new Outfit("O1", new ArrayList<>());
+        outfitTwo = new Outfit("O2", new ArrayList<>());
         outfits = new ArrayList<>();
         outfits.add(outfitOne);
         folder = new Folder("Date night", "Dinner outfits", outfits);

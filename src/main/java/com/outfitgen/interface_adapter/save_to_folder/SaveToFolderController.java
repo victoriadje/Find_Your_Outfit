@@ -1,8 +1,8 @@
-package com.outfitgen.interface_adapter.save_preferences;
-import com.outfitgen.entity.Outfit;
+package com.outfitgen.interface_adapter.save_to_folder;
+
+import com.outfitgen.use_case.save_to_folder.AddToFolderInputData;
 import com.outfitgen.use_case.save_to_folder.SaveToFolderInputBoundary;
 import com.outfitgen.use_case.save_to_folder.SaveToFolderInputData;
-import com.outfitgen.use_case.save_to_folder.AddToFolderInputData;
 
 import java.util.List;
 
@@ -13,8 +13,8 @@ public class SaveToFolderController {
         this.interactor = interactor;
     }
 
-    public void execute(String folderName, String description, List<Outfit> outfits) {
-        interactor.execute(new SaveToFolderInputData(folderName, description, outfits));
+    public void execute(String folderName, String description, List<String> itemIds) {
+        interactor.execute(new SaveToFolderInputData(folderName, description, itemIds));
     }
 
     public void addToFolder(String folderName, List<String> itemIds) {

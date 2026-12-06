@@ -5,8 +5,9 @@ import com.outfitgen.entity.Outfit;
 import com.outfitgen.entity.WeatherData;
 
 import java.util.ArrayList;
-import java.util.Random;
 import java.util.List;
+import java.util.Random;
+import java.util.UUID;
 
 /**
 * The Recommend Outfit Interactor
@@ -137,7 +138,7 @@ public class RecommendFitInteractor implements RecommendFitInputBoundary {
                     if (requiresOuterwear) {
 
                         for (ClothingItems coat : outerwear) {
-                            Outfit outfit = new Outfit(List.of(top, bottom, shoe, coat));
+                            Outfit outfit = new Outfit(UUID.randomUUID().toString(),List.of(top, bottom, shoe, coat));
 
                             if (isWithinBudget(outfit, budget)) {
                                 validOutfits.add(outfit);
@@ -146,7 +147,7 @@ public class RecommendFitInteractor implements RecommendFitInputBoundary {
 
                     } else {
 
-                        Outfit outfit = new Outfit(List.of(top, bottom, shoe));
+                        Outfit outfit = new Outfit(UUID.randomUUID().toString(),List.of(top, bottom, shoe));
 
                         if (isWithinBudget(outfit, budget)) {
                             validOutfits.add(outfit);

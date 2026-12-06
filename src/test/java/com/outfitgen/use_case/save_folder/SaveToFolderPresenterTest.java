@@ -1,14 +1,16 @@
 package com.outfitgen.use_case.save_folder;
 
 import com.outfitgen.entity.Outfit;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderPresenter;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderState;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderViewModel;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderPresenter;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderState;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
 import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputData;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class SaveToFolderPresenterTest {
@@ -25,7 +27,7 @@ public class SaveToFolderPresenterTest {
     private static List<Outfit> outfits(int count) {
         final List<Outfit> list = new ArrayList<>();
         for (int i = 0; i < count; i++) {
-            list.add(new Outfit(new ArrayList<>()));
+            list.add(new Outfit(UUID.randomUUID().toString(), new ArrayList<>()));
         }
         return list;
     }
@@ -33,7 +35,7 @@ public class SaveToFolderPresenterTest {
     @Test
     void testPrepareSuccessView() {
         SaveToFolderOutputData outputData =
-                new SaveToFolderOutputData("Date night", outfits(2), "Dinner outfits");
+                new SaveToFolderOutputData("Date night", 2, "Dinner outfits");
 
         presenter.prepareSuccessView(outputData);
         SaveToFolderState state = viewModel.getState();
@@ -45,7 +47,7 @@ public class SaveToFolderPresenterTest {
     @Test
     void testPrepareSuccessViewSingleOutfit() {
         SaveToFolderOutputData outputData =
-                new SaveToFolderOutputData("Gym", outfits(1), "Workout looks");
+                new SaveToFolderOutputData("Gym", 1, "Workout looks");
 
         presenter.prepareSuccessView(outputData);
 
@@ -55,7 +57,7 @@ public class SaveToFolderPresenterTest {
     @Test
     void testPrepareSuccessViewNoOutfits() {
         SaveToFolderOutputData outputData =
-                new SaveToFolderOutputData("Empty", outfits(0), "No description");
+                new SaveToFolderOutputData("Empty", 0, "No description");
 
         presenter.prepareSuccessView(outputData);
 
@@ -65,7 +67,7 @@ public class SaveToFolderPresenterTest {
     @Test
     void testPrepareSuccessViewNullDescription() {
         SaveToFolderOutputData outputData =
-                new SaveToFolderOutputData("Work", outfits(2), null);
+                new SaveToFolderOutputData("Work", 2, null);
 
         presenter.prepareSuccessView(outputData);
         SaveToFolderState state = viewModel.getState();
@@ -78,7 +80,7 @@ public class SaveToFolderPresenterTest {
     @Test
     void testPrepareSuccessViewBlankDescription() {
         SaveToFolderOutputData outputData =
-                new SaveToFolderOutputData("Work", outfits(2), "   ");
+                new SaveToFolderOutputData("Work", 2, "   ");
 
         presenter.prepareSuccessView(outputData);
 
@@ -90,7 +92,7 @@ public class SaveToFolderPresenterTest {
         presenter.prepareFailView("Folder name cannot be empty.");
         assertNotNull(viewModel.getState().getError());
 
-        presenter.prepareSuccessView(new SaveToFolderOutputData("Work", outfits(1), "Office"));
+        presenter.prepareSuccessView(new SaveToFolderOutputData("Work", 1, "Office"));
         SaveToFolderState state = viewModel.getState();
 
         assertNull(state.getError());
@@ -108,7 +110,7 @@ public class SaveToFolderPresenterTest {
 
     @Test
     void testPrepareFailViewClearsPreviousMessage() {
-        presenter.prepareSuccessView(new SaveToFolderOutputData("Work", outfits(1), "Office"));
+        presenter.prepareSuccessView(new SaveToFolderOutputData("Work", 1, "Office"));
         assertNotNull(viewModel.getState().getMessage());
 
         presenter.prepareFailView("Folder name cannot be empty.");
@@ -124,7 +126,7 @@ public class SaveToFolderPresenterTest {
         final List<String> fired = new ArrayList<>();
         viewModel.addPropertyChangeListener(event -> fired.add(event.getPropertyName()));
 
-        presenter.prepareSuccessView(new SaveToFolderOutputData("Work", outfits(1), "Office"));
+        presenter.prepareSuccessView(new SaveToFolderOutputData("Work",1, "Office"));
 
         assertEquals(List.of("state"), fired);
     }

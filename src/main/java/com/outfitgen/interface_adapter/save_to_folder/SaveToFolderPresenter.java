@@ -1,4 +1,5 @@
-package com.outfitgen.interface_adapter.save_preferences;
+package com.outfitgen.interface_adapter.save_to_folder;
+
 import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputBoundary;
 import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputData;
 
@@ -10,7 +11,7 @@ public class SaveToFolderPresenter implements SaveToFolderOutputBoundary {
     @Override
     public void prepareSuccessView(SaveToFolderOutputData outputData) {
         SaveToFolderState state = viewModel.getState();
-        int outfitCount = outputData.getOutfits().size();
+        int outfitCount = outputData.getOutfitCount();
         String description = outputData.getDescription();
 
         String successMessage = String.format("Saved folder \"%s\" with %d outfit(s)",

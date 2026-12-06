@@ -8,7 +8,7 @@ public class AddToFolderInputData {
 
     public AddToFolderInputData(String folderName, List<String> itemIds) {
         this.folderName = folderName;
-        this.itemIds = itemIds;
+        this.itemIds = List.copyOf(itemIds);
     }
 
     public String getFolderName() { return folderName; }

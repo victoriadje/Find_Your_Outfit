@@ -3,7 +3,6 @@ package com.outfitgen.entity;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
-//TODO: figure out if id is needed.
 
 /**
  * A simple entity representing an outfit.
@@ -11,17 +10,17 @@ import java.util.List;
  */
 public class Outfit {
 
-    //private final String id;
+    private final String id;
     private final List<ClothingItems> items;
 
-    public Outfit(List<ClothingItems> items) {
-        //this.id = id;
+    public Outfit(String id, List<ClothingItems> items) {
+        this.id = id;
         this.items = items;
     }
 
-//    public String getId() {
-//        return id;
-//    }
+    public String getId() {
+        return id;
+    }
 
     public List<ClothingItems> getItems() {
         return items;

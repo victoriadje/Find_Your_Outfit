@@ -5,6 +5,7 @@ import com.outfitgen.entity.Outfit;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Save Outfit Interactor
@@ -75,7 +76,7 @@ public class SaveOutfitInteractor implements SaveOutfitInputBoundary {
             return;
         }
 
-        Outfit outfit = new Outfit(items);
+        Outfit outfit = new Outfit(UUID.randomUUID().toString(), items);
         savedOutfit.save(inputData.getUsername(), inputData.getOutfitName(), outfit);
         presenter.prepareSuccessView(new SaveOutfitOutputData(inputData.getOutfitName(), outfit.getTotalCost()));
     }

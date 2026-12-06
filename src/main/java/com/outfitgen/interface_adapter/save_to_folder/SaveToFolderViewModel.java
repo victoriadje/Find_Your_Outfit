@@ -1,4 +1,4 @@
-package com.outfitgen.interface_adapter.save_preferences;
+package com.outfitgen.interface_adapter.save_to_folder;
 
 import com.outfitgen.interface_adapter.ViewModel;
 

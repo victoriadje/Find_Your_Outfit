@@ -1,23 +1,17 @@
 package com.outfitgen.data_access;
-import com.outfitgen.use_case.browse_inventory.ClothingLookupInterface;
-import com.outfitgen.use_case.recommend_fit.RecommendFitDataAccessInterface;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderDataAccessInterface;
-
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.*;
 
 import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Folder;
 import com.outfitgen.entity.FolderFactory;
 import com.outfitgen.entity.Outfit;
-//import com.outfitgen.use_case.recommend_fit.RecommendFitDataAccessInterface;
-import com.outfitgen.entity.ClothingItems;
+import com.outfitgen.use_case.browse_inventory.ClothingLookupInterface;
+import com.outfitgen.use_case.save_to_folder.SaveToFolderDataAccessInterface;
 import com.outfitgen.use_case.view_folders.ViewFoldersDataAccessInterface;
+
+import java.io.*;
+import java.util.*;
+
+//import com.outfitgen.use_case.recommend_fit.RecommendFitDataAccessInterface;
 
 public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterface, ViewFoldersDataAccessInterface {
 
@@ -82,7 +76,7 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
                                         items.add(item);
                                     }
                             }
-                            outfits.add(new Outfit(items));
+                            outfits.add(new Outfit(UUID.randomUUID().toString(), items));
                         }
                     }
 
