@@ -87,7 +87,7 @@ public class RecommendFitInteractorTest {
                 "Black Baggy Jeans",
                 "bottom",
                 "casual",
-                "Bottom",
+                "Black",
                 30.09,
                 10.0, 30.0,
                 "H&M", "",
