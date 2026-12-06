@@ -1,6 +1,7 @@
 package com.outfitgen.app;
 
 import com.outfitgen.data_access.*;
+import com.outfitgen.entity.FolderFactory;
 import com.outfitgen.entity.UserFactory;
 import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryController;
@@ -19,13 +20,15 @@ import com.outfitgen.interface_adapter.recommend_fit.RecommendFitPresenter;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
 import com.outfitgen.interface_adapter.save_outfit.SaveOutfitController;
 import com.outfitgen.interface_adapter.save_outfit.SaveOutfitPresenter;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderController;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderPresenter;
+import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
 import com.outfitgen.interface_adapter.signup.SignupController;
 import com.outfitgen.interface_adapter.signup.SignupPresenter;
 import com.outfitgen.interface_adapter.signup.SignupViewModel;
 import com.outfitgen.interface_adapter.view_folders.ViewFoldersController;
 import com.outfitgen.interface_adapter.view_folders.ViewFoldersPresenter;
 import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
-import com.outfitgen.use_case.browse_inventory.BrowseInventoryDataAccessInterface;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInputBoundary;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInteractor;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryOutputBoundary;
@@ -42,6 +45,9 @@ import com.outfitgen.use_case.recommend_fit.*;
 import com.outfitgen.use_case.save_outfit.SaveOutfitInputBoundary;
 import com.outfitgen.use_case.save_outfit.SaveOutfitInteractor;
 import com.outfitgen.use_case.save_outfit.SaveOutfitOutputBoundary;
+import com.outfitgen.use_case.save_to_folder.SaveToFolderInputBoundary;
+import com.outfitgen.use_case.save_to_folder.SaveToFolderInteractor;
+import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputBoundary;
 import com.outfitgen.use_case.signup.SignupInputBoundary;
 import com.outfitgen.use_case.signup.SignupInteractor;
 import com.outfitgen.use_case.signup.SignupOutputBoundary;
@@ -49,20 +55,6 @@ import com.outfitgen.use_case.view_folders.ViewFoldersInputBoundary;
 import com.outfitgen.use_case.view_folders.ViewFoldersInteractor;
 import com.outfitgen.use_case.view_folders.ViewFoldersOutputBoundary;
 import com.outfitgen.view.*;
-import com.outfitgen.entity.FolderFactory;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderController;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderPresenter;
-import com.outfitgen.interface_adapter.save_preferences.SaveToFolderViewModel;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderInputBoundary;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderInteractor;
-import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputBoundary;
-import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryController;
-import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryPresenter;
-import com.outfitgen.interface_adapter.browse_inventory.BrowseInventoryViewModel;
-import com.outfitgen.interface_adapter.save_outfit.SaveOutfitController;
-import com.outfitgen.interface_adapter.save_outfit.SaveOutfitPresenter;
-import com.outfitgen.use_case.browse_inventory.*;
-import com.outfitgen.use_case.save_outfit.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -116,9 +108,10 @@ public class AppBuilder {
 
         weatherDAO = new WeatherDataAccessObject();
 
-        folderDataAccessObject = new FileFolderDataAccessObject("folders.csv", folderFactory, clothingDAO);
+//        folderDataAccessObject = new FileFolderDataAccessObject("folders.csv", folderFactory, clothingDAO);
         inventoryDAO = new CSVClothingRepository("src/main/java/com/outfitgen/data_access/SavedRepository");
 
+        folderDataAccessObject = new FileFolderDataAccessObject("folders.csv", folderFactory, inventoryDAO);
         savedOutfitDAO = new FileSavedOutfitDataAccessObject("saved_outfits.csv", inventoryDAO);
 
         autosaveDAO = new FileAutosaveDataAccessObject("autosave.csv", inventoryDAO);
@@ -240,8 +233,16 @@ public class AppBuilder {
         final ViewFoldersController controller = new ViewFoldersController(interactor);
 
         cardPanel.add(new FoldersMenuView(viewManagerModel, controller), FoldersMenuView.VIEW_NAME);
-        cardPanel.add(new ViewFoldersView(viewFoldersViewModel, viewManagerModel), ViewFoldersViewModel.VIEW_NAME);
+        cardPanel.add(new ViewFoldersView(viewFoldersViewModel, viewManagerModel,
+                saveToFolderController, saveToFolderViewModel), ViewFoldersViewModel.VIEW_NAME);
 
+        // The generated outfit screen's Save to folder button opens that folder list.
+        recommendFitView.setViewFoldersController(controller);
+        recommendFitView.setViewFoldersViewModel(viewFoldersViewModel);
+
+        // The handpick screen's Save to folder button opens the same folder list
+        browseInventoryView.setViewFoldersController(controller);
+        browseInventoryView.setViewFoldersViewModel(viewFoldersViewModel);
         return this;
     }
     // Connect the save to folder use case

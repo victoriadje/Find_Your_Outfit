@@ -1,5 +1,6 @@
 package com.outfitgen.data_access;
 
+import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Folder;
 import com.outfitgen.use_case.save_to_folder.SaveToFolderDataAccessInterface;
 import com.outfitgen.use_case.view_folders.ViewFoldersDataAccessInterface;
@@ -16,7 +17,20 @@ import java.util.Map;
 public class InMemoryFolderDataAccessObject implements SaveToFolderDataAccessInterface, ViewFoldersDataAccessInterface {
 
     private final Map<String, Folder> folders = new HashMap<>();
+    private final Map<String, ClothingItems> items = new HashMap<>();
 
+    @Override
+    public ClothingItems getItemById(String id) {
+        return items.get(id);
+    }
+
+    /**
+     * Makes an item available to getItemById (there is no inventory behind this in-memory version).
+     * @param item the item to add
+     */
+    public void addItem(ClothingItems item) {
+        items.put(item.getId(), item);
+    }
     @Override
     public List<Folder> getAllFolders() {
         return new ArrayList<>(folders.values());
