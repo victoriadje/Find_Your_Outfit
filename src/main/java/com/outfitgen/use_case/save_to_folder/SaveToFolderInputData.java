@@ -8,9 +8,6 @@ public class SaveToFolderInputData {
     private String folderName;
     private String description;
     private List<Outfit> outfits;
-
-
-    //TODO: update the location once meteorological part of the code is done.
     public SaveToFolderInputData(String folderName, String description, List<Outfit> outfits) {
         this.folderName = folderName;
         this.description = description;
