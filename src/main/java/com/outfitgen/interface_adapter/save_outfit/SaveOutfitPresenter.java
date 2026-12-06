@@ -32,7 +32,7 @@ public class SaveOutfitPresenter implements SaveOutfitOutputBoundary {
         state.setError("");
         state.setSelectedItems(new ArrayList<>());
         viewModel.setState(state);
-        viewModel.notifyStateChanged();
+        viewModel.firePropertyChanged();
     }
 
     @Override
@@ -41,6 +41,6 @@ public class SaveOutfitPresenter implements SaveOutfitOutputBoundary {
         state.setError(errorMessage);
         state.setMessage("");
         viewModel.setState(state);
-        viewModel.notifyStateChanged();
+        viewModel.firePropertyChanged();
     }
 }

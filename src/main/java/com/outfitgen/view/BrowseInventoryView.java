@@ -14,7 +14,7 @@ import java.awt.*;
 //import java.util.ArrayList;
 import java.util.List;
 
-public class BrowseInventoryView extends JPanel implements BrowseInventoryViewModelListener {
+public class BrowseInventoryView extends JPanel implements PropertyChangeListener {
     private final BrowseInventoryViewModel viewModel;
     private final LoggedInViewModel loggedInViewModel;
     private final ViewManagerModel viewManagerModel;
@@ -44,7 +44,7 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
         this.viewModel = viewModel;
         this.loggedInViewModel = loggedInViewModel;
         this.viewManagerModel = viewManagerModel;
-        viewModel.addListener(this);
+        viewModel.addPropertyChangeListener(this);
 
         setLayout(new BorderLayout(10, 10));
 
@@ -178,32 +178,42 @@ public class BrowseInventoryView extends JPanel implements BrowseInventoryViewMo
     }
 
     @Override
-    public void stateChanged() {
+    public void propertyChange(PropertyChangeEvent evt) {
+        if (!"state".equals(evt.getPropertyName())) {
+            return;
+        }
+
         BrowseInventoryState state = viewModel.getState();
 
+        //update the inventory panel
         itemsPanel.removeAll();
+
         for (BrowseInventoryDisplayItem item : state.getItems()) {
             itemsPanel.add(createItemPanel(item));
         }
+
         itemsPanel.revalidate();
         itemsPanel.repaint();
 
+        //update handpicked outfit panel
         outfitListPanel.removeAll();
+
         if (state.getSelectedItems().isEmpty()) {
             outfitListPanel.add(new JLabel("(empty)"));
         }
+
         for (BrowseInventoryDisplayItem item : state.getSelectedItems()) {
-//            outfitListPanel.add(new JLabel("• " + item.getName() + "  " + item.getPrice()));
             outfitListPanel.add(createOutfitRow(item));
 
         }
+
         outfitListPanel.revalidate();
         outfitListPanel.repaint();
 
-        if (!state.getError().isEmpty()) {
+        if (state.getError() != null && !state.getError().isEmpty()) {
             messageLabel.setText(state.getError());
         } else {
-            messageLabel.setText(state.getError());
+            messageLabel.setText(state.getMessage());
         }
     }
 

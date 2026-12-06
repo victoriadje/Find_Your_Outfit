@@ -27,7 +27,7 @@ public class SignupPresenter implements SignupOutputBoundary {
     public void prepareSuccessView(SignupOutputData response) {
         // Log in screen starts with empty boxes
         loginViewModel.setState(new LoginState());
-        loginViewModel.notifyStateChanged();
+        loginViewModel.firePropertyChanged();
         // Log in screen starts with empty boxes
         signupViewModel.setState(new SignupState());
         signupViewModel.notifyStateChanged();

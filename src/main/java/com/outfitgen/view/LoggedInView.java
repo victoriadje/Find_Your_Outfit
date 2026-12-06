@@ -2,19 +2,20 @@ package com.outfitgen.view;
 
 import com.outfitgen.interface_adapter.logged_in.LoggedInState;
 import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
-import com.outfitgen.interface_adapter.logged_in.LoggedInViewModelListener;
 import com.outfitgen.interface_adapter.logout.LogoutController;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.util.ArrayList;
 
 /**
  * The View for when the user is logged into the program.
  */
-public class LoggedInView extends JPanel implements ActionListener, LoggedInViewModelListener {
+public class LoggedInView extends JPanel implements ActionListener, PropertyChangeListener {
 
     private final LoggedInViewModel loggedInViewModel;
     private LogoutController logoutController;
@@ -25,7 +26,7 @@ public class LoggedInView extends JPanel implements ActionListener, LoggedInView
 
     public LoggedInView(LoggedInViewModel loggedInViewModel) {
         this.loggedInViewModel = loggedInViewModel;
-        this.loggedInViewModel.addListener(this);
+        this.loggedInViewModel.addPropertyChangeListener(this);
 
         final JLabel title = new JLabel("Logged in");
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -67,7 +68,7 @@ public class LoggedInView extends JPanel implements ActionListener, LoggedInView
      * The logged-in state was updated.
      */
     @Override
-    public void stateChanged() {
+    public void propertyChange(PropertyChangeEvent evt) {
         LoggedInState state = loggedInViewModel.getState();
         username.setText(state.getUsername());
     }

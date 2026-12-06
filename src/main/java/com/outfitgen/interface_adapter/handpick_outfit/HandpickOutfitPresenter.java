@@ -42,7 +42,7 @@ public class HandpickOutfitPresenter implements HandpickOutfitOutputBoundary {
         }
         state.setError("");
         viewModel.setState(state);
-        viewModel.notifyStateChanged();
+        viewModel.firePropertyChanged();
     }
 
     @Override
@@ -51,6 +51,6 @@ public class HandpickOutfitPresenter implements HandpickOutfitOutputBoundary {
         state.setError(errorMessage);
         state.setMessage("");
         viewModel.setState(state);
-        viewModel.notifyStateChanged();
+        viewModel.firePropertyChanged();
     }
 }
