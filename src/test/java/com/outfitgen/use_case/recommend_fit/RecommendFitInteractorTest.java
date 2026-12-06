@@ -3,16 +3,20 @@ package com.outfitgen.use_case.recommend_fit;
 import com.outfitgen.data_access.InMemoryWeatherDataAccessObject;
 import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.WeatherData;
-
+//import com.outfitgen.use_case.recommend_fit.strategy.BestMatchFitStrategy;
+import com.outfitgen.use_case.recommend_fit.strategy.CheapestFitStrategy;
+import com.outfitgen.use_case.recommend_fit.strategy.FitGenerationStrategy;
+import com.outfitgen.use_case.recommend_fit.strategy.RandomFitStrategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-//TODO: fix tests
 public class RecommendFitInteractorTest {
 
     private RecommendFitInteractor interactor;
@@ -92,7 +96,7 @@ public class RecommendFitInteractorTest {
                 "Black Baggy Jeans",
                 "bottom",
                 "casual",
-                "Bottom",
+                "Black",
                 30.09,
                 10.0, 30.0,
                 "H&M", "",
@@ -251,15 +255,25 @@ public class RecommendFitInteractorTest {
                 "Moderate rain"));
         weatherDAO.addWeather(new WeatherData("Sao Paulo", 30.0, 35.0, 0, 5, 0, "Cloudy"));
         weatherDAO.addWeather(new WeatherData("Buenos Aires", 20.0, 19.0, 0, 10, 0.0, "Sunny"));
+        Map<RecommendationType, FitGenerationStrategy> strategies =
+                Map.of(
+                        RecommendationType.RANDOM,
+                        new RandomFitStrategy(new Random(42)),
 
-        interactor = new RecommendFitInteractor(clothingRepo, weatherDAO, recorder);
+                        RecommendationType.CHEAPEST,
+                        new CheapestFitStrategy()
+
+                        //RecommendationType.BEST_MATCH,
+                       // new BestMatchFitStrategy()
+                );
+        interactor = new RecommendFitInteractor(clothingRepo, weatherDAO, recorder, strategies);
     }
 
 
     @Test
     void successTest() {
 
-        RecommendFitInputData inputData = new RecommendFitInputData("Casual", 200.0, "Toronto", "Women", "Neutral");
+        RecommendFitInputData inputData = new RecommendFitInputData("Casual", 200.0, "Toronto", "Women", "Neutral", RecommendationType.RANDOM);
 
         interactor.execute(inputData);
 
@@ -272,12 +286,13 @@ public class RecommendFitInteractorTest {
 
         assertEquals(185.0, recorder.success.getTotalCost(), 0.001);
         assertEquals("Toronto", recorder.success.getLocation());
+        assertTemperatureSuitable(5.0);
     }
 
     @Test
     void styleMismatchTest() {
 
-        RecommendFitInputData inputData = new RecommendFitInputData("Formal", 200.0, "Toronto", "Women", "Neutral");
+        RecommendFitInputData inputData = new RecommendFitInputData("Formal", 200.0, "Toronto", "Women", "Neutral", RecommendationType.RANDOM);
 
         interactor.execute(inputData);
 
@@ -289,7 +304,7 @@ public class RecommendFitInteractorTest {
     @Test
     void failureBudgetTest() {
 
-        RecommendFitInputData inputData = new RecommendFitInputData("Casual", 100.0, "Toronto", "Women", "Neutral");
+        RecommendFitInputData inputData = new RecommendFitInputData("Casual", 100.0, "Toronto", "Women", "Neutral", RecommendationType.RANDOM);
 
         interactor.execute(inputData);
 
@@ -301,7 +316,7 @@ public class RecommendFitInteractorTest {
     @Test
     void successNoStyleTest() {
 
-        RecommendFitInputData inputData = new RecommendFitInputData(null, 200.0, "Toronto", "Women", "Neutral");
+        RecommendFitInputData inputData = new RecommendFitInputData(null, 200.0, "Toronto", "Women", "Neutral",  RecommendationType.RANDOM);
 
         interactor.execute(inputData);
 
@@ -313,7 +328,7 @@ public class RecommendFitInteractorTest {
     @Test
     void successNoBudgetTest() {
 
-        RecommendFitInputData inputData = new RecommendFitInputData("Casual", null, "Toronto", "Women", "Neutral");
+        RecommendFitInputData inputData = new RecommendFitInputData("Casual", null, "Toronto", "Women", "Neutral", RecommendationType.RANDOM);
 
         interactor.execute(inputData);
 
@@ -326,7 +341,7 @@ public class RecommendFitInteractorTest {
     void emptyRepositoryTest() {
 
         clothingRepo.clear();
-        RecommendFitInputData inputData = new RecommendFitInputData("Casual", null, "Toronto", null, null);
+        RecommendFitInputData inputData = new RecommendFitInputData("Casual", null, "Toronto", null, null, RecommendationType.RANDOM);
 
         interactor.execute(inputData);
 
@@ -338,7 +353,7 @@ public class RecommendFitInteractorTest {
     @Test
     void negativeBudgetTest() {
 
-        RecommendFitInputData inputData = new RecommendFitInputData("Casual", -10.0, "Toronto", null, null);
+        RecommendFitInputData inputData = new RecommendFitInputData("Casual", -10.0, "Toronto", null, null,  RecommendationType.RANDOM);
 
         interactor.execute(inputData);
 
@@ -376,7 +391,8 @@ public class RecommendFitInteractorTest {
                         100.0,
                         "Buenos Aires",
                         "Women",
-                        null
+                        null,
+                        RecommendationType.RANDOM
                 );
 
         interactor.execute(inputData);
@@ -396,15 +412,14 @@ public class RecommendFitInteractorTest {
     void invalidLocation() {
 
         RecommendFitInputData inputData =
-                new RecommendFitInputData("Casual", 100.0, "Invalid Location", null, null);
+                new RecommendFitInputData("Casual", 100.0, "Invalid Location", null, null, RecommendationType.RANDOM);
 
         interactor.execute(inputData);
 
         assertNull(recorder.success);
         assertNotNull(recorder.failure);
 
-        assertEquals("Unable to fetch weather data", recorder.failure
-        );
+        assertEquals("Unable to fetch weather data", recorder.failure);
     }
 
 
