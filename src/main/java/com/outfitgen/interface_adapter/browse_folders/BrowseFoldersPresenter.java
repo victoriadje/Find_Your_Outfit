@@ -1,28 +1,28 @@
-package com.outfitgen.interface_adapter.view_folders;
+package com.outfitgen.interface_adapter.browse_folders;
 
 import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Folder;
 import com.outfitgen.entity.Outfit;
-import com.outfitgen.use_case.view_folders.ViewFoldersOutputBoundary;
-import com.outfitgen.use_case.view_folders.ViewFoldersOutputData;
+import com.outfitgen.use_case.browse_folders.BrowseFoldersOutputBoundary;
+import com.outfitgen.use_case.browse_folders.BrowseFoldersOutputData;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-public class ViewFoldersPresenter implements ViewFoldersOutputBoundary {
-    private final ViewFoldersViewModel viewModel;
+public class BrowseFoldersPresenter implements BrowseFoldersOutputBoundary {
+    private final BrowseFoldersViewModel viewModel;
 
-    public ViewFoldersPresenter(ViewFoldersViewModel viewModel) {
+    public BrowseFoldersPresenter(BrowseFoldersViewModel viewModel) {
         this.viewModel = viewModel;
     }
 
     @Override
-    public void prepareSuccessView(ViewFoldersOutputData outputData) {
+    public void prepareSuccessView(BrowseFoldersOutputData outputData) {
         final List<Folder> sorted = new ArrayList<>(outputData.getFolders());
         sorted.sort(Comparator.comparing(Folder::getFolderName, String.CASE_INSENSITIVE_ORDER));
 
-        final List<FolderDisplayData> display = new ArrayList<>();
+        final List<BrowseFolderDisplayData> display = new ArrayList<>();
         for (Folder folder : sorted) {
             final List<String> outfitLines = new ArrayList<>();
             int number = 1;
@@ -30,10 +30,10 @@ public class ViewFoldersPresenter implements ViewFoldersOutputBoundary {
                 outfitLines.add(describe(number, outfit));
                 number++;
             }
-            display.add(new FolderDisplayData(folder.getFolderName(), folder.getDescription(), outfitLines));
+            display.add(new BrowseFolderDisplayData(folder.getFolderName(), folder.getDescription(), outfitLines));
         }
 
-        final ViewFoldersState state = viewModel.getState();
+        final BrowsingState state = viewModel.getState();
         state.setFolders(display);
         viewModel.setState(state);
         viewModel.firePropertyChanged();

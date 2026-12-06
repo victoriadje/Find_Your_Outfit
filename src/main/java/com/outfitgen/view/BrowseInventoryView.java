@@ -6,8 +6,8 @@ import com.outfitgen.interface_adapter.handpick_outfit.HandpickOutfitController;
 import com.outfitgen.interface_adapter.logged_in.LoggedInViewModel;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
 import com.outfitgen.interface_adapter.save_outfit.SaveOutfitController;
-import com.outfitgen.interface_adapter.view_folders.ViewFoldersController;
-import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
+import com.outfitgen.interface_adapter.browse_folders.BrowseFoldersController;
+import com.outfitgen.interface_adapter.browse_folders.BrowseFoldersViewModel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -22,8 +22,8 @@ public class BrowseInventoryView extends JPanel implements PropertyChangeListene
     private BrowseInventoryController browseController;
     private SaveOutfitController saveController;
     private HandpickOutfitController handpickController;
-    private ViewFoldersController viewFoldersController;
-    private ViewFoldersViewModel viewFoldersViewModel;
+    private BrowseFoldersController browseFoldersController;
+    private BrowseFoldersViewModel browseFoldersViewModel;
 
     private final JComboBox<String> typeInput = new JComboBox<>(new String[]{
             "Any", "Top", "Bottom", "Dress", "Outerwear", "Shoes", "Accessory"});
@@ -110,12 +110,12 @@ public class BrowseInventoryView extends JPanel implements PropertyChangeListene
         this.handpickController = handpickController;
     }
 
-    public void setViewFoldersController(ViewFoldersController viewFoldersController) {
-        this.viewFoldersController = viewFoldersController;
+    public void setViewFoldersController(BrowseFoldersController browseFoldersController) {
+        this.browseFoldersController = browseFoldersController;
     }
 
-    public void setViewFoldersViewModel(ViewFoldersViewModel viewFoldersViewModel) {
-        this.viewFoldersViewModel = viewFoldersViewModel;
+    public void setViewFoldersViewModel(BrowseFoldersViewModel browseFoldersViewModel) {
+        this.browseFoldersViewModel = browseFoldersViewModel;
     }
 
     private void search() {
@@ -145,10 +145,10 @@ public class BrowseInventoryView extends JPanel implements PropertyChangeListene
             // The outfit could not be saved (no name, empty outfit...), the error is shown on the screen
             return;
         }
-        viewFoldersViewModel.getState().setOutfitItemIdsToSave(itemIds);
-        viewFoldersViewModel.getState().setReturnViewName(BrowseInventoryViewModel.VIEW_NAME);
-        viewFoldersController.execute();
-        viewManagerModel.setState(ViewFoldersViewModel.VIEW_NAME);
+        browseFoldersViewModel.getState().setOutfitItemIdsToSave(itemIds);
+        browseFoldersViewModel.getState().setReturnViewName(BrowseInventoryViewModel.VIEW_NAME);
+        browseFoldersController.execute();
+        viewManagerModel.setState(BrowseFoldersViewModel.VIEW_NAME);
         viewManagerModel.notifyViewChanged();
     }
 

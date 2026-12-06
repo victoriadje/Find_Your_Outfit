@@ -3,7 +3,7 @@ package com.outfitgen.data_access;
 import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Folder;
 import com.outfitgen.use_case.save_to_folder.SaveToFolderDataAccessInterface;
-import com.outfitgen.use_case.view_folders.ViewFoldersDataAccessInterface;
+import com.outfitgen.use_case.browse_folders.BrowseFoldersDataAccessInterface;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -14,7 +14,7 @@ import java.util.Map;
  * In-memory implementation of the DAO for storing folder data. This implementation does
  * NOT persist data between runs of the program.
  */
-public class InMemoryFolderDataAccessObject implements SaveToFolderDataAccessInterface, ViewFoldersDataAccessInterface {
+public class InMemoryFolderDataAccessObject implements SaveToFolderDataAccessInterface, BrowseFoldersDataAccessInterface {
 
     private final Map<String, Folder> folders = new HashMap<>();
     private final Map<String, ClothingItems> items = new HashMap<>();

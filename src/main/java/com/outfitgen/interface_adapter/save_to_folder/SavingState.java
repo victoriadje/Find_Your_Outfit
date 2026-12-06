@@ -1,6 +1,6 @@
 package com.outfitgen.interface_adapter.save_to_folder;
 
-public class SaveToFolderState {
+public class SavingState {
 
     private String successMessage;
     private String savingError;

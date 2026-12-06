@@ -3,8 +3,8 @@ package com.outfitgen.view;
 import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
 import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
-import com.outfitgen.interface_adapter.view_folders.ViewFoldersController;
-import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
+import com.outfitgen.interface_adapter.browse_folders.BrowseFoldersController;
+import com.outfitgen.interface_adapter.browse_folders.BrowseFoldersViewModel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,7 +15,7 @@ import java.awt.*;
 public class FoldersMenuView extends JPanel {
     public static final String VIEW_NAME = "Folders Menu";
 
-    public FoldersMenuView(ViewManagerModel viewManagerModel, ViewFoldersController viewFoldersController) {
+    public FoldersMenuView(ViewManagerModel viewManagerModel, BrowseFoldersController browseFoldersController) {
         setLayout(new BorderLayout(10, 10));
 
         JLabel titleLabel = new JLabel("Folders");
@@ -48,8 +48,8 @@ public class FoldersMenuView extends JPanel {
 
         // Load the latest folders first, then switch screens.
         viewFoldersButton.addActionListener(event -> {
-            viewFoldersController.execute();
-            viewManagerModel.setState(ViewFoldersViewModel.VIEW_NAME);
+            browseFoldersController.execute();
+            viewManagerModel.setState(BrowseFoldersViewModel.VIEW_NAME);
             viewManagerModel.notifyViewChanged();
         });
 

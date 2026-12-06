@@ -2,7 +2,7 @@ package com.outfitgen.view;
 
 import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderController;
-import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderState;
+import com.outfitgen.interface_adapter.save_to_folder.SavingState;
 import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
 
 import javax.swing.*;
@@ -58,14 +58,10 @@ public class SaveToFolderView extends JPanel implements PropertyChangeListener {
         this.viewManagerModel = viewManagerModel;
     }
 
-    public void setSelectedItemIds(List<String> outfits){
-        this.selectedItemIds = outfits;
-    }
-
     @Override
     public void propertyChange(PropertyChangeEvent event) {
         if ("state".equals(event.getPropertyName())) {
-            SaveToFolderState state = (SaveToFolderState) event.getNewValue();
+            SavingState state = (SavingState) event.getNewValue();
             messageLabel.setText(state.getMessage() == null ? "" : state.getMessage());
             errorLabel.setText(state.getError() == null ? "" : state.getError());
         }

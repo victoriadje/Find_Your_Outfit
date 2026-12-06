@@ -2,10 +2,10 @@ package com.outfitgen.view;
 
 import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderController;
-import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderState;
+import com.outfitgen.interface_adapter.save_to_folder.SavingState;
 import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
-import com.outfitgen.interface_adapter.view_folders.FolderDisplayData;
-import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
+import com.outfitgen.interface_adapter.browse_folders.BrowseFolderDisplayData;
+import com.outfitgen.interface_adapter.browse_folders.BrowseFoldersViewModel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -17,28 +17,26 @@ import java.util.List;
 /**
  * Shows the saved folders on the left; the selected folder's description and outfits on the right.
  */
-public class ViewFoldersView extends JPanel implements PropertyChangeListener {
-    private final ViewFoldersViewModel viewModel;
+public class BrowseFoldersView extends JPanel implements PropertyChangeListener {
+    private final BrowseFoldersViewModel viewModel;
     private final DefaultListModel<String> folderListModel = new DefaultListModel<>();
     private final JList<String> folderList = new JList<>(folderListModel);
     private final JTextArea detailsArea = new JTextArea();
 
-    private List<FolderDisplayData> folders = new ArrayList<>();
+    private List<BrowseFolderDisplayData> folders = new ArrayList<>();
 
     private final JLabel subtitleLabel = new JLabel("Select a folder to view its saved outfits.");
     // Only shown when a generated outfit is waiting to be saved
     private final JButton saveHereButton = new JButton("Save outfit to this folder");
     private final ViewManagerModel viewManagerModel;
-    private final SaveToFolderController saveToFolderController;
     private final SaveToFolderViewModel saveToFolderViewModel;
     private String folderBeingSavedTo;
 
-    public ViewFoldersView(ViewFoldersViewModel viewModel, ViewManagerModel viewManagerModel,
-                           SaveToFolderController saveToFolderController,
-                           SaveToFolderViewModel saveToFolderViewModel) {
+    public BrowseFoldersView(BrowseFoldersViewModel viewModel, ViewManagerModel viewManagerModel,
+                             SaveToFolderController saveToFolderController,
+                             SaveToFolderViewModel saveToFolderViewModel) {
         this.viewModel = viewModel;
         this.viewManagerModel = viewManagerModel;
-        this.saveToFolderController = saveToFolderController;
         this.saveToFolderViewModel = saveToFolderViewModel;
         viewModel.addPropertyChangeListener(this);
         saveToFolderViewModel.addPropertyChangeListener(this::saveToFolderResult);
@@ -132,7 +130,7 @@ public class ViewFoldersView extends JPanel implements PropertyChangeListener {
         if (!"state".equals(event.getPropertyName()) || !viewModel.getState().isSavingOutfit()) {
             return;
         }
-        final SaveToFolderState state = saveToFolderViewModel.getState();
+        final SavingState state = saveToFolderViewModel.getState();
         if (state.getError() != null) {
             JOptionPane.showMessageDialog(this, state.getError());
         }
@@ -149,7 +147,7 @@ public class ViewFoldersView extends JPanel implements PropertyChangeListener {
                 folders = new ArrayList<>(viewModel.getState().getFolders());
 
                 folderListModel.clear();
-                for (FolderDisplayData folder : folders) {
+                for (BrowseFolderDisplayData folder : folders) {
                     folderListModel.addElement(folder.getName());
                 }
 
@@ -168,7 +166,7 @@ public class ViewFoldersView extends JPanel implements PropertyChangeListener {
         if (index < 0 || index >= folders.size()) {
             return;
         }
-        FolderDisplayData folder = folders.get(index);
+        BrowseFolderDisplayData folder = folders.get(index);
         StringBuilder text = new StringBuilder();
         text.append(folder.getName()).append(System.lineSeparator());
         if (folder.getDescription() != null && !folder.getDescription().isBlank()) {

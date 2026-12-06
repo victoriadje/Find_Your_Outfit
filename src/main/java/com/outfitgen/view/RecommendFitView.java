@@ -7,8 +7,8 @@ import com.outfitgen.interface_adapter.recommend_fit.ItemDisplayData;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitController;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitState;
 import com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel;
-import com.outfitgen.interface_adapter.view_folders.ViewFoldersController;
-import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
+import com.outfitgen.interface_adapter.browse_folders.BrowseFoldersController;
+import com.outfitgen.interface_adapter.browse_folders.BrowseFoldersViewModel;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -34,8 +34,8 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
     private BrowseInventoryViewModel browseInventoryViewModel;
 
     // Used by the Save to folder button to open the folder list with the generated outfit
-    private ViewFoldersController viewFoldersController;
-    private ViewFoldersViewModel viewFoldersViewModel;
+    private BrowseFoldersController browseFoldersController;
+    private BrowseFoldersViewModel browseFoldersViewModel;
 
     //Styles are going to be "pre chosen", they have options, rather than letting users write it out
     private final JComboBox<String> styleInput = new JComboBox<>(new String[]{"N/A", "Casual", "Formal", "Sporty", "Streetwear"});
@@ -171,13 +171,13 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
     }
 
     // Lets the Save to folder button open the folder list
-    public void setViewFoldersController(ViewFoldersController viewFoldersController) {
-        this.viewFoldersController = viewFoldersController;
+    public void setViewFoldersController(BrowseFoldersController browseFoldersController) {
+        this.browseFoldersController = browseFoldersController;
     }
 
     // Lets the app pass in the folders view model so the selected outfit can be temporarily stored for the next screen
-    public void setViewFoldersViewModel(ViewFoldersViewModel viewFoldersViewModel) {
-        this.viewFoldersViewModel = viewFoldersViewModel;
+    public void setViewFoldersViewModel(BrowseFoldersViewModel browseFoldersViewModel) {
+        this.browseFoldersViewModel = browseFoldersViewModel;
     }
     // Runs when the user clicks "Save to folder" so they can pick a folder for their current outfit
     private void saveOutfitToFolder() {
@@ -190,10 +190,10 @@ public class RecommendFitView extends JPanel implements PropertyChangeListener {
         for (ItemDisplayData item : items) {
             itemIds.add(item.getId());
         }
-        viewFoldersViewModel.getState().setOutfitItemIdsToSave(itemIds);
-        viewFoldersViewModel.getState().setReturnViewName(RecommendFitViewModel.VIEW_NAME);
-        viewFoldersController.execute();
-        viewManagerModel.setState(ViewFoldersViewModel.VIEW_NAME);
+        browseFoldersViewModel.getState().setOutfitItemIdsToSave(itemIds);
+        browseFoldersViewModel.getState().setReturnViewName(RecommendFitViewModel.VIEW_NAME);
+        browseFoldersController.execute();
+        viewManagerModel.setState(BrowseFoldersViewModel.VIEW_NAME);
         viewManagerModel.notifyViewChanged();
     }
 

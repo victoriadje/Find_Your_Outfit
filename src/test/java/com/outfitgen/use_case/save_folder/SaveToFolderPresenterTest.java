@@ -2,7 +2,7 @@ package com.outfitgen.use_case.save_folder;
 
 import com.outfitgen.entity.Outfit;
 import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderPresenter;
-import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderState;
+import com.outfitgen.interface_adapter.save_to_folder.SavingState;
 import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
 import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputData;
 import org.junit.jupiter.api.BeforeEach;
@@ -38,7 +38,7 @@ public class SaveToFolderPresenterTest {
                 new SaveToFolderOutputData("Date night", 2, "Dinner outfits");
 
         presenter.prepareSuccessView(outputData);
-        SaveToFolderState state = viewModel.getState();
+        SavingState state = viewModel.getState();
 
         assertEquals("Saved folder \"Date night\" with 2 outfit(s): Dinner outfits", state.getMessage());
         assertNull(state.getError());
@@ -70,7 +70,7 @@ public class SaveToFolderPresenterTest {
                 new SaveToFolderOutputData("Work", 2, null);
 
         presenter.prepareSuccessView(outputData);
-        SaveToFolderState state = viewModel.getState();
+        SavingState state = viewModel.getState();
 
         // message should only display folder name
         assertEquals("Saved folder \"Work\" with 2 outfit(s)", state.getMessage());
@@ -93,7 +93,7 @@ public class SaveToFolderPresenterTest {
         assertNotNull(viewModel.getState().getError());
 
         presenter.prepareSuccessView(new SaveToFolderOutputData("Work", 1, "Office"));
-        SaveToFolderState state = viewModel.getState();
+        SavingState state = viewModel.getState();
 
         assertNull(state.getError());
         assertNotNull(state.getMessage());
@@ -102,7 +102,7 @@ public class SaveToFolderPresenterTest {
     @Test
     void testPrepareFailView() {
         presenter.prepareFailView("Gym: Folder already exists.");
-        SaveToFolderState state = viewModel.getState();
+        SavingState state = viewModel.getState();
 
         assertEquals("Gym: Folder already exists.", state.getError());
         assertNull(state.getMessage());
@@ -114,7 +114,7 @@ public class SaveToFolderPresenterTest {
         assertNotNull(viewModel.getState().getMessage());
 
         presenter.prepareFailView("Folder name cannot be empty.");
-        SaveToFolderState state = viewModel.getState();
+        SavingState state = viewModel.getState();
 
         assertEquals("Folder name cannot be empty.", state.getError());
         assertNull(state.getMessage());
@@ -144,7 +144,7 @@ public class SaveToFolderPresenterTest {
     @Test
     void testInitialState() {
         // Before the presenter does anything, there is nothing to show
-        SaveToFolderState state = viewModel.getState();
+        SavingState state = viewModel.getState();
 
         assertNotNull(state);
         assertNull(state.getMessage());
