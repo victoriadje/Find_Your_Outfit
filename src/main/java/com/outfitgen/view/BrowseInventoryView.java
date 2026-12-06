@@ -11,7 +11,8 @@ import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
 
 import javax.swing.*;
 import java.awt.*;
-//import java.util.ArrayList;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.util.List;
 
 public class BrowseInventoryView extends JPanel implements PropertyChangeListener {
@@ -84,14 +85,12 @@ public class BrowseInventoryView extends JPanel implements PropertyChangeListene
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         bottomPanel.add(new JLabel("Outfit name:"));
         bottomPanel.add(outfitNameInput);
-//        bottomPanel.add(saveButton);
         bottomPanel.add(saveToFolderButton);
         bottomPanel.add(backButton);
         add(bottomPanel, BorderLayout.SOUTH);
 
 
         searchButton.addActionListener(event -> search());
-//        saveButton.addActionListener(event -> save());
         saveToFolderButton.addActionListener(event -> saveToFolder());
         backButton.addActionListener(event -> {
             viewManagerModel.setState(RecommendFitViewModel.VIEW_NAME);
@@ -136,15 +135,6 @@ public class BrowseInventoryView extends JPanel implements PropertyChangeListene
         String style = anyToNull((String) styleInput.getSelectedItem());
         browseController.execute(type, style, maxPrice);
     }
-
-//    private void save() {
-//        String username = loggedInViewModel.getState().getUsername();
-//        List<String> itemIds = new ArrayList<>();
-//        for (BrowseInventoryDisplayItem item : viewModel.getState().getSelectedItems()) {
-//            itemIds.add(item.getId());
-//        }
-//        saveController.execute(username, outfitNameInput.getText(), itemIds);
-//    }
 
     // Opens the list of folders so the handpicked outfit can be saved to one of them
     private void saveToFolder() {
