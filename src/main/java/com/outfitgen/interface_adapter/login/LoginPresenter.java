@@ -42,11 +42,11 @@ public class LoginPresenter implements LoginOutputBoundary {
         // On success, update the loggedInViewModel's state
         final LoggedInState loggedInState = loggedInViewModel.getState();
         loggedInState.setUsername(response.getUsername());
-        this.loggedInViewModel.notifyStateChanged();
+        this.loggedInViewModel.firePropertyChanged();
 
         // and clear everything from the LoginViewModel's state
         this.loginViewModel.setState(new LoginState());
-        this.loginViewModel.notifyStateChanged();
+        this.loginViewModel.firePropertyChanged();
 
         // Put user's autosaved picks back to My Outfit
         List<BrowseInventoryDisplayItem> picked = new ArrayList<>();
@@ -58,7 +58,7 @@ public class LoginPresenter implements LoginOutputBoundary {
         BrowseInventoryState browseState = new BrowseInventoryState();
         browseState.setSelectedItems(picked);
         browseInventoryViewModel.setState(browseState);
-        browseInventoryViewModel.notifyStateChanged();
+        browseInventoryViewModel.firePropertyChanged();
 
         // switch to the logged in view
         this.viewManagerModel.setState(RecommendFitViewModel.VIEW_NAME);
@@ -69,7 +69,7 @@ public class LoginPresenter implements LoginOutputBoundary {
     public void prepareFailView(String error) {
         final LoginState loginState = loginViewModel.getState();
         loginState.setLoginError(error);
-        loginViewModel.notifyStateChanged();
+        loginViewModel.firePropertyChanged();
     }
 
     @Override

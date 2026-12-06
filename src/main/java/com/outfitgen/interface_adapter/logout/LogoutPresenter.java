@@ -15,10 +15,10 @@ import com.outfitgen.use_case.logout.LogoutOutputData;
  */
 public class LogoutPresenter implements LogoutOutputBoundary {
 
-    private LoggedInViewModel loggedInViewModel;
-    private ViewManagerModel viewManagerModel;
-    private LoginViewModel loginViewModel;
-    private BrowseInventoryViewModel browseInventoryViewModel;
+    private final LoggedInViewModel loggedInViewModel;
+    private final ViewManagerModel viewManagerModel;
+    private final LoginViewModel loginViewModel;
+    private final BrowseInventoryViewModel browseInventoryViewModel;
 
     public LogoutPresenter(ViewManagerModel viewManagerModel,
                            LoggedInViewModel loggedInViewModel,
@@ -34,15 +34,15 @@ public class LogoutPresenter implements LogoutOutputBoundary {
         // User is logged out, "logged in" screen shouldn't show their name anymore.
         final LoggedInState loggedInState = loggedInViewModel.getState();
         loggedInState.setUsername("");
-        loggedInViewModel.notifyStateChanged();
+        loggedInViewModel.firePropertyChanged();
 
         // Empty the log in boxes, user has to type in the username and password
         loginViewModel.setState(new LoginState());
-        loginViewModel.notifyStateChanged();
+        loginViewModel.firePropertyChanged();
 
         // Picks are autosaved, empty the Browse screen for the next user
         browseInventoryViewModel.setState(new BrowseInventoryState());
-        browseInventoryViewModel.notifyStateChanged();
+        browseInventoryViewModel.firePropertyChanged();
 
         // Code tells the View Manager to switch to the LoginView.
         this.viewManagerModel.setState(LoginViewModel.VIEW_NAME);

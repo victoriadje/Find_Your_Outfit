@@ -4,18 +4,19 @@ import com.outfitgen.interface_adapter.login.LoginController;
 import com.outfitgen.interface_adapter.login.LoginState;
 import com.outfitgen.interface_adapter.login.LoginViewModel;
 
-import com.outfitgen.interface_adapter.login.LoginViewModelListener;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 
 /**
  * The View for when the user is logging into the program.
  */
-public class LoginView extends JPanel implements LoginViewModelListener {
+public class LoginView extends JPanel implements PropertyChangeListener {
 
     private final LoginViewModel loginViewModel;
 
@@ -31,7 +32,7 @@ public class LoginView extends JPanel implements LoginViewModelListener {
     public LoginView(LoginViewModel loginViewModel) {
 
         this.loginViewModel = loginViewModel;
-        this.loginViewModel.addListener(this);
+        this.loginViewModel.addPropertyChangeListener(this);
 
         final JLabel title = new JLabel("Log in");
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -127,14 +128,24 @@ public class LoginView extends JPanel implements LoginViewModelListener {
     }
 
     @Override
-    public void stateChanged() {
-        setFields(loginViewModel.getState());
-        loginErrorField.setText(loginViewModel.getState().getLoginError());
+    public void propertyChange(PropertyChangeEvent evt) {
+        if( !"state".equals(evt.getPropertyName()) ) {
+            return;
+        }
+        LoginState currentState = loginViewModel.getState();
+
+        setFields(currentState);
+        loginErrorField.setText(currentState.getLoginError());
     }
 
     private void setFields(LoginState state) {
-        usernameInputField.setText(state.getUsername());
-        passwordInputField.setText(state.getPassword());
+        if (!usernameInputField.getText().equals(state.getUsername())) {
+            usernameInputField.setText(state.getUsername());
+        }
+        if (!new String(passwordInputField.getPassword())
+                .equals(state.getPassword())) {
+            passwordInputField.setText(state.getPassword());
+        }
     }
 
     public void setLoginController(LoginController loginController) {
