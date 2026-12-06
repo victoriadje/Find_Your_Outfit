@@ -42,7 +42,7 @@ import com.outfitgen.use_case.logout.LogoutInputBoundary;
 import com.outfitgen.use_case.logout.LogoutInteractor;
 import com.outfitgen.use_case.logout.LogoutOutputBoundary;
 import com.outfitgen.use_case.recommend_fit.*;
-import com.outfitgen.use_case.recommend_fit.strategy.BestMatchFitStrategy;
+//import com.outfitgen.use_case.recommend_fit.strategy.BestMatchFitStrategy;
 import com.outfitgen.use_case.recommend_fit.strategy.CheapestFitStrategy;
 import com.outfitgen.use_case.recommend_fit.strategy.FitGenerationStrategy;
 import com.outfitgen.use_case.recommend_fit.strategy.RandomFitStrategy;
@@ -213,10 +213,10 @@ public class AppBuilder {
                         new RandomFitStrategy(new Random()),
 
                         RecommendationType.CHEAPEST,
-                        new CheapestFitStrategy(),
+                        new CheapestFitStrategy()
 
-                        RecommendationType.BEST_MATCH,
-                        new BestMatchFitStrategy()
+//                        RecommendationType.BEST_MATCH,
+//                        new BestMatchFitStrategy()
                 );
         final RecommendFitInputBoundary recommendFitInteractor = new RecommendFitInteractor(clothingDAO, 
                 weatherDAO, 
