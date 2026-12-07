@@ -46,7 +46,7 @@ Clean Architecture, with dependencies pointing inward:
 
 
 ## Code quality: Checkstyle
-Run 'mvn checkstyle:check' from the project root to audit production and test Java sources.
+Run `mvn checkstyle:check` from the project root to audit production and test Java sources.
 The same audit runs during `mvn verify` and in GitHub Actions on pushes and pull requests targeting main.
 Rules are defined in `config/checkstyle/checkstyle.xml`. Findings are printed to the console and saved to `target/checkstyle-result.xml`.
 The audit is initially non-blocking so existing style findings do not prevent builds. To enforce the rules locally, run `mvn checkstyle:check -Dcheckstyle.failOnViolation=true`.
