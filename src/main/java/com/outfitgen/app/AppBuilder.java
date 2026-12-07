@@ -31,9 +31,9 @@ import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
 import com.outfitgen.interface_adapter.signup.SignupController;
 import com.outfitgen.interface_adapter.signup.SignupPresenter;
 import com.outfitgen.interface_adapter.signup.SignupViewModel;
-import com.outfitgen.interface_adapter.view_folders.ViewFoldersController;
-import com.outfitgen.interface_adapter.view_folders.ViewFoldersPresenter;
-import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
+import com.outfitgen.interface_adapter.browse_folders.BrowseFoldersController;
+import com.outfitgen.interface_adapter.browse_folders.BrowseFoldersPresenter;
+import com.outfitgen.interface_adapter.browse_folders.BrowseFoldersViewModel;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInputBoundary;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInteractor;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryOutputBoundary;
@@ -64,9 +64,9 @@ import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputBoundary;
 import com.outfitgen.use_case.signup.SignupInputBoundary;
 import com.outfitgen.use_case.signup.SignupInteractor;
 import com.outfitgen.use_case.signup.SignupOutputBoundary;
-import com.outfitgen.use_case.view_folders.ViewFoldersInputBoundary;
-import com.outfitgen.use_case.view_folders.ViewFoldersInteractor;
-import com.outfitgen.use_case.view_folders.ViewFoldersOutputBoundary;
+import com.outfitgen.use_case.browse_folders.BrowseFoldersInputBoundary;
+import com.outfitgen.use_case.browse_folders.BrowseFoldersInteractor;
+import com.outfitgen.use_case.browse_folders.BrowseFoldersOutputBoundary;
 import com.outfitgen.view.BrowseInventoryView;
 import com.outfitgen.view.FoldersMenuView;
 import com.outfitgen.view.LoggedInView;
@@ -74,7 +74,7 @@ import com.outfitgen.view.LoginView;
 import com.outfitgen.view.RecommendFitView;
 import com.outfitgen.view.SaveToFolderView;
 import com.outfitgen.view.SignupView;
-import com.outfitgen.view.ViewFoldersView;
+import com.outfitgen.view.BrowseFoldersView;
 import com.outfitgen.view.ViewManager;
 
 import javax.swing.*;
@@ -265,23 +265,23 @@ public class AppBuilder {
 
   // Connect the view folders use case and the Folders menu screen
   public AppBuilder addFoldersUseCase() {
-    final ViewFoldersViewModel viewFoldersViewModel = new ViewFoldersViewModel();
+    final BrowseFoldersViewModel browseFoldersViewModel = new BrowseFoldersViewModel();
 
-    final ViewFoldersOutputBoundary presenter = new ViewFoldersPresenter(viewFoldersViewModel);
-    final ViewFoldersInputBoundary interactor = new ViewFoldersInteractor(folderDataAccessObject, presenter);
-    final ViewFoldersController controller = new ViewFoldersController(interactor);
+    final BrowseFoldersOutputBoundary presenter = new BrowseFoldersPresenter(browseFoldersViewModel);
+    final BrowseFoldersInputBoundary interactor = new BrowseFoldersInteractor(folderDataAccessObject, presenter);
+    final BrowseFoldersController controller = new BrowseFoldersController(interactor);
 
     cardPanel.add(new FoldersMenuView(viewManagerModel, controller), FoldersMenuView.VIEW_NAME);
-    cardPanel.add(new ViewFoldersView(viewFoldersViewModel, viewManagerModel,
-        saveToFolderController, saveToFolderViewModel), ViewFoldersViewModel.VIEW_NAME);
+    cardPanel.add(new BrowseFoldersView(browseFoldersViewModel, viewManagerModel,
+        saveToFolderController, saveToFolderViewModel), BrowseFoldersViewModel.VIEW_NAME);
 
     // The generated outfit screen's Save to folder button opens that folder list.
     recommendFitView.setViewFoldersController(controller);
-    recommendFitView.setViewFoldersViewModel(viewFoldersViewModel);
+    recommendFitView.setViewFoldersViewModel(browseFoldersViewModel);
 
     // The handpick screen's Save to folder button opens the same folder list
     browseInventoryView.setViewFoldersController(controller);
-    browseInventoryView.setViewFoldersViewModel(viewFoldersViewModel);
+    browseInventoryView.setViewFoldersViewModel(browseFoldersViewModel);
     return this;
   }
 
