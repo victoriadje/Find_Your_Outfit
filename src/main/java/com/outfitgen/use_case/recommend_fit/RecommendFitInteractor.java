@@ -61,8 +61,8 @@ public class RecommendFitInteractor implements RecommendFitInputBoundary {
 
         List<ClothingItems> filteredItems = new ArrayList<>();
         try {
-            for(ClothingItems item : clothingDataAccessObject.getAllItems()) {
-                if(matchesGender(item, inputData.getGender())
+            for (ClothingItems item : clothingDataAccessObject.getAllItems()) {
+                if (matchesGender(item, inputData.getGender())
                         && matchesStyle(item, inputData.getStyle())
                         && matchesPalette(item, inputData.getColorPalette())
                         && matchesWeather(item, weather)) {
@@ -99,7 +99,9 @@ public class RecommendFitInteractor implements RecommendFitInputBoundary {
     }
 
     private boolean matchesGender(ClothingItems item, String gender) {
-        return isUnspecified(gender) || item.getGender().equalsIgnoreCase(gender)|| item.getGender().equalsIgnoreCase("Unisex");
+        return isUnspecified(gender)
+            || item.getGender().equalsIgnoreCase(gender)
+            || item.getGender().equalsIgnoreCase("Unisex");
     }
 
     private boolean matchesPalette(ClothingItems item, String palette) {
