@@ -48,7 +48,7 @@ Users can choose between two recommendation strategies:
 - View clothing information, prices, images, and store details.
 - Select individual items to create personalized outfits.
 
-## Saving Outfits to Folders
+### Saving Outfits to Folders
 - Save handpicked outfits or generated outfits to folders
 - Name folders and add descriptions
 - Remove outfits from folders
@@ -175,7 +175,7 @@ The current implementation has several opportunities for future development:
 - Improve handling of unavailable external services and clothing images.
 - Add more advanced personalization and outfit visualization features.
 
-# Accessibility
+## Accessibility
 
 - The implementation gives every user several ways to build an outfit: automatic recommendations based on personal preferences, browsing + handpicking from the inventory, and saving outfits into folders.
 - The interface has clearly labelled buttons, dropdown filters and plain-language messages such as "That item is already in your outfit."
