@@ -7,61 +7,62 @@ import com.outfitgen.use_case.recommend_fit.RecommendFitOutputData;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+
 /**
  * The Presenter for the Recommend fit Use Case.
  */
 public class RecommendFitPresenter implements RecommendFitOutputBoundary {
 
-    private final RecommendFitViewModel viewModel;
-    public RecommendFitPresenter(RecommendFitViewModel viewModel) {
-        this.viewModel = viewModel;
+  private final RecommendFitViewModel viewModel;
+
+  public RecommendFitPresenter(RecommendFitViewModel viewModel) {
+    this.viewModel = viewModel;
+  }
+
+  @Override
+  public void prepareSuccessView(RecommendFitOutputData outputData) {
+
+    RecommendFitState state = viewModel.getState();
+
+    List<ItemDisplayData> displayItems = new ArrayList<>();
+
+    for (RecommendFitItemOutputData item : outputData.getClothingItems()) {
+      displayItems.add(new ItemDisplayData(item.getId(),
+          item.getName(),
+          item.getType(),
+          item.getColor(),
+          String.format(Locale.CANADA, "$%.2f", item.getPrice()),
+          item.getStoreName(),
+          item.getItemLink(),
+          item.getImageLink()));
     }
+    state.setItems(displayItems);
 
-    @Override
-    public void prepareSuccessView(RecommendFitOutputData outputData) {
+    state.setLocation(outputData.getLocation());
 
-        RecommendFitState state = viewModel.getState();
+    state.setTemperature(outputData.getTemperature());
 
-        List<ItemDisplayData> displayItems = new ArrayList<>();
+    state.setApparentTemperature(outputData.getApparentTemperature());
 
-        for(RecommendFitItemOutputData item: outputData.getClothingItems()) {
-            displayItems.add(new ItemDisplayData(item.getId(),
-                    item.getName(),
-                    item.getType(),
-                    item.getColor(),
-                    //Have to include this, else I would have decimals separated by commas as thats the convention in south america
-                    String.format(Locale.CANADA, "$%.2f", item.getPrice()),
-                    item.getStoreName(),
-                    item.getItemLink(),
-                    item.getImageLink()));
-        }
-        state.setItems(displayItems);
+    state.setWeatherCondition(outputData.getWeatherCondition());
 
-        state.setLocation(outputData.getLocation());
+    state.setTotalCost(outputData.getTotalCost());
 
-        state.setTemperature(outputData.getTemperature());
+    state.setError(null);
 
-        state.setApparentTemperature(outputData.getApparentTemperature());
+    viewModel.setState(state);
+    viewModel.firePropertyChanged();
+  }
 
-        state.setWeatherCondition(outputData.getWeatherCondition());
+  @Override
+  public void prepareFailView(String message) {
 
-        state.setTotalCost(outputData.getTotalCost());
+    RecommendFitState state = new RecommendFitState();
 
-        state.setError(null);
+    state.setError(message);
 
-        viewModel.setState(state);
-        viewModel.firePropertyChanged();
-    }
-
-    @Override
-    public void prepareFailView(String message) {
-
-        RecommendFitState state = new RecommendFitState();
-
-        state.setError(message);
-
-        viewModel.setState(state);
-        viewModel.firePropertyChanged();
-    }
+    viewModel.setState(state);
+    viewModel.firePropertyChanged();
+  }
 
 }

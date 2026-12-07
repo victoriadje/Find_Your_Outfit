@@ -6,25 +6,25 @@ import java.util.List;
  * Input data for saving outfit use case.
  */
 public class SaveOutfitInputData {
-    private final String username;
-    private final String outfitName;
-    private final List<String> itemIds;
+  private final String username;
+  private final String outfitName;
+  private final List<String> itemIds;
 
-    public SaveOutfitInputData(String username, String outfitName, List<String> itemIds) {
-        this.username = username;
-        this.outfitName = outfitName;
-        this.itemIds = itemIds;
-    }
+  public SaveOutfitInputData(String username, String outfitName, List<String> itemIds) {
+    this.username = username;
+    this.outfitName = outfitName;
+    this.itemIds = itemIds;
+  }
 
-    public String getUsername(){
-        return username;
-    }
+  public String getUsername() {
+    return username;
+  }
 
-    public String getOutfitName() {
-        return outfitName;
-    }
+  public String getOutfitName() {
+    return outfitName;
+  }
 
-    public List<String> getItemIds() {
-        return itemIds;
-    }
+  public List<String> getItemIds() {
+    return itemIds;
+  }
 }

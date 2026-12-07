@@ -7,11 +7,11 @@ import java.util.List;
  */
 public interface LogoutAutosaveDataAccessInterface {
 
-    /**
-     * Saves the ids of the items in My Outfit for this user.
-     *
-     * @param username of the user
-     * @param itemIds ids of the item in their unsaved outfit
-     */
-    void saveDraft(String username, List<String> itemIds);
+  /**
+   * Saves the ids of the items in My Outfit for this user.
+   *
+   * @param username of the user
+   * @param itemIds  ids of the item in their unsaved outfit
+   */
+  void saveDraft(String username, List<String> itemIds);
 }

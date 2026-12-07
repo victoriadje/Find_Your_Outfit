@@ -5,9 +5,9 @@ package com.outfitgen.use_case.logout;
  */
 public interface LogoutInputBoundary {
 
-    /**
-     * Executes the Logout use case. After this executes,
-     * there will be no logged-in user.
-     */
-    void execute(LogoutInputData inputData);
+  /**
+   * Executes the Logout use case. After this executes,
+   * there will be no logged-in user.
+   */
+  void execute(LogoutInputData inputData);
 }

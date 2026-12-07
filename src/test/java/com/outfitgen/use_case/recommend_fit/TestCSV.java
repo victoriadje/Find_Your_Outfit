@@ -10,95 +10,100 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TestCSV {
-    @TempDir
-    Path tempDir;
-    @Test
-    void testCSVFieldParsing() throws IOException {
+  @TempDir
+  Path tempDir;
 
-        Path csvFile = tempDir.resolve("test_clothing.csv");
+  @Test
+  void testCSVFieldParsing() throws IOException {
 
-        String csvContent =
-                "id,name,type,style,color,price,minTempCelcius,"
-                        + "maxTempCelcius,storeName,itemLink,imageLink,"
-                        + "gender,colorPalette,waterproof,windproof,"
-                        + "snowSuitable,breathable,layer\n"
-                        + "1000,Winter Jacket,Outerwear,Casual,Black,"
-                        + "75.50,-30.0,10.0,Zara,"
-                        + "https://store.com/jacket,"
-                        + "https://store.com/jacket.jpg,"
-                        + "Unisex,Neutral|Monochrome,"
-                        + "true,true,true,false,Outer\n";
+    Path csvFile = tempDir.resolve("test_clothing.csv");
 
-        Files.writeString(csvFile, csvContent);
+    String csvContent =
+        "id,name,type,style,color,price,minTempCelcius,"
+            + "maxTempCelcius,storeName,itemLink,imageLink,"
+            + "gender,colorPalette,waterproof,windproof,"
+            + "snowSuitable,breathable,layer\n"
+            + "1000,Winter Jacket,Outerwear,Casual,Black,"
+            + "75.50,-30.0,10.0,Zara,"
+            + "https://store.com/jacket,"
+            + "https://store.com/jacket.jpg,"
+            + "Unisex,Neutral|Monochrome,"
+            + "true,true,true,false,Outer\n";
 
-        CSVClothingRepository repo =
-                new CSVClothingRepository(csvFile.toString());
+    Files.writeString(csvFile, csvContent);
 
-        List<ClothingItems> items = repo.getAllItems();
+    CSVClothingRepository repo =
+        new CSVClothingRepository(csvFile.toString());
 
-        assertNotNull(items);
-        assertEquals(1, items.size());
+    List<ClothingItems> items = repo.getAllItems();
 
-        ClothingItems item = items.get(0);
+    assertNotNull(items);
+    assertEquals(1, items.size());
 
-        // Original fields.
-        assertEquals("1000", item.getId());
-        assertEquals("Winter Jacket", item.getName());
-        assertEquals("Outerwear", item.getType());
-        assertEquals("Casual", item.getStyle());
-        assertEquals("Black", item.getColor());
-        assertEquals(75.50, item.getPrice(), 0.001);
-        assertEquals(-30.0, item.getMinTempCelcius(), 0.001);
-        assertEquals(10.0, item.getMaxTempCelcius(), 0.001);
-        assertEquals("Zara", item.getStoreName());
+    ClothingItems item = items.get(0);
 
-        assertEquals(
-                "https://store.com/jacket",
-                item.getItemLink()
-        );
+    // Original fields.
+    assertEquals("1000", item.getId());
+    assertEquals("Winter Jacket", item.getName());
+    assertEquals("Outerwear", item.getType());
+    assertEquals("Casual", item.getStyle());
+    assertEquals("Black", item.getColor());
+    assertEquals(75.50, item.getPrice(), 0.001);
+    assertEquals(-30.0, item.getMinTempCelcius(), 0.001);
+    assertEquals(10.0, item.getMaxTempCelcius(), 0.001);
+    assertEquals("Zara", item.getStoreName());
 
-        assertEquals(
-                "https://store.com/jacket.jpg",
-                item.getImageLink()
-        );
+    assertEquals(
+        "https://store.com/jacket",
+        item.getItemLink()
+    );
 
-        // New fields.
-        assertEquals("Unisex", item.getGender());
+    assertEquals(
+        "https://store.com/jacket.jpg",
+        item.getImageLink()
+    );
 
-        assertEquals(
-                List.of("Neutral", "Monochrome"),
-                item.getColorPalettes()
-        );
+    // New fields.
+    assertEquals("Unisex", item.getGender());
 
-        assertTrue(item.isWaterproof());
-        assertTrue(item.isWindproof());
-        assertTrue(item.isSnowSuitable());
-        assertFalse(item.isBreathable());
+    assertEquals(
+        List.of("Neutral", "Monochrome"),
+        item.getColorPalettes()
+    );
 
-        assertEquals("Outer", item.getLayer());
-    }
-    @Test
-    void testEmptyCSV() throws IOException {
+    assertTrue(item.isWaterproof());
+    assertTrue(item.isWindproof());
+    assertTrue(item.isSnowSuitable());
+    assertFalse(item.isBreathable());
 
-        Path csvFile = tempDir.resolve("empty.csv");
+    assertEquals("Outer", item.getLayer());
+  }
 
-        String header =
-                "id,name,type,style,color,price,minTempCelcius,"
-                        + "maxTempCelcius,storeName,itemLink,imageLink,"
-                        + "gender,colorPalette,waterproof,windproof,"
-                        + "snowSuitable,breathable,layer\n";
+  @Test
+  void testEmptyCSV() throws IOException {
 
-        Files.writeString(csvFile, header);
+    Path csvFile = tempDir.resolve("empty.csv");
 
-        CSVClothingRepository repo =
-                new CSVClothingRepository(csvFile.toString());
+    String header =
+        "id,name,type,style,color,price,minTempCelcius,"
+            + "maxTempCelcius,storeName,itemLink,imageLink,"
+            + "gender,colorPalette,waterproof,windproof,"
+            + "snowSuitable,breathable,layer\n";
 
-        List<ClothingItems> items = repo.getAllItems();
+    Files.writeString(csvFile, header);
 
-        assertNotNull(items);
-        assertTrue(items.isEmpty());
-    }
+    CSVClothingRepository repo =
+        new CSVClothingRepository(csvFile.toString());
+
+    List<ClothingItems> items = repo.getAllItems();
+
+    assertNotNull(items);
+    assertTrue(items.isEmpty());
+  }
 }

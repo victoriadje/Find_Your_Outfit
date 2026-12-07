@@ -7,10 +7,11 @@ import com.outfitgen.entity.ClothingItems;
  */
 public interface HandpickOutfitDataAccessInterface {
 
-    /**
-     * Finds a clothing item in the inventory using  id.
-     * @param id the id of the item
-     * @return the clothing item
-     */
-    ClothingItems getItemById(String id);
+  /**
+   * Finds a clothing item in the inventory using  id.
+   *
+   * @param id the id of the item
+   * @return the clothing item
+   */
+  ClothingItems getItemById(String id);
 }

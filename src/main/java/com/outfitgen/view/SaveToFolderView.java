@@ -12,63 +12,63 @@ import java.util.List;
 
 public class SaveToFolderView extends JPanel implements PropertyChangeListener {
 
-    private final JTextField folderNameInput = new JTextField(20);
-    private final JTextField descriptionInput = new JTextField(20);
+  private final JTextField folderNameInput = new JTextField(20);
+  private final JTextField descriptionInput = new JTextField(20);
 
-    private final JButton saveButton = new JButton(SaveToFolderViewModel.saveButton);
-    private final JLabel messageLabel = new JLabel();
-    private final JLabel errorLabel = new JLabel();
+  private final JButton saveButton = new JButton(SaveToFolderViewModel.saveButton);
+  private final JLabel messageLabel = new JLabel();
+  private final JLabel errorLabel = new JLabel();
 
-    private final JButton backButton = new JButton("Back");
-    private ViewManagerModel viewManagerModel;
+  private final JButton backButton = new JButton("Back");
+  private ViewManagerModel viewManagerModel;
 
-    private List<String> selectedItemIds = List.of();
+  private List<String> selectedItemIds = List.of();
 
-    public SaveToFolderView(SaveToFolderController controller, SaveToFolderViewModel viewModel) {
-        viewModel.addPropertyChangeListener(this);
+  public SaveToFolderView(SaveToFolderController controller, SaveToFolderViewModel viewModel) {
+    viewModel.addPropertyChangeListener(this);
 
-        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        add(new JLabel(SaveToFolderViewModel.titleLabel));
-        add(new JLabel(SaveToFolderViewModel.folderNameLabel));
-        add(folderNameInput);
+    setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+    add(new JLabel(SaveToFolderViewModel.titleLabel));
+    add(new JLabel(SaveToFolderViewModel.folderNameLabel));
+    add(folderNameInput);
 
-        add(new JLabel(SaveToFolderViewModel.descriptionLabel));
-        add(descriptionInput);
+    add(new JLabel(SaveToFolderViewModel.descriptionLabel));
+    add(descriptionInput);
 
-        add(saveButton);
-        add(messageLabel);
-        add(errorLabel);
-        add(backButton);
+    add(saveButton);
+    add(messageLabel);
+    add(errorLabel);
+    add(backButton);
 
-        backButton.addActionListener(event -> {
-            if (viewManagerModel != null) {
-                viewManagerModel.setState(FoldersMenuView.VIEW_NAME);
-                viewManagerModel.notifyViewChanged();
-            }
-        });
+    backButton.addActionListener(event -> {
+      if (viewManagerModel != null) {
+        viewManagerModel.setState(FoldersMenuView.VIEW_NAME);
+        viewManagerModel.notifyViewChanged();
+      }
+    });
 
-        // The view only forwards what the user typed; all validation is in the interactor.
-        saveButton.addActionListener(event -> controller.execute(
-                folderNameInput.getText(),
-                descriptionInput.getText(),
-                selectedItemIds));
+    // The view only forwards what the user typed; all validation is in the interactor.
+    saveButton.addActionListener(event -> controller.execute(
+        folderNameInput.getText(),
+        descriptionInput.getText(),
+        selectedItemIds));
+  }
+
+  public void setViewManagerModel(ViewManagerModel viewManagerModel) {
+    this.viewManagerModel = viewManagerModel;
+  }
+
+  public void setSelectedItemIds(List<String> outfits) {
+    this.selectedItemIds = outfits;
+  }
+
+  @Override
+  public void propertyChange(PropertyChangeEvent event) {
+    if ("state".equals(event.getPropertyName())) {
+      SaveToFolderState state = (SaveToFolderState) event.getNewValue();
+      messageLabel.setText(state.getMessage() == null ? "" : state.getMessage());
+      errorLabel.setText(state.getError() == null ? "" : state.getError());
     }
 
-    public void setViewManagerModel(ViewManagerModel viewManagerModel) {
-        this.viewManagerModel = viewManagerModel;
-    }
-
-    public void setSelectedItemIds(List<String> outfits){
-        this.selectedItemIds = outfits;
-    }
-
-    @Override
-    public void propertyChange(PropertyChangeEvent event) {
-        if ("state".equals(event.getPropertyName())) {
-            SaveToFolderState state = (SaveToFolderState) event.getNewValue();
-            messageLabel.setText(state.getMessage() == null ? "" : state.getMessage());
-            errorLabel.setText(state.getError() == null ? "" : state.getError());
-        }
-
-    }
+  }
 }

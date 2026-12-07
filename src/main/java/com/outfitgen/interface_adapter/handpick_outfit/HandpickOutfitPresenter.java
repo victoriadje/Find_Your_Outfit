@@ -17,40 +17,40 @@ import java.util.Locale;
  * so that Save Outfit and the log out autosave keep working with them.
  */
 public class HandpickOutfitPresenter implements HandpickOutfitOutputBoundary {
-    private final BrowseInventoryViewModel viewModel;
+  private final BrowseInventoryViewModel viewModel;
 
-    public HandpickOutfitPresenter(BrowseInventoryViewModel viewModel) {
-        this.viewModel = viewModel;
+  public HandpickOutfitPresenter(BrowseInventoryViewModel viewModel) {
+    this.viewModel = viewModel;
+  }
+
+  @Override
+  public void prepareSuccessView(HandpickOutfitOutputData outputData) {
+    List<BrowseInventoryDisplayItem> picked = new ArrayList<>();
+
+    for (HandpickOutfitItemOutputData item : outputData.getItems()) {
+      String price = String.format(Locale.CANADA, "$%.2f", item.getPrice());
+      picked.add(new BrowseInventoryDisplayItem(item.getId(), item.getName(), item.getType(),
+          item.getStyle(), price, item.getStoreName(), item.getImageLink()));
     }
 
-    @Override
-    public void prepareSuccessView(HandpickOutfitOutputData outputData) {
-        List<BrowseInventoryDisplayItem> picked = new ArrayList<>();
-
-        for (HandpickOutfitItemOutputData item : outputData.getItems()) {
-            String price = String.format(Locale.CANADA, "$%.2f", item.getPrice());
-            picked.add(new BrowseInventoryDisplayItem(item.getId(), item.getName(), item.getType(),
-                    item.getStyle(), price, item.getStoreName(), item.getImageLink()));
-        }
-
-        BrowseInventoryState state = viewModel.getState();
-        state.setSelectedItems(picked);
-        if (outputData.wasAdded()) {
-            state.setMessage("Added " + outputData.getChangedItemName() + " to your outfit.");
-        } else {
-            state.setMessage("Removed " + outputData.getChangedItemName() + " from your outfit.");
-        }
-        state.setError("");
-        viewModel.setState(state);
-        viewModel.firePropertyChanged();
+    BrowseInventoryState state = viewModel.getState();
+    state.setSelectedItems(picked);
+    if (outputData.wasAdded()) {
+      state.setMessage("Added " + outputData.getChangedItemName() + " to your outfit.");
+    } else {
+      state.setMessage("Removed " + outputData.getChangedItemName() + " from your outfit.");
     }
+    state.setError("");
+    viewModel.setState(state);
+    viewModel.firePropertyChanged();
+  }
 
-    @Override
-    public void prepareFailView(String errorMessage) {
-        BrowseInventoryState state = viewModel.getState();
-        state.setError(errorMessage);
-        state.setMessage("");
-        viewModel.setState(state);
-        viewModel.firePropertyChanged();
-    }
+  @Override
+  public void prepareFailView(String errorMessage) {
+    BrowseInventoryState state = viewModel.getState();
+    state.setError(errorMessage);
+    state.setMessage("");
+    viewModel.setState(state);
+    viewModel.firePropertyChanged();
+  }
 }

@@ -16,39 +16,41 @@ import java.util.Map;
  */
 public class InMemoryFolderDataAccessObject implements SaveToFolderDataAccessInterface, ViewFoldersDataAccessInterface {
 
-    private final Map<String, Folder> folders = new HashMap<>();
-    private final Map<String, ClothingItems> items = new HashMap<>();
+  private final Map<String, Folder> folders = new HashMap<>();
+  private final Map<String, ClothingItems> items = new HashMap<>();
 
-    @Override
-    public ClothingItems getItemById(String id) {
-        return items.get(id);
-    }
+  @Override
+  public ClothingItems getItemById(String id) {
+    return items.get(id);
+  }
 
-    /**
-     * Makes an item available to getItemById (there is no inventory behind this in-memory version).
-     * @param item the item to add
-     */
-    public void addItem(ClothingItems item) {
-        items.put(item.getId(), item);
-    }
-    @Override
-    public List<Folder> getAllFolders() {
-        return new ArrayList<>(folders.values());
-    }
+  /**
+   * Makes an item available to getItemById (there is no inventory behind this in-memory version).
+   *
+   * @param item the item to add
+   */
+  public void addItem(ClothingItems item) {
+    items.put(item.getId(), item);
+  }
 
-    @Override
-    public boolean folderExistsByName(String folderName) {
-        return folders.containsKey(folderName);
-    }
+  @Override
+  public List<Folder> getAllFolders() {
+    return new ArrayList<>(folders.values());
+  }
 
-    @Override
-    public void save(Folder folder) {
-        folders.put(folder.getFolderName(), folder);
-    }
+  @Override
+  public boolean folderExistsByName(String folderName) {
+    return folders.containsKey(folderName);
+  }
 
-    @Override
-    public Folder getFolder(String folderName) {
-        return folders.get(folderName);
-    }
+  @Override
+  public void save(Folder folder) {
+    folders.put(folder.getFolderName(), folder);
+  }
+
+  @Override
+  public Folder getFolder(String folderName) {
+    return folders.get(folderName);
+  }
 
 }

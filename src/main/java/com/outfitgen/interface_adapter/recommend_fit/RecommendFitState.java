@@ -8,69 +8,77 @@ import java.util.List;
  */
 public class RecommendFitState {
 
-    private List<ItemDisplayData> items = new ArrayList<>();
+  private List<ItemDisplayData> items = new ArrayList<>();
 
-    private String location = "";
-    private String style = "";
-    private Double cost;
-    private Double temperature;
-    private Double apparentTemperature;
-    private String weatherCondition;
-    private String error = null;
+  private String location = "";
+  private String style = "";
+  private Double cost;
+  private Double temperature;
+  private Double apparentTemperature;
+  private String weatherCondition;
+  private String error = null;
 
-    public List<ItemDisplayData> getItems() {
-        return items;
-    }
-    public void setItems(List<ItemDisplayData> items) {
-        this.items = List.copyOf(items);
-    }
+  public List<ItemDisplayData> getItems() {
+    return items;
+  }
 
-    public String getLocation() {
-        return location;
-    }
-    public void setLocation(String location) {
-        this.location = location;
-    }
+  public void setItems(List<ItemDisplayData> items) {
+    this.items = List.copyOf(items);
+  }
 
-    public String getStyle() {
-        return style;
-    }
-    public void setStyle(String style) {
-        this.style = style;
-    }
+  public String getLocation() {
+    return location;
+  }
 
-    public Double getTotalCost() {
-        return cost;
-    }
-    public void setTotalCost(Double cost) {
-        this.cost = cost;
-    }
+  public void setLocation(String location) {
+    this.location = location;
+  }
 
-    public Double getTemperature() {
-        return temperature;
-    }
-    public void setTemperature(Double temperature) {
-        this.temperature = temperature;
-    }
+  public String getStyle() {
+    return style;
+  }
 
-    public Double getApparentTemperature() {
-        return apparentTemperature;
-    }
-    public void setApparentTemperature(Double apparentTemperature) {
-        this.apparentTemperature = apparentTemperature;
-    }
+  public void setStyle(String style) {
+    this.style = style;
+  }
 
-    public String getWeatherCondition() {
-        return weatherCondition;
-    }
-    public void setWeatherCondition(String weatherCondition) {
-        this.weatherCondition = weatherCondition;
-    }
+  public Double getTotalCost() {
+    return cost;
+  }
 
-    public String getError() {
-        return error;
-    }
-    public void setError(String error) {
-        this.error = error;
-    }
+  public void setTotalCost(Double cost) {
+    this.cost = cost;
+  }
+
+  public Double getTemperature() {
+    return temperature;
+  }
+
+  public void setTemperature(Double temperature) {
+    this.temperature = temperature;
+  }
+
+  public Double getApparentTemperature() {
+    return apparentTemperature;
+  }
+
+  public void setApparentTemperature(Double apparentTemperature) {
+    this.apparentTemperature = apparentTemperature;
+  }
+
+  public String getWeatherCondition() {
+    return weatherCondition;
+  }
+
+  public void setWeatherCondition(String weatherCondition) {
+    this.weatherCondition = weatherCondition;
+  }
+
+  public String getError() {
+    return error;
+  }
+
+  public void setError(String error) {
+    this.error = error;
+  }
 }
