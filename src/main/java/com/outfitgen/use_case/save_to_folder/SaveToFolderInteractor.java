@@ -1,9 +1,6 @@
 package com.outfitgen.use_case.save_to_folder;
 
-import com.outfitgen.entity.ClothingItems;
-import com.outfitgen.entity.Folder;
-import com.outfitgen.entity.FolderFactory;
-import com.outfitgen.entity.Outfit;
+import com.outfitgen.entity.*;
 
 import java.util.*;
 
@@ -51,12 +48,12 @@ public class SaveToFolderInteractor implements SaveToFolderInputBoundary {
         }
 
         //create amd save the folder
-        final Folder folder = folderFactory.create(folderName, description, outfits);
+        final OutfitFolder outfitFolder = folderFactory.create(folderName, description, outfits);
 
-        folderDAO.save(folder);
+        folderDAO.save(outfitFolder);
 
         final SaveToFolderOutputData outputData = new SaveToFolderOutputData(
-                folder.getFolderName(), folder.getOutfitList().size(), folder.getDescription());
+                outfitFolder.getFolderName(), outfitFolder.getOutfitList().size(), outfitFolder.getDescription());
 
         folderPresenter.prepareSuccessView(outputData);
     }
@@ -71,8 +68,8 @@ public class SaveToFolderInteractor implements SaveToFolderInputBoundary {
             return;
         }
 
-        final Folder folder = folderDAO.getFolder(folderName);
-        if (folder == null) {
+        final OutfitFolder outfitFolder = folderDAO.getFolder(folderName);
+        if (outfitFolder == null) {
             folderPresenter.prepareFailView(folderName + ": Folder does not exist.");
             return;
         }
@@ -88,15 +85,15 @@ public class SaveToFolderInteractor implements SaveToFolderInputBoundary {
             return;
         }
 
-        if (containsOutfit(folder, itemIds)) {
+        if (containsOutfit(outfitFolder, itemIds)) {
             folderPresenter.prepareFailView("The outfit is already saved in this folder.");
             return;
         }
 
-        folder.addOutfit(outfit);
-        folderDAO.save(folder);
-        final SaveToFolderOutputData outputData = new SaveToFolderOutputData(folder.getFolderName(),
-                folder.getOutfitList().size(), folder.getDescription());
+        outfitFolder.addOutfit(outfit);
+        folderDAO.save(outfitFolder);
+        final SaveToFolderOutputData outputData = new SaveToFolderOutputData(outfitFolder.getFolderName(),
+                outfitFolder.getOutfitList().size(), outfitFolder.getDescription());
         folderPresenter.prepareSuccessView(outputData);
     }
 
@@ -112,9 +109,9 @@ public class SaveToFolderInteractor implements SaveToFolderInputBoundary {
         return new Outfit(UUID.randomUUID().toString(), clothingItems);
     }
 
-    private boolean containsOutfit(Folder folder, List<String> itemIds) {
+    private boolean containsOutfit(OutfitFolder outfitFolder, List<String> itemIds) {
         final Set<String> newIds = new HashSet<>(itemIds);
-        for (Outfit existingOutfit : folder.getOutfitList()) {
+        for (Outfit existingOutfit : outfitFolder.getOutfitList()) {
             final Set<String> existingIds = new HashSet<>();
             for (ClothingItems item : existingOutfit.getItems()) {
                 existingIds.add(item.getId());

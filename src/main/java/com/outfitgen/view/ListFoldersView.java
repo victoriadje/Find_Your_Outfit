@@ -4,8 +4,8 @@ import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderController;
 import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderState;
 import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
-import com.outfitgen.interface_adapter.view_folders.FolderDisplayData;
-import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
+import com.outfitgen.interface_adapter.list_folders.FolderDisplayData;
+import com.outfitgen.interface_adapter.list_folders.ListFoldersViewModel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -17,8 +17,8 @@ import java.util.List;
 /**
  * Shows the saved folders on the left; the selected folder's description and outfits on the right.
  */
-public class ViewFoldersView extends JPanel implements PropertyChangeListener {
-    private final ViewFoldersViewModel viewModel;
+public class ListFoldersView extends JPanel implements PropertyChangeListener {
+    private final ListFoldersViewModel viewModel;
     private final DefaultListModel<String> folderListModel = new DefaultListModel<>();
     private final JList<String> folderList = new JList<>(folderListModel);
     private final JTextArea detailsArea = new JTextArea();
@@ -33,7 +33,7 @@ public class ViewFoldersView extends JPanel implements PropertyChangeListener {
     private final SaveToFolderViewModel saveToFolderViewModel;
     private String folderBeingSavedTo;
 
-    public ViewFoldersView(ViewFoldersViewModel viewModel, ViewManagerModel viewManagerModel,
+    public ListFoldersView(ListFoldersViewModel viewModel, ViewManagerModel viewManagerModel,
                            SaveToFolderController saveToFolderController,
                            SaveToFolderViewModel saveToFolderViewModel) {
         this.viewModel = viewModel;

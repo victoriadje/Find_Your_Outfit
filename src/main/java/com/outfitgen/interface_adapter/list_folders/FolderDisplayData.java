@@ -1,4 +1,4 @@
-package com.outfitgen.interface_adapter.view_folders;
+package com.outfitgen.interface_adapter.list_folders;
 
 import java.util.List;
 

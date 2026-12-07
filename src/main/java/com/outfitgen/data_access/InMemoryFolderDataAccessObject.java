@@ -1,9 +1,9 @@
 package com.outfitgen.data_access;
 
 import com.outfitgen.entity.ClothingItems;
-import com.outfitgen.entity.Folder;
+import com.outfitgen.entity.OutfitFolder;
 import com.outfitgen.use_case.save_to_folder.SaveToFolderDataAccessInterface;
-import com.outfitgen.use_case.view_folders.ViewFoldersDataAccessInterface;
+import com.outfitgen.use_case.list_folders.ListFoldersDataAccessInterface;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -14,9 +14,9 @@ import java.util.Map;
  * In-memory implementation of the DAO for storing folder data. This implementation does
  * NOT persist data between runs of the program.
  */
-public class InMemoryFolderDataAccessObject implements SaveToFolderDataAccessInterface, ViewFoldersDataAccessInterface {
+public class InMemoryFolderDataAccessObject implements SaveToFolderDataAccessInterface, ListFoldersDataAccessInterface {
 
-    private final Map<String, Folder> folders = new HashMap<>();
+    private final Map<String, OutfitFolder> folders = new HashMap<>();
     private final Map<String, ClothingItems> items = new HashMap<>();
 
     @Override
@@ -32,7 +32,7 @@ public class InMemoryFolderDataAccessObject implements SaveToFolderDataAccessInt
         items.put(item.getId(), item);
     }
     @Override
-    public List<Folder> getAllFolders() {
+    public List<OutfitFolder> getAllFolders() {
         return new ArrayList<>(folders.values());
     }
 
@@ -42,12 +42,12 @@ public class InMemoryFolderDataAccessObject implements SaveToFolderDataAccessInt
     }
 
     @Override
-    public void save(Folder folder) {
-        folders.put(folder.getFolderName(), folder);
+    public void save(OutfitFolder outfitFolder) {
+        folders.put(outfitFolder.getFolderName(), outfitFolder);
     }
 
     @Override
-    public Folder getFolder(String folderName) {
+    public OutfitFolder getFolder(String folderName) {
         return folders.get(folderName);
     }
 

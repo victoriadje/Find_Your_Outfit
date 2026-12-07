@@ -26,9 +26,9 @@ import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
 import com.outfitgen.interface_adapter.signup.SignupController;
 import com.outfitgen.interface_adapter.signup.SignupPresenter;
 import com.outfitgen.interface_adapter.signup.SignupViewModel;
-import com.outfitgen.interface_adapter.view_folders.ViewFoldersController;
-import com.outfitgen.interface_adapter.view_folders.ViewFoldersPresenter;
-import com.outfitgen.interface_adapter.view_folders.ViewFoldersViewModel;
+import com.outfitgen.interface_adapter.list_folders.ListFoldersController;
+import com.outfitgen.interface_adapter.list_folders.ListFoldersPresenter;
+import com.outfitgen.interface_adapter.list_folders.ListFoldersViewModel;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInputBoundary;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryInteractor;
 import com.outfitgen.use_case.browse_inventory.BrowseInventoryOutputBoundary;
@@ -54,9 +54,9 @@ import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputBoundary;
 import com.outfitgen.use_case.signup.SignupInputBoundary;
 import com.outfitgen.use_case.signup.SignupInteractor;
 import com.outfitgen.use_case.signup.SignupOutputBoundary;
-import com.outfitgen.use_case.view_folders.ViewFoldersInputBoundary;
-import com.outfitgen.use_case.view_folders.ViewFoldersInteractor;
-import com.outfitgen.use_case.view_folders.ViewFoldersOutputBoundary;
+import com.outfitgen.use_case.list_folders.ListFoldersInputBoundary;
+import com.outfitgen.use_case.list_folders.ListFoldersInteractor;
+import com.outfitgen.use_case.list_folders.ListFoldersOutputBoundary;
 import com.outfitgen.view.*;
 
 import javax.swing.*;
@@ -246,23 +246,23 @@ public class AppBuilder {
 
     // Connect the view folders use case and the Folders menu screen
     public AppBuilder addFoldersUseCase() {
-        final ViewFoldersViewModel viewFoldersViewModel = new ViewFoldersViewModel();
+        final ListFoldersViewModel listFoldersViewModel = new ListFoldersViewModel();
 
-        final ViewFoldersOutputBoundary presenter = new ViewFoldersPresenter(viewFoldersViewModel);
-        final ViewFoldersInputBoundary interactor = new ViewFoldersInteractor(folderDataAccessObject, presenter);
-        final ViewFoldersController controller = new ViewFoldersController(interactor);
+        final ListFoldersOutputBoundary presenter = new ListFoldersPresenter(listFoldersViewModel);
+        final ListFoldersInputBoundary interactor = new ListFoldersInteractor(folderDataAccessObject, presenter);
+        final ListFoldersController controller = new ListFoldersController(interactor);
 
         cardPanel.add(new FoldersMenuView(viewManagerModel, controller), FoldersMenuView.VIEW_NAME);
-        cardPanel.add(new ViewFoldersView(viewFoldersViewModel, viewManagerModel,
-                saveToFolderController, saveToFolderViewModel), ViewFoldersViewModel.VIEW_NAME);
+        cardPanel.add(new ListFoldersView(listFoldersViewModel, viewManagerModel,
+                saveToFolderController, saveToFolderViewModel), ListFoldersViewModel.VIEW_NAME);
 
         // The generated outfit screen's Save to folder button opens that folder list.
         recommendFitView.setViewFoldersController(controller);
-        recommendFitView.setViewFoldersViewModel(viewFoldersViewModel);
+        recommendFitView.setViewFoldersViewModel(listFoldersViewModel);
 
         // The handpick screen's Save to folder button opens the same folder list
         browseInventoryView.setViewFoldersController(controller);
-        browseInventoryView.setViewFoldersViewModel(viewFoldersViewModel);
+        browseInventoryView.setViewFoldersViewModel(listFoldersViewModel);
         return this;
     }
     // Connect the save to folder use case

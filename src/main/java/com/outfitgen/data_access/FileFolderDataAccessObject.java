@@ -1,25 +1,25 @@
 package com.outfitgen.data_access;
 
 import com.outfitgen.entity.ClothingItems;
-import com.outfitgen.entity.Folder;
+import com.outfitgen.entity.OutfitFolder;
 import com.outfitgen.entity.FolderFactory;
 import com.outfitgen.entity.Outfit;
 import com.outfitgen.use_case.browse_inventory.ClothingLookupInterface;
 import com.outfitgen.use_case.save_to_folder.SaveToFolderDataAccessInterface;
-import com.outfitgen.use_case.view_folders.ViewFoldersDataAccessInterface;
+import com.outfitgen.use_case.list_folders.ListFoldersDataAccessInterface;
 
 import java.io.*;
 import java.util.*;
 
 //import com.outfitgen.use_case.recommend_fit.RecommendFitDataAccessInterface;
 
-public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterface, ViewFoldersDataAccessInterface {
+public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterface, ListFoldersDataAccessInterface {
 
     private static final String HEADER = "folderName,description,outfits";
 
     private final File csvFile;
     private final Map<String, Integer> headers = new LinkedHashMap<>();
-    private final Map<String, Folder> folders = new HashMap<>();
+    private final Map<String, OutfitFolder> folders = new HashMap<>();
 //    private final Map<String, ClothingItems> itemsById = new HashMap<>();
     private final ClothingLookupInterface clothingLookup;
 
@@ -80,8 +80,8 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
                         }
                     }
 
-                    final Folder folder = folderFactory.create(folderName, description, outfits);
-                    folders.put(folderName, folder);
+                    final OutfitFolder outfitFolder = folderFactory.create(folderName, description, outfits);
+                    folders.put(folderName, outfitFolder);
                 }
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
@@ -101,9 +101,9 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
             writer.write(String.join(",", headers.keySet()));
             writer.newLine();
 
-            for (Folder folder : folders.values()) {
+            for (OutfitFolder outfitFolder : folders.values()) {
                 final List<String> outfitTexts = new ArrayList<>();
-                for (Outfit outfit : folder.getOutfitList()) {
+                for (Outfit outfit : outfitFolder.getOutfitList()) {
                     final List<String> ids = new ArrayList<>();
                     for (ClothingItems item : outfit.getItems()) {
                         ids.add(item.getId());
@@ -112,8 +112,8 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
                 }
 
                 final String line = String.format("%s,%s,%s",
-                        folder.getFolderName().replace(",", " "),
-                        folder.getDescription() == null ? "" : folder.getDescription().replace(",", " "),
+                        outfitFolder.getFolderName().replace(",", " "),
+                        outfitFolder.getDescription() == null ? "" : outfitFolder.getDescription().replace(",", " "),
                         String.join(";", outfitTexts));
                 writer.write(line);
                 writer.newLine();
@@ -128,18 +128,18 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
     }
 
     @Override
-    public void save(Folder folder) {
-        folders.put(folder.getFolderName(), folder);
+    public void save(OutfitFolder outfitFolder) {
+        folders.put(outfitFolder.getFolderName(), outfitFolder);
         this.save();
     }
 
     @Override
-    public List<Folder> getAllFolders() {
+    public List<OutfitFolder> getAllFolders() {
         return new ArrayList<>(folders.values());
     }
 
     @Override
-    public Folder getFolder(String folderName) {
+    public OutfitFolder getFolder(String folderName) {
         return folders.get(folderName);
     }
 

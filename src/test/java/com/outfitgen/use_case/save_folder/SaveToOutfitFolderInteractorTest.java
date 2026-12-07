@@ -1,10 +1,7 @@
 package com.outfitgen.use_case.save_folder;
 
 import com.outfitgen.data_access.InMemoryFolderDataAccessObject;
-import com.outfitgen.entity.ClothingItems;
-import com.outfitgen.entity.Folder;
-import com.outfitgen.entity.FolderFactory;
-import com.outfitgen.entity.Outfit;
+import com.outfitgen.entity.*;
 import com.outfitgen.use_case.save_to_folder.*;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -15,7 +12,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
+class SaveToOutfitFolderInteractorTest implements SaveToFolderOutputBoundary {
 
     private SaveToFolderOutputData success;
     private String fail;
@@ -64,11 +61,11 @@ class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
         assertEquals("Dinner outfits", success.getDescription());
         assertEquals(1, success.getOutfitCount());
 
-        Folder savedFolder = folderRepository.getFolder("Date night");
+        OutfitFolder savedOutfitFolder = folderRepository.getFolder("Date night");
 
-        assertNotNull(savedFolder);
+        assertNotNull(savedOutfitFolder);
 
-        Outfit savedOutfit = savedFolder.getOutfitList().get(0);
+        Outfit savedOutfit = savedOutfitFolder.getOutfitList().get(0);
 
         assertEquals(2, savedOutfit.getItems().size());
         assertEquals("T1", savedOutfit.getItems().get(0).getId());
@@ -88,7 +85,7 @@ class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
 
         assertTrue(folderRepository.folderExistsByName("Date night"));
 
-        final Folder saved = folderRepository.getFolder("Date night");
+        final OutfitFolder saved = folderRepository.getFolder("Date night");
 
         assertEquals("Date night", saved.getFolderName());
         assertEquals("Dinner outfits", saved.getDescription());
@@ -177,7 +174,7 @@ class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
 
     @Test
     void duplicateFolderNameTest() {
-        folderRepository.save(new Folder(
+        folderRepository.save(new OutfitFolder(
                 "Gym",
                 "Original",
                 new ArrayList<>()
@@ -195,7 +192,7 @@ class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
 
     @Test
     void duplicateIsRejectedTest() {
-        folderRepository.save(new Folder(
+        folderRepository.save(new OutfitFolder(
                 "Gym",
                 "Original",
                 new ArrayList<>()
@@ -210,7 +207,7 @@ class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
         assertNull(success);
         assertEquals("Gym: Folder already exists.", fail);
 
-        final Folder existing = folderRepository.getFolder("Gym");
+        final OutfitFolder existing = folderRepository.getFolder("Gym");
 
         assertEquals("Original", existing.getDescription());
         assertTrue(existing.getOutfitList().isEmpty());
@@ -267,7 +264,7 @@ class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
 
     @Test
     void folderNameIsCaseSensitiveTest() {
-        folderRepository.save(new Folder("Gym", "Original", new ArrayList<>()));
+        folderRepository.save(new OutfitFolder("Gym", "Original", new ArrayList<>()));
 
         interactor.execute(new SaveToFolderInputData("gym", "Lowercase", itemIds));
 
@@ -296,21 +293,21 @@ class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
         folderRepository.addItem(bottom);
         folderRepository.addItem(shoes);
 
-        Folder folder = new Folder("Casual Outfits", "My outfits", new ArrayList<>());
+        OutfitFolder outfitFolder = new OutfitFolder("Casual Outfits", "My outfits", new ArrayList<>());
 
-        folderRepository.save(folder);
+        folderRepository.save(outfitFolder);
 
         interactor.addToExistingFolder(new AddToFolderInputData("Casual Outfits", List.of("1", "2", "3")));
 
         assertNotNull(success);
         assertNull(fail);
 
-        Folder savedFolder =
+        OutfitFolder savedOutfitFolder =
                 folderRepository.getFolder("Casual Outfits");
 
-        assertEquals(1, savedFolder.getOutfitList().size());
+        assertEquals(1, savedOutfitFolder.getOutfitList().size());
 
-        Outfit savedOutfit = savedFolder.getOutfitList().get(0);
+        Outfit savedOutfit = savedOutfitFolder.getOutfitList().get(0);
 
         assertEquals(3, savedOutfit.getItems().size());
         assertEquals(90.0, savedOutfit.getTotalCost(), 0.001);
@@ -341,9 +338,9 @@ class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
 
     @Test
     void addEmptyOutfitTest() {
-        Folder folder = new Folder("Casual Outfits", "My outfits", new ArrayList<>());
+        OutfitFolder outfitFolder = new OutfitFolder("Casual Outfits", "My outfits", new ArrayList<>());
 
-        folderRepository.save(folder);
+        folderRepository.save(outfitFolder);
 
         interactor.addToExistingFolder(new AddToFolderInputData("Casual Outfits", List.of()));
 
@@ -355,10 +352,10 @@ class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
 
     @Test
     void addInvalidClothingItemTest() {
-        Folder folder = new Folder("Casual Outfits", "My outfits", new ArrayList<>()
+        OutfitFolder outfitFolder = new OutfitFolder("Casual Outfits", "My outfits", new ArrayList<>()
         );
 
-        folderRepository.save(folder);
+        folderRepository.save(outfitFolder);
 
         interactor.addToExistingFolder(new AddToFolderInputData("Casual Outfits", List.of("invalid-id")));
 
@@ -381,9 +378,9 @@ class SaveToFolderInteractorTest implements SaveToFolderOutputBoundary {
 
         Outfit existingOutfit = new Outfit("O1", List.of(top, bottom));
 
-        Folder folder = new Folder("Casual Outfits", "My outfits", new ArrayList<>(List.of(existingOutfit)));
+        OutfitFolder outfitFolder = new OutfitFolder("Casual Outfits", "My outfits", new ArrayList<>(List.of(existingOutfit)));
 
-        folderRepository.save(folder);
+        folderRepository.save(outfitFolder);
 
         interactor.addToExistingFolder(new AddToFolderInputData("Casual Outfits", List.of("1", "2")));
 

@@ -1,9 +1,9 @@
-package com.outfitgen.interface_adapter.view_folders;
+package com.outfitgen.interface_adapter.list_folders;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ViewFoldersState {
+public class ListFoldersState {
     private List<FolderDisplayData> folders = new ArrayList<>();
     private List<String> outfitItemIdsToSave = new ArrayList<>();
     // The screen to go back to after saving (or cancelling), because more than one screen can open this list

@@ -1,6 +1,6 @@
 package com.outfitgen.use_case.save_folder;
 
-import com.outfitgen.entity.Folder;
+import com.outfitgen.entity.OutfitFolder;
 import com.outfitgen.entity.FolderFactory;
 import com.outfitgen.entity.Outfit;
 import org.junit.jupiter.api.BeforeEach;
@@ -15,12 +15,12 @@ import static org.junit.jupiter.api.Assertions.*;
  * Unit tests for the Folder entity and the FolderFactory that creates it.
  * Entities do not depend on the rest of the program, so nothing needs to be faked.
  */
-public class FolderTest {
+public class OutfitFolderTest {
     private FolderFactory factory;
     private Outfit outfitOne;
     private Outfit outfitTwo;
     private List<Outfit> outfits;
-    private Folder folder;
+    private OutfitFolder outfitFolder;
 
     @BeforeEach
     public void setUp() {
@@ -29,22 +29,22 @@ public class FolderTest {
         outfitTwo = new Outfit("O2", new ArrayList<>());
         outfits = new ArrayList<>();
         outfits.add(outfitOne);
-        folder = new Folder("Date night", "Dinner outfits", outfits);
+        outfitFolder = new OutfitFolder("Date night", "Dinner outfits", outfits);
     }
 
     // Test getter method
     @Test
     void testConstructorStoresFields() {
-        assertEquals("Date night", folder.getFolderName());
-        assertEquals("Dinner outfits", folder.getDescription());
-        assertEquals(1, folder.getOutfitList().size());
-        assertSame(outfitOne, folder.getOutfitList().get(0));
+        assertEquals("Date night", outfitFolder.getFolderName());
+        assertEquals("Dinner outfits", outfitFolder.getDescription());
+        assertEquals(1, outfitFolder.getOutfitList().size());
+        assertSame(outfitOne, outfitFolder.getOutfitList().get(0));
     }
 
     @Test
     void testEmptyNameThrows() {
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> new Folder("", "No name", new ArrayList<>()));
+                () -> new OutfitFolder("", "No name", new ArrayList<>()));
 
         assertEquals("Folder name cannot be empty", error.getMessage());
     }
@@ -53,7 +53,7 @@ public class FolderTest {
     void testBlankNameIsAccepted() {
         // Current behaviour: only "" is rejected by the entity.
         // Blank names are caught earlier, by SaveToFolderInteractor.
-        Folder blank = new Folder("   ", "Only spaces", new ArrayList<>());
+        OutfitFolder blank = new OutfitFolder("   ", "Only spaces", new ArrayList<>());
 
         assertEquals("   ", blank.getFolderName());
     }
@@ -61,21 +61,21 @@ public class FolderTest {
     @Test
     void testNullNameIsAccepted() {
         // Current behaviour: the entity does not reject null either (the interactor does).
-        Folder unnamed = new Folder(null, "No name", new ArrayList<>());
+        OutfitFolder unnamed = new OutfitFolder(null, "No name", new ArrayList<>());
 
         assertNull(unnamed.getFolderName());
     }
 
     @Test
     void testNullDescriptionIsAccepted() {
-        Folder noDescription = new Folder("Gym", null, new ArrayList<>());
+        OutfitFolder noDescription = new OutfitFolder("Gym", null, new ArrayList<>());
 
         assertNull(noDescription.getDescription());
     }
 
     @Test
     void testEmptyOutfitList() {
-        Folder empty = new Folder("Gym", "Workout looks", new ArrayList<>());
+        OutfitFolder empty = new OutfitFolder("Gym", "Workout looks", new ArrayList<>());
 
         assertNotNull(empty.getOutfitList());
         assertTrue(empty.getOutfitList().isEmpty());
@@ -84,81 +84,81 @@ public class FolderTest {
     // Tests for adding/removing outfits
     @Test
     void testAddOutfit() {
-        folder.addOutfit(outfitTwo);
+        outfitFolder.addOutfit(outfitTwo);
 
-        assertEquals(2, folder.getOutfitList().size());
-        assertSame(outfitTwo, folder.getOutfitList().get(1));
+        assertEquals(2, outfitFolder.getOutfitList().size());
+        assertSame(outfitTwo, outfitFolder.getOutfitList().get(1));
     }
 
     @Test
     void testAddSameOutfitTwice() {
         // The list allows duplicates, so the same outfit is stored twice.
-        folder.addOutfit(outfitOne);
+        outfitFolder.addOutfit(outfitOne);
 
-        assertEquals(2, folder.getOutfitList().size());
+        assertEquals(2, outfitFolder.getOutfitList().size());
     }
 
     @Test
     void testAddOutfitChangesTheListThatWasPassedIn() {
         // The folder keeps the caller's list rather than a copy.
-        folder.addOutfit(outfitTwo);
+        outfitFolder.addOutfit(outfitTwo);
 
         assertEquals(2, outfits.size());
     }
 
     @Test
     void testRemoveOutfit() {
-        folder.removeOutfit(outfitOne);
+        outfitFolder.removeOutfit(outfitOne);
 
-        assertTrue(folder.getOutfitList().isEmpty());
+        assertTrue(outfitFolder.getOutfitList().isEmpty());
     }
 
     @Test
     void testRemoveOutfitThatIsNotInTheFolder() {
-        folder.removeOutfit(outfitTwo);
+        outfitFolder.removeOutfit(outfitTwo);
 
-        assertEquals(1, folder.getOutfitList().size());
-        assertSame(outfitOne, folder.getOutfitList().get(0));
+        assertEquals(1, outfitFolder.getOutfitList().size());
+        assertSame(outfitOne, outfitFolder.getOutfitList().get(0));
     }
 
     @Test
     void testRemoveOnlyRemovesTheGivenOutfit() {
-        folder.addOutfit(outfitTwo);
+        outfitFolder.addOutfit(outfitTwo);
 
-        folder.removeOutfit(outfitOne);
+        outfitFolder.removeOutfit(outfitOne);
 
-        assertEquals(1, folder.getOutfitList().size());
-        assertSame(outfitTwo, folder.getOutfitList().get(0));
+        assertEquals(1, outfitFolder.getOutfitList().size());
+        assertSame(outfitTwo, outfitFolder.getOutfitList().get(0));
     }
 
     // Tests for setters
     @Test
     void testSetFolderName() {
-        folder.setFolderName("Brunch");
+        outfitFolder.setFolderName("Brunch");
 
-        assertEquals("Brunch", folder.getFolderName());
+        assertEquals("Brunch", outfitFolder.getFolderName());
     }
 
     @Test
     void testSetFolderNameToEmptyIsAllowed() {
         // Current behaviour: unlike the constructor, the setter does not check for "".
-        folder.setFolderName("");
+        outfitFolder.setFolderName("");
 
-        assertEquals("", folder.getFolderName());
+        assertEquals("", outfitFolder.getFolderName());
     }
 
     @Test
     void testSetFolderDescription() {
-        folder.setFolderDescription("Brunch looks");
+        outfitFolder.setFolderDescription("Brunch looks");
 
-        assertEquals("Brunch looks", folder.getDescription());
+        assertEquals("Brunch looks", outfitFolder.getDescription());
     }
 
     // Tests on FolderFactory
 
     @Test
     void testFactoryCreate() {
-        Folder created = factory.create("Gym", "Workout looks", outfits);
+        OutfitFolder created = factory.create("Gym", "Workout looks", outfits);
 
         assertEquals("Gym", created.getFolderName());
         assertEquals("Workout looks", created.getDescription());
@@ -173,8 +173,8 @@ public class FolderTest {
 
     @Test
     void testFactoryCreatesNewFolderEachTime() {
-        Folder first = factory.create("Gym", "Workout looks", new ArrayList<>());
-        Folder second = factory.create("Gym", "Workout looks", new ArrayList<>());
+        OutfitFolder first = factory.create("Gym", "Workout looks", new ArrayList<>());
+        OutfitFolder second = factory.create("Gym", "Workout looks", new ArrayList<>());
 
         assertNotSame(first, second);
     }

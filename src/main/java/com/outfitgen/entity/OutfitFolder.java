@@ -1,14 +1,13 @@
 package com.outfitgen.entity;
 import java.util.List;
-import java.util.ArrayList;
 
-public class Folder {
+public class OutfitFolder {
 
     private List<Outfit> outfits;
     private String folderName;
     private String description;
 
-    public Folder( String folderName, String description, List<Outfit> outfits) {
+    public OutfitFolder(String folderName, String description, List<Outfit> outfits) {
         if("".equals(folderName)) {
             throw new IllegalArgumentException(("Folder name cannot be empty"));
         }

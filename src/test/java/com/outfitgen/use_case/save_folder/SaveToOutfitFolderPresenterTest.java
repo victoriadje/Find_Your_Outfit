@@ -13,7 +13,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class SaveToFolderPresenterTest {
+public class SaveToOutfitFolderPresenterTest {
     private SaveToFolderPresenter presenter;
     private SaveToFolderViewModel viewModel;
 
