@@ -1,10 +1,15 @@
 # Find_Your_Outfit
-## Team Information
-### Team Members
+## A personalized, weather-aware outfit recommendation application.
+Find Your Outfit is a Java desktop application developed for CSC207: Software Design at the University of Toronto. It helps users find, customize, organize, and save outfits based on their personal preferences, budget, and local weather conditions.
+
+## Team Members
 - Victoria Djedjeian
 - Sufia Naser
 - Disha Joshi
 
+## Table of Contents
+- [Project Description](Project Description)
+- 
 --
 ## Project Description
 Have you ever been overwhelmed in deciding which outfit to wear when you're on a time crunch?
