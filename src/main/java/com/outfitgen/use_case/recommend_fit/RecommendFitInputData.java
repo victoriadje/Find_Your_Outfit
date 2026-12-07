@@ -41,9 +41,9 @@ public class RecommendFitInputData {
         return location;
     }
 
-    public String getGender() {return gender;}
+    public String getGender() { return gender; }
 
-    public String getColorPalette() {return colorPalette;}
+    public String getColorPalette() { return colorPalette; }
 
-    public RecommendationType getRecommendationType() {return recommendationType;}
+    public RecommendationType getRecommendationType() { return recommendationType; }
 }
