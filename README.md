@@ -88,27 +88,83 @@ Ensure that the working directory is set to the project root so that the applica
 | JUnit 5 | Automated testing |
 | Checkstyle | Static code quality analysis |
 | ChatGPT | CSV file for Clothing items repository generator |
-|--|--|
 
-## Architecture
 
-Clean Architecture, with dependencies pointing inward:
+## Cllean Architecture
+
+The application follows Clean Architecture to separate business logic from user interface and infrastructure concerns.
+The project is organized into six main packages under src/main/java/com/outfitgen/:
+# SHOULD WE LIST THEM AND THEIR FUNCTION?
+
+### Entities
+# SHOULD WE SPECIFY THEM? 
+# CONTINUE
+
 - Make different purposes of our code in different classes to keep code organized
 - Test cases will be made first to ensure code works as expected
 - Code will be reusable, this project can be adapted to code a similar idea without having to change much content
 
-## Resource Credits 
+## External API
+The application integrates the Open-Meteo API to retrieve weather information based on a user's geographic location.
+The API integration is implemented in WeatherDataAccessObject.
+The application uses:
+- Geographic coordinates
+- Current temperature
+- Apparent temperature
+- Precipitation
+- Wind conditions
+- Humidity
+- Weather conditions
+Weather information is used to select clothing items suitable for the user's environment.
+For example:
+- Rainy conditions require appropriate waterproof clothing.
+- Snowy conditions require snow-suitable clothing.
+- Windy conditions require suitable wind-resistant outerwear.
+- Hot conditions prioritize breathable tops.
+The API is accessed through a data access interface, keeping external communication separate from recommendation logic.
 
-## Design process 
+## Testing and COde Quality
+### Automated testing
+The project uses JUnit 5 to test application behavior.
+Tests cover areas including:
+- Outfit recommendation
+- Weather-based clothing filtering
+- Budget validation
+- Clothing repository retrieval
+- Folder operations
+- Presenter behavior
+- User account operations
+In-memory data access objects and test doubles allow business logic to be tested independently of external services and persistent files.
+Tests can run using: `mvn clean test`
 
-## General explanation of classes 
+### Checkstyle
+Checkstyle is configured to analyze production and test Java source files for coding convention violations.
+Checkstyle configuration can be found at: config/checkstyle/checkstyle.xml
+Checkstyle can be run using: `mvn checkstyle:check`
+The current configuration reports violations without failing the build.
 
-## Contribution 
 
+## Development Process
+The project was developed collaboratively using Git and GitHub.
 
-## Code quality: Checkstyle
-Run `mvn checkstyle:check` from the project root to audit production and test Java sources.
-The same audit runs during `mvn verify` and in GitHub Actions on pushes and pull requests targeting main.
-Rules are defined in `config/checkstyle/checkstyle.xml`. Findings are printed to the console and saved to `target/checkstyle-result.xml`.
-The audit is initially non-blocking so existing style findings do not prevent builds. To enforce the rules locally, run `mvn checkstyle:check -Dcheckstyle.failOnViolation=true`.
-Review findings before merging and download the `checkstyle-report` artifact from a completed GitHub Actions run for presentation evidence. Configuration alone is not evidence of execution.
+The development process emphasizes modular implementation, testing, architectural consistency, and maintainability.
+
+### Team contributions
+Victoria Djedjeian: 
+- Personalized outfit recommendation feature.
+- Weather API integration.
+- Weather-based clothing filtering.
+- Recommendation strategy implementation.
+  
+## Limitations and future improvements
+The current implementation has several opportunities for future development:
+- Expand the clothing inventory and supported clothing categories.
+- Improve the efficiency of random outfit generation for larger inventories.
+- Introduce additional recommendation strategies.
+- Improve account security through password hashing.
+- Replace local file-based persistence with a database.
+- Improve handling of unavailable external services and clothing images.
+- Add more advanced personalization and outfit visualization features.
+# ADD ACCESSIBILITY + LIMITATIONS
+
+## Resource Credits
