@@ -5,89 +5,88 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class WeatherDataAccessObjectTest {
 
-    private WeatherDataAccessObject weatherDAO;
+  private WeatherDataAccessObject weatherDAO;
 
-    @BeforeEach
-    void setup() {
-        weatherDAO = new WeatherDataAccessObject();
-    }
+  @BeforeEach
+  void setup() {
+    weatherDAO = new WeatherDataAccessObject();
+  }
 
-    @Test
-    @Tag("integration")
+  @Test
+  @Tag("integration")
+  void successTest() {
 
-    void successTest() {
+    WeatherData weather = weatherDAO.getWeather("Toronto");
 
-        WeatherData weather = weatherDAO.getWeather("Toronto");
+    assertNotNull(weather);
+    assertEquals("Toronto", weather.getLocation());
 
-        assertNotNull(weather);
-        assertEquals("Toronto", weather.getLocation());
+    assertTrue(Double.isFinite(weather.getTemperature()));
+    assertTrue(Double.isFinite(weather.getApparentTemperature()));
 
-        assertTrue(Double.isFinite(weather.getTemperature()));
-        assertTrue(Double.isFinite(weather.getApparentTemperature()));
+    assertTrue(Double.isFinite(weather.getWindSpeed()));
+    assertTrue(Double.isFinite(weather.getRain()));
+    assertTrue(Double.isFinite(weather.getSnowfall()));
 
-        assertTrue(Double.isFinite(weather.getWindSpeed()));
-        assertTrue(Double.isFinite(weather.getRain()));
-        assertTrue(Double.isFinite(weather.getSnowfall()));
+    assertTrue(weather.getWindSpeed() >= 0);
+    assertTrue(weather.getRain() >= 0);
+    assertTrue(weather.getSnowfall() >= 0);
+  }
 
-        assertTrue(weather.getWindSpeed() >= 0);
-        assertTrue(weather.getRain() >= 0);
-        assertTrue(weather.getSnowfall() >= 0);
+  @Test
+  @Tag("integration")
+  void invalidLocationTest() {
 
-//        assertTrue(weather.getWeatherCode() >= 0);
-//        assertTrue(weather.getWeatherCode() <= 99);
-    }
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> weatherDAO.getWeather("InvalidLocationXYZ123")
+    );
+  }
 
-    @Test
-    @Tag("integration")
-    void invalidLocationTest() {
+  @Test
+  @Tag("integration")
+  void emptyLocationTest() {
 
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> weatherDAO.getWeather("InvalidLocationXYZ123")
-        );
-    }
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> weatherDAO.getWeather("")
+    );
+  }
 
-    @Test
-    @Tag("integration")
-    void emptyLocationTest() {
+  @Test
+  @Tag("integration")
+  void blankLocationTest() {
 
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> weatherDAO.getWeather("")
-        );
-    }
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> weatherDAO.getWeather("   ")
+    );
+  }
 
-    @Test
-    @Tag("integration")
-    void blankLocationTest() {
+  @Test
+  void nullLocationTest() {
 
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> weatherDAO.getWeather("   ")
-        );
-    }
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> weatherDAO.getWeather(null)
+    );
+  }
 
-    @Test
-    void nullLocationTest() {
+  @Test
+  @Tag("integration")
+  void locationWithSpacesTest() {
 
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> weatherDAO.getWeather(null)
-        );
-    }
+    WeatherData weather = weatherDAO.getWeather("Sao Paulo");
 
-    @Test
-    @Tag("integration")
-    void locationWithSpacesTest() {
-
-        WeatherData weather = weatherDAO.getWeather("Sao Paulo");
-
-        assertNotNull(weather);
-        assertTrue(Double.isFinite(weather.getTemperature()));
-        assertTrue(Double.isFinite(weather.getApparentTemperature()));
-    }
+    assertNotNull(weather);
+    assertTrue(Double.isFinite(weather.getTemperature()));
+    assertTrue(Double.isFinite(weather.getApparentTemperature()));
+  }
 }

@@ -2,7 +2,7 @@ package com.outfitgen.use_case.handpick_outfit;
 
 public interface HandpickOutfitOutputBoundary {
 
-    void prepareSuccessView(HandpickOutfitOutputData output);
+  void prepareSuccessView(HandpickOutfitOutputData output);
 
-    void prepareFailView(String errorMessage);
+  void prepareFailView(String errorMessage);
 }

@@ -8,10 +8,11 @@ import com.outfitgen.entity.ClothingItems;
  */
 public interface ClothingLookupInterface {
 
-    /**
-     * Finds a clothing item using its id.
-     * @param id the id of the item
-     * @return the clothing item, or null if there is no item with that id
-     */
-    ClothingItems getItemById(String id);
+  /**
+   * Finds a clothing item using its id.
+   *
+   * @param id the id of the item
+   * @return the clothing item, or null if there is no item with that id
+   */
+  ClothingItems getItemById(String id);
 }

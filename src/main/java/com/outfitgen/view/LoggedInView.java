@@ -17,59 +17,60 @@ import java.util.ArrayList;
  */
 public class LoggedInView extends JPanel implements ActionListener, PropertyChangeListener {
 
-    private final LoggedInViewModel loggedInViewModel;
-    private LogoutController logoutController;
+  private final LoggedInViewModel loggedInViewModel;
+  private LogoutController logoutController;
 
-    private final JLabel username;
+  private final JLabel username;
 
-    private final JButton logOut;
+  private final JButton logOut;
 
-    public LoggedInView(LoggedInViewModel loggedInViewModel) {
-        this.loggedInViewModel = loggedInViewModel;
-        this.loggedInViewModel.addPropertyChangeListener(this);
+  public LoggedInView(LoggedInViewModel loggedInViewModel) {
+    this.loggedInViewModel = loggedInViewModel;
+    this.loggedInViewModel.addPropertyChangeListener(this);
 
-        final JLabel title = new JLabel("Logged in");
-        title.setAlignmentX(Component.CENTER_ALIGNMENT);
+    final JLabel title = new JLabel("Logged in");
+    title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        final JLabel usernameInfo = new JLabel("Currently logged in: ");
-        username = new JLabel();
+    final JLabel usernameInfo = new JLabel("Currently logged in: ");
+    username = new JLabel();
 
-        final JPanel buttons = new JPanel();
-        logOut = new JButton("Log out");
-        buttons.add(logOut);
+    final JPanel buttons = new JPanel();
+    logOut = new JButton("Log out");
+    buttons.add(logOut);
 
-        logOut.addActionListener(this);
+    logOut.addActionListener(this);
 
-        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+    this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
-        this.add(title);
-        this.add(usernameInfo);
-        this.add(username);
-        this.add(buttons);
+    this.add(title);
+    this.add(usernameInfo);
+    this.add(username);
+    this.add(buttons);
+  }
+
+  /**
+   * React to a button click that results in evt.
+   *
+   * @param evt the ActionEvent to react to
+   */
+  public void actionPerformed(ActionEvent evt) {
+    // Execute the logout use case through the Controller
+    if (evt.getSource().equals(logOut)) {
+      logoutController.execute(new ArrayList<>());
     }
+  }
 
-    /**
-     * React to a button click that results in evt.
-     * @param evt the ActionEvent to react to
-     */
-    public void actionPerformed(ActionEvent evt) {
-        // Execute the logout use case through the Controller
-        if (evt.getSource().equals(logOut)) {
-            logoutController.execute(new ArrayList<>());
-        }
-    }
+  public void setLogoutController(LogoutController logoutController) {
+    // Save the logout controller in the instance variable
+    this.logoutController = logoutController;
+  }
 
-    public void setLogoutController(LogoutController logoutController) {
-        // Save the logout controller in the instance variable
-        this.logoutController = logoutController;
-    }
-
-    /**
-     * The logged-in state was updated.
-     */
-    @Override
-    public void propertyChange(PropertyChangeEvent evt) {
-        LoggedInState state = loggedInViewModel.getState();
-        username.setText(state.getUsername());
-    }
+  /**
+   * The logged-in state was updated.
+   */
+  @Override
+  public void propertyChange(PropertyChangeEvent evt) {
+    LoggedInState state = loggedInViewModel.getState();
+    username.setText(state.getUsername());
+  }
 }

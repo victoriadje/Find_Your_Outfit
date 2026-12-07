@@ -8,47 +8,48 @@ import java.util.List;
 
 public class RecommendFitOutputData {
 
-    private final List<RecommendFitItemOutputData> items;
-    private final double totalCost;
-    private final String location;
-    private final double temperature;
-    private final double apparentTemperature;
-    private final String weatherCondition;
-    public RecommendFitOutputData(List<RecommendFitItemOutputData> items,
-                                  double totalCost,
-                                  String location,
-                                  double temperature,
-                                  double apparentTemperature,
-                                  String weatherCondition) {
-        this.items = items;
-        this.totalCost = totalCost;
-        this.location = location;
-        this.temperature = temperature;
-        this.apparentTemperature = apparentTemperature;
-        this.weatherCondition = weatherCondition;
-    }
+  private final List<RecommendFitItemOutputData> items;
+  private final double totalCost;
+  private final String location;
+  private final double temperature;
+  private final double apparentTemperature;
+  private final String weatherCondition;
 
-    public List<RecommendFitItemOutputData> getClothingItems() {
-        return items;
-    }
+  public RecommendFitOutputData(List<RecommendFitItemOutputData> items,
+                                double totalCost,
+                                String location,
+                                double temperature,
+                                double apparentTemperature,
+                                String weatherCondition) {
+    this.items = items;
+    this.totalCost = totalCost;
+    this.location = location;
+    this.temperature = temperature;
+    this.apparentTemperature = apparentTemperature;
+    this.weatherCondition = weatherCondition;
+  }
 
-    public double getTotalCost() {
-        return totalCost;
-    }
+  public List<RecommendFitItemOutputData> getClothingItems() {
+    return items;
+  }
 
-    public String getLocation() {
-        return location;
-    }
+  public double getTotalCost() {
+    return totalCost;
+  }
 
-    public double getTemperature() {
-        return temperature;
-    }
+  public String getLocation() {
+    return location;
+  }
 
-    public double getApparentTemperature() {
-        return apparentTemperature;
-    }
+  public double getTemperature() {
+    return temperature;
+  }
 
-    public String getWeatherCondition() {
-        return weatherCondition;
-    }
+  public double getApparentTemperature() {
+    return apparentTemperature;
+  }
+
+  public String getWeatherCondition() {
+    return weatherCondition;
+  }
 }

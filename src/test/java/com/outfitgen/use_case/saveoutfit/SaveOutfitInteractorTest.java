@@ -14,163 +14,166 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SaveOutfitInteractorTest {
 
-    //Presenter for testing, records what interactor sends
-    private static class OutputRecorder implements SaveOutfitOutputBoundary {
-        SaveOutfitOutputData success;
-        String fail;
+  //Presenter for testing, records what interactor sends
+  private static class OutputRecorder implements SaveOutfitOutputBoundary {
+    SaveOutfitOutputData success;
+    String fail;
 
-        @Override
-        public void prepareSuccessView(SaveOutfitOutputData outputData) {
-            success = outputData;
-        }
-
-        @Override
-        public void prepareFailView(String errorMessage) {
-            fail = errorMessage;
-        }
+    @Override
+    public void prepareSuccessView(SaveOutfitOutputData outputData) {
+      success = outputData;
     }
 
-    // Helper function makes fake clothes for the testing
-    private static ClothingItems item(String id, String type, double price) {
-        return new ClothingItems(id, id + " name", type, "Casual", "Black", price,-10,
-                30, "Store", "link", "image", "Women",
-                java.util.List.of("Neutral"), false, false, false, true,
-                "Base");
+    @Override
+    public void prepareFailView(String errorMessage) {
+      fail = errorMessage;
     }
+  }
 
-    private InMemorySavedOutfitDataAccessObject savedOutfit;
-    private OutputRecorder recorder;
-    private SaveOutfitInteractor interactor;
-    private List<String> fit;
+  // Helper function makes fake clothes for the testing
+  private static ClothingItems item(String id, String type, double price) {
+    return new ClothingItems(id, id + " name", type, "Casual", "Black", price, -10,
+        30, "Store", "link", "image", "Women",
+        java.util.List.of("Neutral"), false, false, false, true,
+        "Base");
+  }
 
-    @BeforeEach
-    void setUp() {
-        savedOutfit = new InMemorySavedOutfitDataAccessObject();
-        recorder = new OutputRecorder();
-        interactor = new SaveOutfitInteractor(savedOutfit, recorder);
+  private InMemorySavedOutfitDataAccessObject savedOutfit;
+  private OutputRecorder recorder;
+  private SaveOutfitInteractor interactor;
+  private List<String> fit;
 
-        fit = new ArrayList<>();
-        savedOutfit.addItem(item("T1", "top", 60));
-        fit.add("T1");
-        savedOutfit.addItem(item("B1", "bottom", 40));
-        fit.add("B1");
-    }
+  @BeforeEach
+  void setUp() {
+    savedOutfit = new InMemorySavedOutfitDataAccessObject();
+    recorder = new OutputRecorder();
+    interactor = new SaveOutfitInteractor(savedOutfit, recorder);
 
-    @Test
-    void successTest() {
-        SaveOutfitInputData inputData = new SaveOutfitInputData("Disha", "Date night", fit);
+    fit = new ArrayList<>();
+    savedOutfit.addItem(item("T1", "top", 60));
+    fit.add("T1");
+    savedOutfit.addItem(item("B1", "bottom", 40));
+    fit.add("B1");
+  }
 
-        interactor.execute(inputData);
+  @Test
+  void successTest() {
+    SaveOutfitInputData inputData = new SaveOutfitInputData("Disha", "Date night", fit);
 
-        assertNull(recorder.fail);
-        assertEquals("Date night", recorder.success.getOutfitName());
-        assertTrue(savedOutfit.existsByName("Disha", "Date night"));
-    }
+    interactor.execute(inputData);
 
-    @Test
-    void notLoggedInTest() {
-        SaveOutfitInputData inputData = new SaveOutfitInputData("", "Date night", fit);
+    assertNull(recorder.fail);
+    assertEquals("Date night", recorder.success.getOutfitName());
+    assertTrue(savedOutfit.existsByName("Disha", "Date night"));
+  }
 
-        interactor.execute(inputData);
+  @Test
+  void notLoggedInTest() {
+    SaveOutfitInputData inputData = new SaveOutfitInputData("", "Date night", fit);
 
-        assertNull(recorder.success);
-        assertEquals("Please log in to save an outfit.", recorder.fail);
-    }
+    interactor.execute(inputData);
 
-    @Test
-    void noOutfitNameTest() {
-        SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "", fit);
+    assertNull(recorder.success);
+    assertEquals("Please log in to save an outfit.", recorder.fail);
+  }
 
-        interactor.execute(inputData);
+  @Test
+  void noOutfitNameTest() {
+    SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "", fit);
 
-        assertNull(recorder.success);
-        assertEquals("Please give your beautiful outfit a name.", recorder.fail);
-    }
+    interactor.execute(inputData);
 
-    @Test
-    void commaTest() {
-        SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "Birthday, 2029", fit);
+    assertNull(recorder.success);
+    assertEquals("Please give your beautiful outfit a name.", recorder.fail);
+  }
 
-        interactor.execute(inputData);
+  @Test
+  void commaTest() {
+    SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "Birthday, 2029", fit);
 
-        assertNull(recorder.success);
-        assertEquals("Sorry! Outfit names cannot contain commas.", recorder.fail);
-    }
+    interactor.execute(inputData);
 
-    @Test
-    void emptyOutfitTest() {
-        SaveOutfitInputData inputData = new SaveOutfitInputData("Sufia", "Gym", new ArrayList<>());
+    assertNull(recorder.success);
+    assertEquals("Sorry! Outfit names cannot contain commas.", recorder.fail);
+  }
 
-        interactor.execute(inputData);
+  @Test
+  void emptyOutfitTest() {
+    SaveOutfitInputData inputData = new SaveOutfitInputData("Sufia", "Gym", new ArrayList<>());
 
-        assertNull(recorder.success);
-        assertEquals("The outfit is empty.", recorder.fail);
-    }
+    interactor.execute(inputData);
 
-    @Test
-    void missingBottomTest() {
-        //SaveOutfitInputData(username, password, and list of string)
-        SaveOutfitInputData inputData = new SaveOutfitInputData("Sufia", "Gym", List.of("T1"));
+    assertNull(recorder.success);
+    assertEquals("The outfit is empty.", recorder.fail);
+  }
 
-        interactor.execute(inputData);
+  @Test
+  void missingBottomTest() {
+    //SaveOutfitInputData(username, password, and list of string)
+    SaveOutfitInputData inputData = new SaveOutfitInputData("Sufia", "Gym", List.of("T1"));
 
-        assertNull(recorder.success);
-        assertEquals("An outfit needs to have at least a top and a bottom, or be a dress.", recorder.fail);
-    }
+    interactor.execute(inputData);
 
-    @Test
-    void dressTest() {
-        //Outfit that is only a dress
-        savedOutfit.addItem(item("D1", "dress", 60));
-        SaveOutfitInputData inputData = new SaveOutfitInputData("Sufia", "Party", List.of("D1"));
+    assertNull(recorder.success);
+    assertEquals("An outfit needs to have at least a top and a bottom, or be a dress.", recorder.fail);
+  }
 
-        interactor.execute(inputData);
+  @Test
+  void dressTest() {
+    //Outfit that is only a dress
+    savedOutfit.addItem(item("D1", "dress", 60));
+    SaveOutfitInputData inputData = new SaveOutfitInputData("Sufia", "Party", List.of("D1"));
 
-        assertNull(recorder.fail);
-        assertNotNull(recorder.success);
-    }
+    interactor.execute(inputData);
 
-    @Test
-    void duplicateNameTest() {
-        // Victoria previously has a gym outfit saved, can't save with the same name
-        List<ClothingItems> saved = new ArrayList<>();
-        saved.add(item("T1", "top", 20));
-        savedOutfit.save("Victoria", "Gym", new Outfit(UUID.randomUUID().toString(), saved));
+    assertNull(recorder.fail);
+    assertNotNull(recorder.success);
+  }
 
-        SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "Gym", fit);
+  @Test
+  void duplicateNameTest() {
+    // Victoria previously has a gym outfit saved, can't save with the same name
+    List<ClothingItems> saved = new ArrayList<>();
+    saved.add(item("T1", "top", 20));
+    savedOutfit.save("Victoria", "Gym", new Outfit(UUID.randomUUID().toString(), saved));
 
-        interactor.execute(inputData);
+    SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "Gym", fit);
 
-        assertNull(recorder.success);
-        assertEquals("You have previously saved an outfit with this name.", recorder.fail);
-    }
+    interactor.execute(inputData);
 
-    @Test
-    void sameNameDiffUserTest() {
-        // Sufia is her own user and her outfit name should not interrupt Victoria's outfit name
-        savedOutfit.save("Sufia", "Gym", new Outfit(UUID.randomUUID().toString(), new ArrayList<>()));
+    assertNull(recorder.success);
+    assertEquals("You have previously saved an outfit with this name.", recorder.fail);
+  }
 
-        SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "Gym", fit);
+  @Test
+  void sameNameDiffUserTest() {
+    // Sufia is her own user and her outfit name should not interrupt Victoria's outfit name
+    savedOutfit.save("Sufia", "Gym", new Outfit(UUID.randomUUID().toString(), new ArrayList<>()));
 
-        interactor.execute(inputData);
+    SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "Gym", fit);
 
-        assertNull(recorder.fail);
-        assertNotNull(recorder.success);
-        assertTrue(savedOutfit.existsByName("Victoria", "Gym"));
-    }
+    interactor.execute(inputData);
 
-    @Test
-    void itemNotFoundTest() {
-        //Item is not in inventory
-        SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "Lost", List.of("Dance"));
+    assertNull(recorder.fail);
+    assertNotNull(recorder.success);
+    assertTrue(savedOutfit.existsByName("Victoria", "Gym"));
+  }
 
-        interactor.execute(inputData);
+  @Test
+  void itemNotFoundTest() {
+    //Item is not in inventory
+    SaveOutfitInputData inputData = new SaveOutfitInputData("Victoria", "Lost", List.of("Dance"));
 
-        assertNull(recorder.success);
-        assertEquals("Sorry! One of the items could not be found.", recorder.fail);
-    }
+    interactor.execute(inputData);
+
+    assertNull(recorder.success);
+    assertEquals("Sorry! One of the items could not be found.", recorder.fail);
+  }
 }

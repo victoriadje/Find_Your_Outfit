@@ -4,11 +4,11 @@ import com.outfitgen.entity.ClothingItems;
 import com.outfitgen.entity.Folder;
 
 public interface SaveToFolderDataAccessInterface {
-    boolean folderExistsByName(String folderName);
+  boolean folderExistsByName(String folderName);
 
-    ClothingItems getItemById(String id);
+  ClothingItems getItemById(String id);
 
-    void save(Folder folder);
+  void save(Folder folder);
 
-    Folder getFolder(String folderName);
+  Folder getFolder(String folderName);
 }

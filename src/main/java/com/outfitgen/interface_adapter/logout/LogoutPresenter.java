@@ -15,37 +15,37 @@ import com.outfitgen.use_case.logout.LogoutOutputData;
  */
 public class LogoutPresenter implements LogoutOutputBoundary {
 
-    private final LoggedInViewModel loggedInViewModel;
-    private final ViewManagerModel viewManagerModel;
-    private final LoginViewModel loginViewModel;
-    private final BrowseInventoryViewModel browseInventoryViewModel;
+  private final LoggedInViewModel loggedInViewModel;
+  private final ViewManagerModel viewManagerModel;
+  private final LoginViewModel loginViewModel;
+  private final BrowseInventoryViewModel browseInventoryViewModel;
 
-    public LogoutPresenter(ViewManagerModel viewManagerModel,
-                           LoggedInViewModel loggedInViewModel,
-                           LoginViewModel loginViewModel, BrowseInventoryViewModel browseInventoryViewModel) {
-        this.viewManagerModel = viewManagerModel;
-        this.loggedInViewModel = loggedInViewModel;
-        this.loginViewModel = loginViewModel;
-        this.browseInventoryViewModel = browseInventoryViewModel;
-    }
+  public LogoutPresenter(ViewManagerModel viewManagerModel,
+                         LoggedInViewModel loggedInViewModel,
+                         LoginViewModel loginViewModel, BrowseInventoryViewModel browseInventoryViewModel) {
+    this.viewManagerModel = viewManagerModel;
+    this.loggedInViewModel = loggedInViewModel;
+    this.loginViewModel = loginViewModel;
+    this.browseInventoryViewModel = browseInventoryViewModel;
+  }
 
-    @Override
-    public void prepareSuccessView(LogoutOutputData response) {
-        // User is logged out, "logged in" screen shouldn't show their name anymore.
-        final LoggedInState loggedInState = loggedInViewModel.getState();
-        loggedInState.setUsername("");
-        loggedInViewModel.firePropertyChanged();
+  @Override
+  public void prepareSuccessView(LogoutOutputData response) {
+    // User is logged out, "logged in" screen shouldn't show their name anymore.
+    final LoggedInState loggedInState = loggedInViewModel.getState();
+    loggedInState.setUsername("");
+    loggedInViewModel.firePropertyChanged();
 
-        // Empty the log in boxes, user has to type in the username and password
-        loginViewModel.setState(new LoginState());
-        loginViewModel.firePropertyChanged();
+    // Empty the log in boxes, user has to type in the username and password
+    loginViewModel.setState(new LoginState());
+    loginViewModel.firePropertyChanged();
 
-        // Picks are autosaved, empty the Browse screen for the next user
-        browseInventoryViewModel.setState(new BrowseInventoryState());
-        browseInventoryViewModel.firePropertyChanged();
+    // Picks are autosaved, empty the Browse screen for the next user
+    browseInventoryViewModel.setState(new BrowseInventoryState());
+    browseInventoryViewModel.firePropertyChanged();
 
-        // Code tells the View Manager to switch to the LoginView.
-        this.viewManagerModel.setState(LoginViewModel.VIEW_NAME);
-        this.viewManagerModel.notifyViewChanged();
-    }
+    // Code tells the View Manager to switch to the LoginView.
+    this.viewManagerModel.setState(LoginViewModel.VIEW_NAME);
+    this.viewManagerModel.notifyViewChanged();
+  }
 }

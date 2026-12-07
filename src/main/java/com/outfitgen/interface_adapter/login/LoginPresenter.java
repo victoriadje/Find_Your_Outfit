@@ -21,60 +21,60 @@ import java.util.Locale;
  */
 public class LoginPresenter implements LoginOutputBoundary {
 
-    private final LoginViewModel loginViewModel;
-    private final LoggedInViewModel loggedInViewModel;
-    private final ViewManagerModel viewManagerModel;
-    private final BrowseInventoryViewModel browseInventoryViewModel;
+  private final LoginViewModel loginViewModel;
+  private final LoggedInViewModel loggedInViewModel;
+  private final ViewManagerModel viewManagerModel;
+  private final BrowseInventoryViewModel browseInventoryViewModel;
 
-    public LoginPresenter(ViewManagerModel viewManagerModel,
-                          LoggedInViewModel loggedInViewModel,
-                          LoginViewModel loginViewModel,
-                          BrowseInventoryViewModel browseInventoryViewModel) {
-        this.viewManagerModel = viewManagerModel;
-        this.loggedInViewModel = loggedInViewModel;
-        this.loginViewModel = loginViewModel;
-        this.browseInventoryViewModel = browseInventoryViewModel;
+  public LoginPresenter(ViewManagerModel viewManagerModel,
+                        LoggedInViewModel loggedInViewModel,
+                        LoginViewModel loginViewModel,
+                        BrowseInventoryViewModel browseInventoryViewModel) {
+    this.viewManagerModel = viewManagerModel;
+    this.loggedInViewModel = loggedInViewModel;
+    this.loginViewModel = loginViewModel;
+    this.browseInventoryViewModel = browseInventoryViewModel;
+  }
+
+
+  @Override
+  public void prepareSuccessView(LoginOutputData response) {
+    // On success, update the loggedInViewModel's state
+    final LoggedInState loggedInState = loggedInViewModel.getState();
+    loggedInState.setUsername(response.getUsername());
+    this.loggedInViewModel.firePropertyChanged();
+
+    // and clear everything from the LoginViewModel's state
+    this.loginViewModel.setState(new LoginState());
+    this.loginViewModel.firePropertyChanged();
+
+    // Put user's autosaved picks back to My Outfit
+    List<BrowseInventoryDisplayItem> picked = new ArrayList<>();
+    for (LoginAutosaveItemOutputData item : response.getAutosaveItems()) {
+      String price = String.format(Locale.CANADA, "$%.2f", item.getPrice());
+      picked.add(new BrowseInventoryDisplayItem(item.getId(), item.getName(), item.getType(),
+          item.getStyle(), price, item.getStoreName(), item.getImageLink()));
     }
+    BrowseInventoryState browseState = new BrowseInventoryState();
+    browseState.setSelectedItems(picked);
+    browseInventoryViewModel.setState(browseState);
+    browseInventoryViewModel.firePropertyChanged();
 
+    // switch to the logged in view
+    this.viewManagerModel.setState(RecommendFitViewModel.VIEW_NAME);
+    this.viewManagerModel.notifyViewChanged();
+  }
 
-    @Override
-    public void prepareSuccessView(LoginOutputData response) {
-        // On success, update the loggedInViewModel's state
-        final LoggedInState loggedInState = loggedInViewModel.getState();
-        loggedInState.setUsername(response.getUsername());
-        this.loggedInViewModel.firePropertyChanged();
+  @Override
+  public void prepareFailView(String error) {
+    final LoginState loginState = loginViewModel.getState();
+    loginState.setLoginError(error);
+    loginViewModel.firePropertyChanged();
+  }
 
-        // and clear everything from the LoginViewModel's state
-        this.loginViewModel.setState(new LoginState());
-        this.loginViewModel.firePropertyChanged();
-
-        // Put user's autosaved picks back to My Outfit
-        List<BrowseInventoryDisplayItem> picked = new ArrayList<>();
-        for (LoginAutosaveItemOutputData item : response.getAutosaveItems()) {
-            String price = String.format(Locale.CANADA, "$%.2f", item.getPrice());
-            picked.add(new BrowseInventoryDisplayItem(item.getId(), item.getName(), item.getType(),
-                    item.getStyle(), price, item.getStoreName(), item.getImageLink()));
-        }
-        BrowseInventoryState browseState = new BrowseInventoryState();
-        browseState.setSelectedItems(picked);
-        browseInventoryViewModel.setState(browseState);
-        browseInventoryViewModel.firePropertyChanged();
-
-        // switch to the logged in view
-        this.viewManagerModel.setState(RecommendFitViewModel.VIEW_NAME);
-        this.viewManagerModel.notifyViewChanged();
-    }
-
-    @Override
-    public void prepareFailView(String error) {
-        final LoginState loginState = loginViewModel.getState();
-        loginState.setLoginError(error);
-        loginViewModel.firePropertyChanged();
-    }
-
-    @Override
-    public void switchToSignupView() {
-        viewManagerModel.setState(SignupViewModel.VIEW_NAME);
-        viewManagerModel.notifyViewChanged();
-    }
+  @Override
+  public void switchToSignupView() {
+    viewManagerModel.setState(SignupViewModel.VIEW_NAME);
+    viewManagerModel.notifyViewChanged();
+  }
 }

@@ -22,62 +22,62 @@ import java.util.List;
  * Reads the CSV clothing repository and creates ClothingItem objects
  */
 public class CSVClothingRepository implements RecommendFitDataAccessInterface, BrowseInventoryDataAccessInterface,
-        HandpickOutfitDataAccessInterface, ClothingLookupInterface {
+    HandpickOutfitDataAccessInterface, ClothingLookupInterface {
 
-    private final String filePath;
+  private final String filePath;
 
-    public CSVClothingRepository(String filePath) {
-        this.filePath = filePath;
+  public CSVClothingRepository(String filePath) {
+    this.filePath = filePath;
+  }
+
+  @Override
+  public List<ClothingItems> getAllItems() {
+
+    List<ClothingItems> clothingItems = new ArrayList<>();
+
+    try (Reader reader = Files.newBufferedReader(Path.of(filePath));
+         CSVParser parser = CSVFormat.DEFAULT.builder()
+             .setHeader()
+             .setSkipHeaderRecord(true)
+             .build()
+             .parse(reader)) {
+
+      for (CSVRecord record : parser) {
+
+        ClothingItems item = new ClothingItems(record.get("id"),
+            record.get("name"),
+            record.get("type"),
+            record.get("style"),
+            record.get("color"),
+            Double.parseDouble(record.get("price")),
+            Double.parseDouble(record.get("minTempCelcius")),
+            Double.parseDouble(record.get("maxTempCelcius")),
+            record.get("storeName"),
+            record.get("itemLink"),
+            record.get("imageLink"),
+            record.get("gender"),
+            Arrays.asList(record.get("colorPalette").split("\\|")),
+            Boolean.parseBoolean(record.get("waterproof")),
+            Boolean.parseBoolean(record.get("windproof")),
+            Boolean.parseBoolean(record.get("snowSuitable")),
+            Boolean.parseBoolean(record.get("breathable")),
+            record.get("layer"));
+
+        clothingItems.add(item);
+      }
+    } catch (IOException e) {
+      throw new IllegalStateException("Unable to read clothing database file", e);
     }
+    return clothingItems;
+  }
 
-    @Override
-    public List<ClothingItems> getAllItems() {
-
-        List<ClothingItems> clothingItems = new ArrayList<>();
-
-        try (Reader reader = Files.newBufferedReader(Path.of(filePath));
-        CSVParser parser = CSVFormat.DEFAULT.builder()
-                .setHeader()
-                .setSkipHeaderRecord(true)
-                .build()
-                .parse(reader)) {
-
-            for (CSVRecord record : parser) {
-
-                ClothingItems item = new ClothingItems(record.get("id"),
-                        record.get("name"),
-                        record.get("type"),
-                        record.get("style"),
-                        record.get("color"),
-                        Double.parseDouble(record.get("price")),
-                        Double.parseDouble(record.get("minTempCelcius")),
-                        Double.parseDouble(record.get("maxTempCelcius")),
-                        record.get("storeName"),
-                        record.get("itemLink"),
-                        record.get("imageLink"),
-                        record.get("gender"),
-                        Arrays.asList(record.get("colorPalette").split("\\|")),
-                        Boolean.parseBoolean(record.get("waterproof")),
-                        Boolean.parseBoolean(record.get("windproof")),
-                        Boolean.parseBoolean(record.get("snowSuitable")),
-                        Boolean.parseBoolean(record.get("breathable")),
-                        record.get("layer"));
-
-                clothingItems.add(item);
-            }
-        } catch (IOException e) {
-            throw new IllegalStateException("Unable to read clothing database file", e);
-        }
-        return clothingItems;
+  @Override
+  public ClothingItems getItemById(String id) {
+    for (ClothingItems item : getAllItems()) {
+      if (item.getId().equals(id)) {
+        return item;
+      }
     }
-
-    @Override
-    public ClothingItems getItemById(String id) {
-        for (ClothingItems item : getAllItems()) {
-            if (item.getId().equals(id)) {
-                return item;
-            }
-        }
-        return null;
-    }
+    return null;
+  }
 }

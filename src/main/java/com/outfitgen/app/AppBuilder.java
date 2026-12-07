@@ -1,6 +1,11 @@
 package com.outfitgen.app;
 
-import com.outfitgen.data_access.*;
+import com.outfitgen.data_access.CSVClothingRepository;
+import com.outfitgen.data_access.FileAutosaveDataAccessObject;
+import com.outfitgen.data_access.FileFolderDataAccessObject;
+import com.outfitgen.data_access.FileSavedOutfitDataAccessObject;
+import com.outfitgen.data_access.FileUserDataAccessObject;
+import com.outfitgen.data_access.WeatherDataAccessObject;
 import com.outfitgen.entity.FolderFactory;
 import com.outfitgen.entity.UserFactory;
 import com.outfitgen.interface_adapter.ViewManagerModel;
@@ -41,7 +46,12 @@ import com.outfitgen.use_case.login.LoginOutputBoundary;
 import com.outfitgen.use_case.logout.LogoutInputBoundary;
 import com.outfitgen.use_case.logout.LogoutInteractor;
 import com.outfitgen.use_case.logout.LogoutOutputBoundary;
-import com.outfitgen.use_case.recommend_fit.*;
+import com.outfitgen.use_case.recommend_fit.RecommendFitDataAccessInterface;
+import com.outfitgen.use_case.recommend_fit.RecommendFitInputBoundary;
+import com.outfitgen.use_case.recommend_fit.RecommendFitInteractor;
+import com.outfitgen.use_case.recommend_fit.RecommendFitOutputBoundary;
+import com.outfitgen.use_case.recommend_fit.RecommendationType;
+import com.outfitgen.use_case.recommend_fit.WeatherDataAccessInterface;
 import com.outfitgen.use_case.recommend_fit.strategy.CheapestFitStrategy;
 import com.outfitgen.use_case.recommend_fit.strategy.FitGenerationStrategy;
 import com.outfitgen.use_case.recommend_fit.strategy.RandomFitStrategy;
@@ -57,7 +67,15 @@ import com.outfitgen.use_case.signup.SignupOutputBoundary;
 import com.outfitgen.use_case.view_folders.ViewFoldersInputBoundary;
 import com.outfitgen.use_case.view_folders.ViewFoldersInteractor;
 import com.outfitgen.use_case.view_folders.ViewFoldersOutputBoundary;
-import com.outfitgen.view.*;
+import com.outfitgen.view.BrowseInventoryView;
+import com.outfitgen.view.FoldersMenuView;
+import com.outfitgen.view.LoggedInView;
+import com.outfitgen.view.LoginView;
+import com.outfitgen.view.RecommendFitView;
+import com.outfitgen.view.SaveToFolderView;
+import com.outfitgen.view.SignupView;
+import com.outfitgen.view.ViewFoldersView;
+import com.outfitgen.view.ViewManager;
 
 import javax.swing.*;
 import java.awt.*;
@@ -65,255 +83,258 @@ import java.util.Map;
 import java.util.Random;
 
 public class AppBuilder {
-    private final JPanel cardPanel = new JPanel();
-    private final CardLayout cardLayout = new CardLayout();
+  private final JPanel cardPanel = new JPanel();
+  private final CardLayout cardLayout = new CardLayout();
 
-    private final UserFactory userFactory = new UserFactory();
+  private final UserFactory userFactory = new UserFactory();
 
-    private final ViewManagerModel viewManagerModel = new ViewManagerModel();
-    private final ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
+  private final ViewManagerModel viewManagerModel = new ViewManagerModel();
+  private final ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
 
-    // Data access objects
-    private final FileUserDataAccessObject userDataAccessObject = new FileUserDataAccessObject("users.csv", userFactory);
-    private final RecommendFitDataAccessInterface clothingDAO;
-    private final WeatherDataAccessInterface weatherDAO;
-    private final FolderFactory folderFactory = new FolderFactory();
-    private final FileFolderDataAccessObject folderDataAccessObject;
-    private final CSVClothingRepository inventoryDAO;
-    private final FileSavedOutfitDataAccessObject savedOutfitDAO;
-    private final FileAutosaveDataAccessObject autosaveDAO;
+  // Data access objects
+  private final FileUserDataAccessObject userDataAccessObject = new FileUserDataAccessObject("users.csv", userFactory);
+  private final RecommendFitDataAccessInterface clothingDAO;
+  private final WeatherDataAccessInterface weatherDAO;
+  private final FolderFactory folderFactory = new FolderFactory();
+  private final FileFolderDataAccessObject folderDataAccessObject;
+  private final CSVClothingRepository inventoryDAO;
+  private final FileSavedOutfitDataAccessObject savedOutfitDAO;
+  private final FileAutosaveDataAccessObject autosaveDAO;
 
-    //SignUp
-    private SignupView signupView;
-    private SignupViewModel signupViewModel;
-    //Login
-    private LoginView loginView;
-    private LoginViewModel loginViewModel;
-    //Logged in
-    private LoggedInView loggedInView;
-    private LoggedInViewModel loggedInViewModel;
-    //Recommend Outfit
-    private RecommendFitView recommendFitView;
-    private RecommendFitViewModel recommendFitViewModel;
-    private RecommendFitController recommendController;
-    //Logout
-    private LogoutController logoutController;
-    //Save To Folder
-    private SaveToFolderView saveToFolderView;
-    private SaveToFolderViewModel saveToFolderViewModel;
-    private SaveToFolderController saveToFolderController;
-    //Browse Inventory + Save Outfit
-    private BrowseInventoryView browseInventoryView;
-    private final BrowseInventoryViewModel browseInventoryViewModel = new BrowseInventoryViewModel();
+  //SignUp
+  private SignupView signupView;
+  private SignupViewModel signupViewModel;
+  //Login
+  private LoginView loginView;
+  private LoginViewModel loginViewModel;
+  //Logged in
+  private LoggedInView loggedInView;
+  private LoggedInViewModel loggedInViewModel;
+  //Recommend Outfit
+  private RecommendFitView recommendFitView;
+  private RecommendFitViewModel recommendFitViewModel;
+  private RecommendFitController recommendController;
+  //Logout
+  private LogoutController logoutController;
+  //Save To Folder
+  private SaveToFolderView saveToFolderView;
+  private SaveToFolderViewModel saveToFolderViewModel;
+  private SaveToFolderController saveToFolderController;
+  //Browse Inventory + Save Outfit
+  private BrowseInventoryView browseInventoryView;
+  private final BrowseInventoryViewModel browseInventoryViewModel = new BrowseInventoryViewModel();
 
-    public AppBuilder() {
-        cardPanel.setLayout(cardLayout);
+  public AppBuilder() {
+    cardPanel.setLayout(cardLayout);
 
-        clothingDAO = new CSVClothingRepository("src/main/java/com/outfitgen/data_access/SavedRepository");
+    clothingDAO = new CSVClothingRepository("src/main/java/com/outfitgen/data_access/SavedRepository");
 
-        weatherDAO = new WeatherDataAccessObject();
+    weatherDAO = new WeatherDataAccessObject();
 
 //        folderDataAccessObject = new FileFolderDataAccessObject("folders.csv", folderFactory, clothingDAO);
-        inventoryDAO = new CSVClothingRepository("src/main/java/com/outfitgen/data_access/SavedRepository");
+    inventoryDAO = new CSVClothingRepository("src/main/java/com/outfitgen/data_access/SavedRepository");
 
-        folderDataAccessObject = new FileFolderDataAccessObject("folders.csv", folderFactory, inventoryDAO);
-        savedOutfitDAO = new FileSavedOutfitDataAccessObject("saved_outfits.csv", inventoryDAO);
+    folderDataAccessObject = new FileFolderDataAccessObject("folders.csv", folderFactory, inventoryDAO);
+    savedOutfitDAO = new FileSavedOutfitDataAccessObject("saved_outfits.csv", inventoryDAO);
 
-        autosaveDAO = new FileAutosaveDataAccessObject("autosave.csv", inventoryDAO);
-    }
+    autosaveDAO = new FileAutosaveDataAccessObject("autosave.csv", inventoryDAO);
+  }
 
-    public AppBuilder addSignupView() {
+  public AppBuilder addSignupView() {
 
-        signupViewModel = new SignupViewModel();
+    signupViewModel = new SignupViewModel();
 
-        signupView = new SignupView(signupViewModel);
+    signupView = new SignupView(signupViewModel);
 
-        cardPanel.add(signupView, SignupViewModel.VIEW_NAME);
+    cardPanel.add(signupView, SignupViewModel.VIEW_NAME);
 
-        return this;
-    }
+    return this;
+  }
 
-    public AppBuilder addLoginView() {
+  public AppBuilder addLoginView() {
 
-        loginViewModel = new LoginViewModel();
-        loginView = new LoginView(loginViewModel);
+    loginViewModel = new LoginViewModel();
+    loginView = new LoginView(loginViewModel);
 
-        cardPanel.add(loginView, LoginViewModel.VIEW_NAME);
+    cardPanel.add(loginView, LoginViewModel.VIEW_NAME);
 
-        return this;
-    }
+    return this;
+  }
 
-    public AppBuilder addLoggedInView() {
+  public AppBuilder addLoggedInView() {
 
-        loggedInViewModel = new LoggedInViewModel();
-        loggedInView = new LoggedInView(loggedInViewModel);
+    loggedInViewModel = new LoggedInViewModel();
+    loggedInView = new LoggedInView(loggedInViewModel);
 
-        cardPanel.add(loggedInView, LoggedInViewModel.VIEW_NAME);
+    cardPanel.add(loggedInView, LoggedInViewModel.VIEW_NAME);
 
-        return this;
-    }
+    return this;
+  }
 
-    public AppBuilder addRecommendOutfitView() {
+  public AppBuilder addRecommendOutfitView() {
 
-        recommendFitViewModel = new RecommendFitViewModel();
+    recommendFitViewModel = new RecommendFitViewModel();
 
-        return this;
-    }
+    return this;
+  }
 
-    public AppBuilder addSignupUseCase() {
-        final SignupOutputBoundary signupOutputBoundary = new SignupPresenter(viewManagerModel,
-                signupViewModel, loginViewModel);
+  public AppBuilder addSignupUseCase() {
+    final SignupOutputBoundary signupOutputBoundary = new SignupPresenter(viewManagerModel,
+        signupViewModel, loginViewModel);
 
-        final SignupInputBoundary userSignupInteractor = new SignupInteractor(
-                userDataAccessObject, signupOutputBoundary, userFactory);
+    final SignupInputBoundary userSignupInteractor = new SignupInteractor(
+        userDataAccessObject, signupOutputBoundary, userFactory);
 
-        SignupController controller = new SignupController(userSignupInteractor);
+    SignupController controller = new SignupController(userSignupInteractor);
 
-        signupView.setSignupController(controller);
+    signupView.setSignupController(controller);
 
-        return this;
-    }
+    return this;
+  }
 
-    public AppBuilder addLoginUseCase() {
-        final LoginOutputBoundary loginOutputBoundary =
-                new LoginPresenter(viewManagerModel,
-                        loggedInViewModel, loginViewModel, browseInventoryViewModel);
-        final LoginInputBoundary loginInteractor = new LoginInteractor(
-                userDataAccessObject, autosaveDAO, loginOutputBoundary);
+  public AppBuilder addLoginUseCase() {
+    final LoginOutputBoundary loginOutputBoundary =
+        new LoginPresenter(viewManagerModel,
+            loggedInViewModel, loginViewModel, browseInventoryViewModel);
+    final LoginInputBoundary loginInteractor = new LoginInteractor(
+        userDataAccessObject, autosaveDAO, loginOutputBoundary);
 
-        LoginController loginController = new LoginController(loginInteractor);
+    LoginController loginController = new LoginController(loginInteractor);
 
-        loginView.setLoginController(loginController);
+    loginView.setLoginController(loginController);
 
-        return this;
-    }
+    return this;
+  }
 
-    /**
-     * Adds the Logout Use Case to the application.
-     * @return this builder
-     */
-    public AppBuilder addLogoutUseCase() {
-        final LogoutOutputBoundary logoutOutputBoundary = new LogoutPresenter(viewManagerModel,
-                loggedInViewModel, loginViewModel, browseInventoryViewModel);
+  /**
+   * Adds the Logout Use Case to the application.
+   *
+   * @return this builder
+   */
+  public AppBuilder addLogoutUseCase() {
+    final LogoutOutputBoundary logoutOutputBoundary = new LogoutPresenter(viewManagerModel,
+        loggedInViewModel, loginViewModel, browseInventoryViewModel);
 
-        final LogoutInputBoundary logoutInteractor =
-                new LogoutInteractor(userDataAccessObject, autosaveDAO, logoutOutputBoundary);
+    final LogoutInputBoundary logoutInteractor =
+        new LogoutInteractor(userDataAccessObject, autosaveDAO, logoutOutputBoundary);
 
-        logoutController = new LogoutController(logoutInteractor);
-        loggedInView.setLogoutController(logoutController);
+    logoutController = new LogoutController(logoutInteractor);
+    loggedInView.setLogoutController(logoutController);
 
-        return this;
-    }
+    return this;
+  }
 
-    // Connect the recommend outfit use case
-    public AppBuilder addRecommendOutfitUseCase() {
-        final RecommendFitOutputBoundary presenter = new RecommendFitPresenter(recommendFitViewModel);
-        Map<RecommendationType, FitGenerationStrategy> strategies =
-                Map.of(
-                        RecommendationType.RANDOM,
-                        new RandomFitStrategy(new Random()),
+  // Connect the recommend outfit use case
+  public AppBuilder addRecommendOutfitUseCase() {
+    final RecommendFitOutputBoundary presenter = new RecommendFitPresenter(recommendFitViewModel);
+    Map<RecommendationType, FitGenerationStrategy> strategies =
+        Map.of(
+            RecommendationType.RANDOM,
+            new RandomFitStrategy(new Random()),
 
-                        RecommendationType.CHEAPEST,
-                        new CheapestFitStrategy()
+            RecommendationType.CHEAPEST,
+            new CheapestFitStrategy()
 
 //                        RecommendationType.BEST_MATCH,
 //                        new BestMatchFitStrategy()
-                );
-        final RecommendFitInputBoundary recommendFitInteractor = new RecommendFitInteractor(clothingDAO, 
-                weatherDAO, 
-                presenter, 
-                strategies) {
+        );
+    final RecommendFitInputBoundary recommendFitInteractor = new RecommendFitInteractor(clothingDAO,
+        weatherDAO,
+        presenter,
+        strategies) {
 
-        };
+    };
 
-        recommendController = new RecommendFitController(recommendFitInteractor);
+    recommendController = new RecommendFitController(recommendFitInteractor);
 
-        recommendFitView = new RecommendFitView(recommendController, recommendFitViewModel);
+    recommendFitView = new RecommendFitView(recommendController, recommendFitViewModel);
 
-        // Log Out button on the Recommend Outfit screen (users land here after logging in).
-        recommendFitView.setLogoutController(logoutController);
-        cardPanel.add(recommendFitView, com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel.VIEW_NAME);
+    // Log Out button on the Recommend Outfit screen (users land here after logging in).
+    recommendFitView.setLogoutController(logoutController);
+    cardPanel.add(recommendFitView, com.outfitgen.interface_adapter.recommend_fit.RecommendFitViewModel.VIEW_NAME);
 
-        return this;
-    }
+    return this;
+  }
 
-    public AppBuilder addSaveToFolderView() {
+  public AppBuilder addSaveToFolderView() {
 
-        saveToFolderViewModel = new SaveToFolderViewModel();
-        return this;
-    }
+    saveToFolderViewModel = new SaveToFolderViewModel();
+    return this;
+  }
 
 
-    // Connect the view folders use case and the Folders menu screen
-    public AppBuilder addFoldersUseCase() {
-        final ViewFoldersViewModel viewFoldersViewModel = new ViewFoldersViewModel();
+  // Connect the view folders use case and the Folders menu screen
+  public AppBuilder addFoldersUseCase() {
+    final ViewFoldersViewModel viewFoldersViewModel = new ViewFoldersViewModel();
 
-        final ViewFoldersOutputBoundary presenter = new ViewFoldersPresenter(viewFoldersViewModel);
-        final ViewFoldersInputBoundary interactor = new ViewFoldersInteractor(folderDataAccessObject, presenter);
-        final ViewFoldersController controller = new ViewFoldersController(interactor);
+    final ViewFoldersOutputBoundary presenter = new ViewFoldersPresenter(viewFoldersViewModel);
+    final ViewFoldersInputBoundary interactor = new ViewFoldersInteractor(folderDataAccessObject, presenter);
+    final ViewFoldersController controller = new ViewFoldersController(interactor);
 
-        cardPanel.add(new FoldersMenuView(viewManagerModel, controller), FoldersMenuView.VIEW_NAME);
-        cardPanel.add(new ViewFoldersView(viewFoldersViewModel, viewManagerModel,
-                saveToFolderController, saveToFolderViewModel), ViewFoldersViewModel.VIEW_NAME);
+    cardPanel.add(new FoldersMenuView(viewManagerModel, controller), FoldersMenuView.VIEW_NAME);
+    cardPanel.add(new ViewFoldersView(viewFoldersViewModel, viewManagerModel,
+        saveToFolderController, saveToFolderViewModel), ViewFoldersViewModel.VIEW_NAME);
 
-        // The generated outfit screen's Save to folder button opens that folder list.
-        recommendFitView.setViewFoldersController(controller);
-        recommendFitView.setViewFoldersViewModel(viewFoldersViewModel);
+    // The generated outfit screen's Save to folder button opens that folder list.
+    recommendFitView.setViewFoldersController(controller);
+    recommendFitView.setViewFoldersViewModel(viewFoldersViewModel);
 
-        // The handpick screen's Save to folder button opens the same folder list
-        browseInventoryView.setViewFoldersController(controller);
-        browseInventoryView.setViewFoldersViewModel(viewFoldersViewModel);
-        return this;
-    }
-    // Connect the save to folder use case
-    public AppBuilder addSaveToFolderUseCase() {
-        final SaveToFolderOutputBoundary presenter = new SaveToFolderPresenter(saveToFolderViewModel);
+    // The handpick screen's Save to folder button opens the same folder list
+    browseInventoryView.setViewFoldersController(controller);
+    browseInventoryView.setViewFoldersViewModel(viewFoldersViewModel);
+    return this;
+  }
 
-        final SaveToFolderInputBoundary saveToFolderInteractor = new SaveToFolderInteractor(
-                folderDataAccessObject, presenter, folderFactory);
+  // Connect the save to folder use case
+  public AppBuilder addSaveToFolderUseCase() {
+    final SaveToFolderOutputBoundary presenter = new SaveToFolderPresenter(saveToFolderViewModel);
 
-        saveToFolderController = new SaveToFolderController(saveToFolderInteractor);
+    final SaveToFolderInputBoundary saveToFolderInteractor = new SaveToFolderInteractor(
+        folderDataAccessObject, presenter, folderFactory);
 
-        saveToFolderView = new SaveToFolderView(saveToFolderController, saveToFolderViewModel);
-        saveToFolderView.setViewManagerModel(viewManagerModel);
+    saveToFolderController = new SaveToFolderController(saveToFolderInteractor);
 
-        cardPanel.add(saveToFolderView, SaveToFolderViewModel.VIEW_NAME);
-        return this;
-    }
+    saveToFolderView = new SaveToFolderView(saveToFolderController, saveToFolderViewModel);
+    saveToFolderView.setViewManagerModel(viewManagerModel);
 
-    // Connect the browse inventory and save outfit use cases (same screen)
-    public AppBuilder addBrowseInventoryUseCase() {
-        browseInventoryView = new BrowseInventoryView(browseInventoryViewModel, loggedInViewModel, viewManagerModel);
+    cardPanel.add(saveToFolderView, SaveToFolderViewModel.VIEW_NAME);
+    return this;
+  }
 
-        final BrowseInventoryOutputBoundary browsePresenter = new BrowseInventoryPresenter(browseInventoryViewModel);
-        final BrowseInventoryInputBoundary browseInteractor = new BrowseInventoryInteractor(inventoryDAO, browsePresenter);
-        browseInventoryView.setBrowseController(new BrowseInventoryController(browseInteractor));
+  // Connect the browse inventory and save outfit use cases (same screen)
+  public AppBuilder addBrowseInventoryUseCase() {
+    browseInventoryView = new BrowseInventoryView(browseInventoryViewModel, loggedInViewModel, viewManagerModel);
 
-        final SaveOutfitOutputBoundary savePresenter = new SaveOutfitPresenter(browseInventoryViewModel);
-        final SaveOutfitInputBoundary saveInteractor = new SaveOutfitInteractor(savedOutfitDAO, savePresenter);
-        browseInventoryView.setSaveController(new SaveOutfitController(saveInteractor));
+    final BrowseInventoryOutputBoundary browsePresenter = new BrowseInventoryPresenter(browseInventoryViewModel);
+    final BrowseInventoryInputBoundary browseInteractor = new BrowseInventoryInteractor(inventoryDAO, browsePresenter);
+    browseInventoryView.setBrowseController(new BrowseInventoryController(browseInteractor));
 
-        recommendFitView.setViewManagerModel(viewManagerModel);
-        recommendFitView.setBrowseInventoryViewModel(browseInventoryViewModel);
-        cardPanel.add(browseInventoryView, BrowseInventoryViewModel.VIEW_NAME);
+    final SaveOutfitOutputBoundary savePresenter = new SaveOutfitPresenter(browseInventoryViewModel);
+    final SaveOutfitInputBoundary saveInteractor = new SaveOutfitInteractor(savedOutfitDAO, savePresenter);
+    browseInventoryView.setSaveController(new SaveOutfitController(saveInteractor));
 
-        final HandpickOutfitOutputBoundary handpickPresenter = new HandpickOutfitPresenter(browseInventoryViewModel);
-        final HandpickOutfitInputBoundary handpickInteractor = new HandpickOutfitInteractor(inventoryDAO, handpickPresenter);
-        browseInventoryView.setHandpickController(new HandpickOutfitController(handpickInteractor));
-        return this;
-    }
+    recommendFitView.setViewManagerModel(viewManagerModel);
+    recommendFitView.setBrowseInventoryViewModel(browseInventoryViewModel);
+    cardPanel.add(browseInventoryView, BrowseInventoryViewModel.VIEW_NAME);
 
-    public JFrame build() {
+    final HandpickOutfitOutputBoundary handpickPresenter = new HandpickOutfitPresenter(browseInventoryViewModel);
+    final HandpickOutfitInputBoundary handpickInteractor = new HandpickOutfitInteractor(inventoryDAO,
+        handpickPresenter);
+    browseInventoryView.setHandpickController(new HandpickOutfitController(handpickInteractor));
+    return this;
+  }
 
-        final JFrame application = new JFrame("Find Your Outfit");
+  public JFrame build() {
 
-        application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+    final JFrame application = new JFrame("Find Your Outfit");
 
-        application.add(cardPanel);
+    application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
-        viewManagerModel.setState(SignupViewModel.VIEW_NAME);
-        viewManagerModel.notifyViewChanged();
+    application.add(cardPanel);
 
-        return application;
-    }
+    viewManagerModel.setState(SignupViewModel.VIEW_NAME);
+    viewManagerModel.notifyViewChanged();
+
+    return application;
+  }
 }

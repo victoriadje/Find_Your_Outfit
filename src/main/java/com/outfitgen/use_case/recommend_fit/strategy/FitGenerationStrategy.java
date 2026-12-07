@@ -7,5 +7,5 @@ import com.outfitgen.entity.WeatherData;
 import java.util.List;
 
 public interface FitGenerationStrategy {
-    Outfit generate(List<ClothingItems> items, WeatherData weatherData, Double budget);
+  Outfit generate(List<ClothingItems> items, WeatherData weatherData, Double budget);
 }

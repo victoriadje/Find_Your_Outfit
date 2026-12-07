@@ -5,14 +5,15 @@ package com.outfitgen.use_case.login;
  */
 public interface LoginInputBoundary {
 
-    /**
-     * Executes the login use case.
-     * @param loginInputData the input data
-     */
-    void execute (LoginInputData loginInputData);
+  /**
+   * Executes the login use case.
+   *
+   * @param loginInputData the input data
+   */
+  void execute(LoginInputData loginInputData);
 
-    /**
-     * Executes the switch to sign up view use case
-     */
-    void switchToSignupView();
+  /**
+   * Executes the switch to sign up view use case
+   */
+  void switchToSignupView();
 }

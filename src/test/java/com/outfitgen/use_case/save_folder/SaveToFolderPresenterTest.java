@@ -7,147 +7,150 @@ import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
 import com.outfitgen.use_case.save_to_folder.SaveToFolderOutputData;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class SaveToFolderPresenterTest {
-    private SaveToFolderPresenter presenter;
-    private SaveToFolderViewModel viewModel;
+  private SaveToFolderPresenter presenter;
+  private SaveToFolderViewModel viewModel;
 
-    @BeforeEach
-    public void setUp() {
-        viewModel = new SaveToFolderViewModel();
-        presenter = new SaveToFolderPresenter(viewModel);
+  @BeforeEach
+  public void setUp() {
+    viewModel = new SaveToFolderViewModel();
+    presenter = new SaveToFolderPresenter(viewModel);
+  }
+
+  // Helper function that makes a list with the given number of empty outfits
+  private static List<Outfit> outfits(int count) {
+    final List<Outfit> list = new ArrayList<>();
+    for (int i = 0; i < count; i++) {
+      list.add(new Outfit(UUID.randomUUID().toString(), new ArrayList<>()));
     }
+    return list;
+  }
 
-    // Helper function that makes a list with the given number of empty outfits
-    private static List<Outfit> outfits(int count) {
-        final List<Outfit> list = new ArrayList<>();
-        for (int i = 0; i < count; i++) {
-            list.add(new Outfit(UUID.randomUUID().toString(), new ArrayList<>()));
-        }
-        return list;
-    }
+  @Test
+  void testPrepareSuccessView() {
+    SaveToFolderOutputData outputData =
+        new SaveToFolderOutputData("Date night", 2, "Dinner outfits");
 
-    @Test
-    void testPrepareSuccessView() {
-        SaveToFolderOutputData outputData =
-                new SaveToFolderOutputData("Date night", 2, "Dinner outfits");
+    presenter.prepareSuccessView(outputData);
+    SaveToFolderState state = viewModel.getState();
 
-        presenter.prepareSuccessView(outputData);
-        SaveToFolderState state = viewModel.getState();
+    assertEquals("Saved folder \"Date night\" with 2 outfit(s): Dinner outfits", state.getMessage());
+    assertNull(state.getError());
+  }
 
-        assertEquals("Saved folder \"Date night\" with 2 outfit(s): Dinner outfits", state.getMessage());
-        assertNull(state.getError());
-    }
+  @Test
+  void testPrepareSuccessViewSingleOutfit() {
+    SaveToFolderOutputData outputData =
+        new SaveToFolderOutputData("Gym", 1, "Workout looks");
 
-    @Test
-    void testPrepareSuccessViewSingleOutfit() {
-        SaveToFolderOutputData outputData =
-                new SaveToFolderOutputData("Gym", 1, "Workout looks");
+    presenter.prepareSuccessView(outputData);
 
-        presenter.prepareSuccessView(outputData);
+    assertEquals("Saved folder \"Gym\" with 1 outfit(s): Workout looks", viewModel.getState().getMessage());
+  }
 
-        assertEquals("Saved folder \"Gym\" with 1 outfit(s): Workout looks", viewModel.getState().getMessage());
-    }
+  @Test
+  void testPrepareSuccessViewNoOutfits() {
+    SaveToFolderOutputData outputData =
+        new SaveToFolderOutputData("Empty", 0, "No description");
 
-    @Test
-    void testPrepareSuccessViewNoOutfits() {
-        SaveToFolderOutputData outputData =
-                new SaveToFolderOutputData("Empty", 0, "No description");
+    presenter.prepareSuccessView(outputData);
 
-        presenter.prepareSuccessView(outputData);
+    assertEquals("Saved folder \"Empty\" with 0 outfit(s): No description", viewModel.getState().getMessage());
+  }
 
-        assertEquals("Saved folder \"Empty\" with 0 outfit(s): No description", viewModel.getState().getMessage());
-    }
+  @Test
+  void testPrepareSuccessViewNullDescription() {
+    SaveToFolderOutputData outputData =
+        new SaveToFolderOutputData("Work", 2, null);
 
-    @Test
-    void testPrepareSuccessViewNullDescription() {
-        SaveToFolderOutputData outputData =
-                new SaveToFolderOutputData("Work", 2, null);
+    presenter.prepareSuccessView(outputData);
+    SaveToFolderState state = viewModel.getState();
 
-        presenter.prepareSuccessView(outputData);
-        SaveToFolderState state = viewModel.getState();
+    // message should only display folder name
+    assertEquals("Saved folder \"Work\" with 2 outfit(s)", state.getMessage());
+    assertNull(state.getError());
+  }
 
-        // message should only display folder name
-        assertEquals("Saved folder \"Work\" with 2 outfit(s)", state.getMessage());
-        assertNull(state.getError());
-    }
+  @Test
+  void testPrepareSuccessViewBlankDescription() {
+    SaveToFolderOutputData outputData =
+        new SaveToFolderOutputData("Work", 2, "   ");
 
-    @Test
-    void testPrepareSuccessViewBlankDescription() {
-        SaveToFolderOutputData outputData =
-                new SaveToFolderOutputData("Work", 2, "   ");
+    presenter.prepareSuccessView(outputData);
 
-        presenter.prepareSuccessView(outputData);
+    assertEquals("Saved folder \"Work\" with 2 outfit(s)", viewModel.getState().getMessage());
+  }
 
-        assertEquals("Saved folder \"Work\" with 2 outfit(s)", viewModel.getState().getMessage());
-    }
+  @Test
+  void testPrepareSuccessViewClearsPreviousError() {
+    presenter.prepareFailView("Folder name cannot be empty.");
+    assertNotNull(viewModel.getState().getError());
 
-    @Test
-    void testPrepareSuccessViewClearsPreviousError() {
-        presenter.prepareFailView("Folder name cannot be empty.");
-        assertNotNull(viewModel.getState().getError());
+    presenter.prepareSuccessView(new SaveToFolderOutputData("Work", 1, "Office"));
+    SaveToFolderState state = viewModel.getState();
 
-        presenter.prepareSuccessView(new SaveToFolderOutputData("Work", 1, "Office"));
-        SaveToFolderState state = viewModel.getState();
+    assertNull(state.getError());
+    assertNotNull(state.getMessage());
+  }
 
-        assertNull(state.getError());
-        assertNotNull(state.getMessage());
-    }
+  @Test
+  void testPrepareFailView() {
+    presenter.prepareFailView("Gym: Folder already exists.");
+    SaveToFolderState state = viewModel.getState();
 
-    @Test
-    void testPrepareFailView() {
-        presenter.prepareFailView("Gym: Folder already exists.");
-        SaveToFolderState state = viewModel.getState();
+    assertEquals("Gym: Folder already exists.", state.getError());
+    assertNull(state.getMessage());
+  }
 
-        assertEquals("Gym: Folder already exists.", state.getError());
-        assertNull(state.getMessage());
-    }
+  @Test
+  void testPrepareFailViewClearsPreviousMessage() {
+    presenter.prepareSuccessView(new SaveToFolderOutputData("Work", 1, "Office"));
+    assertNotNull(viewModel.getState().getMessage());
 
-    @Test
-    void testPrepareFailViewClearsPreviousMessage() {
-        presenter.prepareSuccessView(new SaveToFolderOutputData("Work", 1, "Office"));
-        assertNotNull(viewModel.getState().getMessage());
+    presenter.prepareFailView("Folder name cannot be empty.");
+    SaveToFolderState state = viewModel.getState();
 
-        presenter.prepareFailView("Folder name cannot be empty.");
-        SaveToFolderState state = viewModel.getState();
+    assertEquals("Folder name cannot be empty.", state.getError());
+    assertNull(state.getMessage());
+  }
 
-        assertEquals("Folder name cannot be empty.", state.getError());
-        assertNull(state.getMessage());
-    }
+  @Test
+  void testSuccessNotifiesView() {
+    // The view listens to the view model, so the presenter must fire a property change
+    final List<String> fired = new ArrayList<>();
+    viewModel.addPropertyChangeListener(event -> fired.add(event.getPropertyName()));
 
-    @Test
-    void testSuccessNotifiesView() {
-        // The view listens to the view model, so the presenter must fire a property change
-        final List<String> fired = new ArrayList<>();
-        viewModel.addPropertyChangeListener(event -> fired.add(event.getPropertyName()));
+    presenter.prepareSuccessView(new SaveToFolderOutputData("Work", 1, "Office"));
 
-        presenter.prepareSuccessView(new SaveToFolderOutputData("Work",1, "Office"));
+    assertEquals(List.of("state"), fired);
+  }
 
-        assertEquals(List.of("state"), fired);
-    }
+  @Test
+  void testFailNotifiesView() {
+    final List<String> fired = new ArrayList<>();
+    viewModel.addPropertyChangeListener(event -> fired.add(event.getPropertyName()));
 
-    @Test
-    void testFailNotifiesView() {
-        final List<String> fired = new ArrayList<>();
-        viewModel.addPropertyChangeListener(event -> fired.add(event.getPropertyName()));
+    presenter.prepareFailView("Folder name cannot be empty.");
 
-        presenter.prepareFailView("Folder name cannot be empty.");
+    assertEquals(List.of("state"), fired);
+  }
 
-        assertEquals(List.of("state"), fired);
-    }
+  @Test
+  void testInitialState() {
+    // Before the presenter does anything, there is nothing to show
+    SaveToFolderState state = viewModel.getState();
 
-    @Test
-    void testInitialState() {
-        // Before the presenter does anything, there is nothing to show
-        SaveToFolderState state = viewModel.getState();
-
-        assertNotNull(state);
-        assertNull(state.getMessage());
-        assertNull(state.getError());
-    }
+    assertNotNull(state);
+    assertNull(state.getMessage());
+    assertNull(state.getError());
+  }
 }

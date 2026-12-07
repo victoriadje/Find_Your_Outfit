@@ -13,41 +13,41 @@ import java.util.Map;
  * NOT persist data between runs of the program.
  */
 public class InMemoryUserDataAccessObject implements SignupUserDataAccessInterface,
-        LoginUserDataAccessInterface,
-        LogoutUserDataAccessInterface {
+    LoginUserDataAccessInterface,
+    LogoutUserDataAccessInterface {
 
-    private final Map<String, User> users = new HashMap<>();
+  private final Map<String, User> users = new HashMap<>();
 
-    private String currentUsername;
+  private String currentUsername;
 
-    @Override
-    public boolean existsByName(String identifier) {
-        return users.containsKey(identifier);
-    }
+  @Override
+  public boolean existsByName(String identifier) {
+    return users.containsKey(identifier);
+  }
 
-    @Override
-    public void save(User user) {
-        users.put(user.getName(), user);
-    }
+  @Override
+  public void save(User user) {
+    users.put(user.getName(), user);
+  }
 
-    @Override
-    public User get(String username) {
-        return users.get(username);
-    }
+  @Override
+  public User get(String username) {
+    return users.get(username);
+  }
 
-    @Override
-    public void setCurrentUsername(String name) {
-        currentUsername = name;
-    }
+  @Override
+  public void setCurrentUsername(String name) {
+    currentUsername = name;
+  }
 
-    @Override
-    public String getCurrentUsername() {
-        return currentUsername;
-    }
+  @Override
+  public String getCurrentUsername() {
+    return currentUsername;
+  }
 
-    // Nothing to write when everything is in memory
-    @Override
-    public void saveChanges(String username) {
-    }
+  // Nothing to write when everything is in memory
+  @Override
+  public void saveChanges(String username) {
+  }
 
 }
