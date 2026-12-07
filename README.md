@@ -24,7 +24,7 @@ Personalized outfit generator: you specify the vibe, the temperature, and your b
 
 1. As a user, I want to receive various outfit recomendations for a specific occasion, tailored to the current temperature. (Victoria)
 2. As a user, I want to browse the inventory, select specific items to handpick my own outfit and save the combination. (Browse and save: Disha & Hand-pick: Sufia) 
-3. As a user, I want to save my recommended and handpicked outfits under named folders each containing a vision board (Sufia)
+3. As a user, I want to save my recommended and handpicked outfits under named folders (Sufia)
 4. As a user, I want to be able to log out with my changes saved, so that an outfit I was in the middle of picking is still saved when I log back in. (Disha) 
 
 ## Architecture
