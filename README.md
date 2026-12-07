@@ -48,6 +48,11 @@ Users can choose between two recommendation strategies:
 - View clothing information, prices, images, and store details.
 - Select individual items to create personalized outfits.
 
+## Saving Outfits to Folders
+- Save handpicked outfits or generated outfits to folders
+- Name folders and add descriptions
+- Remove outfits from folders
+
 # COMPLETE BASED ON USER STORIES
 
 ## User Stories
@@ -58,8 +63,6 @@ Users can choose between two recommendation strategies:
 4. As a user, I want to be able to log out with my changes saved, so that an outfit I was in the middle of picking is still saved when I log back in. (Disha) 
 
 ## Installation and Usage 
-### Prerequisites
-# IS IT NECESSARY?
 
 ## Running the Application
 Navigate to:
@@ -90,15 +93,21 @@ Ensure that the working directory is set to the project root so that the applica
 | ChatGPT | CSV file for Clothing items repository generator |
 
 
-## Cllean Architecture
+## Clean Architecture
 
 The application follows Clean Architecture to separate business logic from user interface and infrastructure concerns.
 The project is organized into six main packages under src/main/java/com/outfitgen/:
 # SHOULD WE LIST THEM AND THEIR FUNCTION?
 
 ### Entities
-# SHOULD WE SPECIFY THEM? 
-# CONTINUE
+- ClothingItems
+- FolderFactory
+- Outfit
+- OutfitFolder
+- User
+- UserChoices
+- UserFactory
+- WeatherData 
 
 - Make different purposes of our code in different classes to keep code organized
 - Test cases will be made first to ensure code works as expected
@@ -123,7 +132,7 @@ For example:
 - Hot conditions prioritize breathable tops.
 The API is accessed through a data access interface, keeping external communication separate from recommendation logic.
 
-## Testing and COde Quality
+## Testing and Code Quality
 ### Automated testing
 The project uses JUnit 5 to test application behavior.
 Tests cover areas including:
@@ -165,6 +174,12 @@ The current implementation has several opportunities for future development:
 - Replace local file-based persistence with a database.
 - Improve handling of unavailable external services and clothing images.
 - Add more advanced personalization and outfit visualization features.
-# ADD ACCESSIBILITY + LIMITATIONS
+
+# Accessibility
+
+- The implementation gives every user several ways to build an outfit: automatic recommendations based on personal preferences, browsing + handpicking from the inventory, and saving outfits into folders.
+- The interface has clearly labelled buttons, dropdown filters and plain-language messages such as "That item is already in your outfit."
+- Tolerates errors by validating input, blocking impossible outfits (like two pairs of shoes), letting users remove items, and autosaving an in-progress outfit when they log out. Effort stays low: weather is fetched automatically, an outfit can be generated in one click.
+- Application is aimed at busy people who want weather-appropriate outfit ideas on a budget. It is less likely to be used by people who only use phones, or have little interest in fashion.
 
 ## Resource Credits
