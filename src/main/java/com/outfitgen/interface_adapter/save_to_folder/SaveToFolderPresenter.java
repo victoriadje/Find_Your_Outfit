@@ -12,7 +12,7 @@ public class SaveToFolderPresenter implements SaveToFolderOutputBoundary {
 
   @Override
   public void prepareSuccessView(SaveToFolderOutputData outputData) {
-    SaveToFolderState state = viewModel.getState();
+    SavingState state = viewModel.getState();
     int outfitCount = outputData.getOutfitCount();
     String description = outputData.getDescription();
 
@@ -34,7 +34,7 @@ public class SaveToFolderPresenter implements SaveToFolderOutputBoundary {
 
   @Override
   public void prepareFailView(String errorMessage) {
-    SaveToFolderState state = viewModel.getState();
+    SavingState state = viewModel.getState();
     state.setError(errorMessage);
     state.setMessage(null);
     viewModel.setState(state);

@@ -2,7 +2,7 @@ package com.outfitgen.interface_adapter.save_to_folder;
 
 import com.outfitgen.interface_adapter.ViewModel;
 
-public class SaveToFolderViewModel extends ViewModel<SaveToFolderState> {
+public class SaveToFolderViewModel extends ViewModel<SavingState> {
   public static final String VIEW_NAME = "Save To Folder";
   public static final String titleLabel = "Save Outfit to Folder";
   public static final String folderNameLabel = "Folder name";
@@ -11,6 +11,6 @@ public class SaveToFolderViewModel extends ViewModel<SaveToFolderState> {
 
   public SaveToFolderViewModel() {
     super(VIEW_NAME);
-    setState(new SaveToFolderState());
+    setState(new SavingState());
   }
 }

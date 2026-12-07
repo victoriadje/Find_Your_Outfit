@@ -1,16 +1,16 @@
-package com.outfitgen.interface_adapter.view_folders;
+package com.outfitgen.interface_adapter.browse_folders;
 
 import java.util.List;
 
 /**
  * Data needed to display one folder
  */
-public class FolderDisplayData {
+public class BrowsingDisplayData {
   private final String name;
   private final String description;
   private final List<String> outfits;
 
-  public FolderDisplayData(String name, String description, List<String> outfits) {
+  public BrowsingDisplayData(String name, String description, List<String> outfits) {
     this.name = name;
     this.description = description;
     this.outfits = outfits;

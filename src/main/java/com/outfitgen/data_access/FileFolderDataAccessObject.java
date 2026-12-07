@@ -6,7 +6,7 @@ import com.outfitgen.entity.FolderFactory;
 import com.outfitgen.entity.Outfit;
 import com.outfitgen.use_case.browse_inventory.ClothingLookupInterface;
 import com.outfitgen.use_case.save_to_folder.SaveToFolderDataAccessInterface;
-import com.outfitgen.use_case.view_folders.ViewFoldersDataAccessInterface;
+import com.outfitgen.use_case.browse_folders.BrowseFoldersDataAccessInterface;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -23,7 +23,7 @@ import java.util.UUID;
 
 //import com.outfitgen.use_case.recommend_fit.RecommendFitDataAccessInterface;
 
-public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterface, ViewFoldersDataAccessInterface {
+public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterface, BrowseFoldersDataAccessInterface {
 
   private static final String HEADER = "folderName,description,outfits";
 
