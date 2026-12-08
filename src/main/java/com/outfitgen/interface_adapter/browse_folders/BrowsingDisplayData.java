@@ -24,7 +24,6 @@ public class BrowsingDisplayData {
     return description;
   }
 
-  // TODO: displlay as a vision board
   public List<String> getOutfits() {
     return outfits;
   }
