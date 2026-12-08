@@ -196,6 +196,14 @@ The dependency injection through AppBuilder allows concrete implementations to b
 - Test cases will be made first to ensure code works as expected
 - Code will be reusable, this project can be adapted to code a similar idea without having to change much content
 
+### Dependency Rule
+The project is designed so that source-code dependencies point toward the inner architectural layers.
+For example, RecommendFitInteractor depends on: RecommendFitDataAccessInterface, WeatherDataAccessInterface, RecommendFitOutputBoundary, and FitGenerationStrategy
+
+The interactor does not directly depend on CSVClothingRepository, WeatherDataAccessObject, or RecommendFitPresenter.
+
+Consequently, the recommendation use case can operate with different data access implementations and recommendation algorithms without changing its core business logic.
+
 ## External API
 The application integrates the Open-Meteo API to retrieve weather information based on a user's geographic location.
 ### Why Open-Meteo?
