@@ -8,3 +8,38 @@
 # Datasource local storage ignored files
 /dataSources/
 /dataSources.local.xml
+
+# Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# Qodana generated files
+.qodana/
+qodana-results/
+qodana-cache/
+
+# Sensitive information
+.env
+.env.*
+!.env.example
+secrets.properties
+
+# Package Files #
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
