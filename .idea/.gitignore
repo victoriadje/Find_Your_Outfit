@@ -43,3 +43,8 @@ secrets.properties
 *.zip
 *.tar.gz
 *.rar
+
+# Runtime-generated application data
+/autosave.csv
+/folders.csv
+/saved_outfits.csv
