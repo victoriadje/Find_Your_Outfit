@@ -264,7 +264,22 @@ Weather: both classes implement WeatherDataAccessInterface
 
 ### Interface Segregation Principle (ISP)
 
+Programmers are not forced to write or rely on interface methods they do not use. All classes depend only on the methods they need. The project shows this through  interfaces specific use cases:
 
+- LoginInteractor uses separate LoginUserDataAccessInterface and LoginAutosaveDataAccessInterface interfaces for account lookup and autosave retrieval.
+- LogoutInteractor similarly separates user updates from autosave operations with LogoutUserDataAccessInterface and LogoutAutosaveDataAccessInterface.
+- RecommendFitInteractor separates clothing access from weather access using RecommendFitDataAccessInterface and WeatherDataAccessInterface.
+- BrowseFoldersInteractor only needs BrowseFoldersDataAccessInterface.getAllFolders(), rather than the folder-saving operations.
+
+### Dependency Inversion Principle (DIP)
+
+High-level use-case logic depends on interfaces, not concrete UI or storage classes. For example:
+
+- Controllers depend on input-boundary interfaces and not concrete interactors. For example, HandpickOutfitController holds a HandpickOutfitInputBoundary while HandpickOutfitInteractor implements it.
+- HandpickOutfitInteractor calls HandpickOutfitOutputBoundary, implemented by HandpickOutfitPresenter.
+- Interfaces allow different implementations. User, autosave, saved-outfit, folder, and weather access have file-backed and/or in-memory implementations, so the use cases can work with production storage.
+- Recommendation logic depends on FitGenerationStrategy, so RecommendFitInteractor can use strategies such as RandomFitStrategy or CheapestFitStrategy without depending on their concrete classes.
+- FileFolderDataAccessObject depends on ClothingLookupInterface for item lookups rather than on a recommendation-specific interface, keeping that dependency focused.
 
 ### Data Persistence
 Data is saved in 4 CSV files, each file has its own DAO, and the interactors only reach the files through interfaces to maintain the dependency rule. 
