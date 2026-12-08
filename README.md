@@ -99,22 +99,21 @@ As a user, I want to be able to log out with my changes saved, so that an outfit
   Responsible team member: Disha Joshi
 
 ## Installation and Usage 
-## Prerequisites
+### Prerequisites
 - Java Development Kit (JDK 17 recommended)
 - Apache Maven
 - Git
 - An IDE supporting Java (for this project Intellij IDEA was used)
 - An internet connection for weather retrieval and external clothing images
-## Installation
   
-## Running the Application
+### Running the Application
 Open the project in your preferred Java IDE and navigate to:
 `src/main/java/com/outfitgen/app/Main.java`
 
 Run the main() method in the Main class.
 Ensure that the working directory is set to the project root so that the application can access its local clothing repository and persistence files.
 
-## Using the Application
+### Using the Application
 1. Register a new account or log in to an existing account.
 2. Choose whether to generate an outfit or browse the clothing inventory.
 3. If decided to generate an outfit, enter your preferences, including location, budget, clothing style, and color palette.
