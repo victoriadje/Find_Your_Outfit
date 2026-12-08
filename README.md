@@ -16,13 +16,15 @@ Find Your Outfit is a Java desktop application developed for CSC207: Software De
 - [Technologies Used](#technologies-used)
 - [Clean Architecture](#clean-architecture)
 - [Design Patterns](#design-patterns)
-- SOLID Principles
-- Data Persistence
-- External API
-- Testing and Code Quality
-- Team Contributions
-- Limitations and Future Improvements
-- Resource Credits
+- [SOLID Principles](#solid-principles)
+- [Data Persistence](#data-persistence)
+- [External API](#external-api)
+- [Testing and Code Quality](#testing-and-code-quality)
+- [Development Process](#development-process)
+- [Team Contributions](#team-contributions)
+- [Accessibility](#accessibility)
+- [Limitations and Future Improvements](#limitations-and-future-improvements)
+- [Resource Credits](#resource-credits)
   
 --
 ## Project Description
@@ -205,6 +207,9 @@ The interactor does not directly depend on CSVClothingRepository, WeatherDataAcc
 
 Consequently, the recommendation use case can operate with different data access implementations and recommendation algorithms without changing its core business logic.
 
+## Design Patterns
+## SOlid Principles
+## Data Persistence
 ## External API
 The application integrates the Open-Meteo API to retrieve weather information based on a user's geographic location.
 ### Why Open-Meteo?
