@@ -2,8 +2,8 @@ package com.outfitgen.view;
 
 import com.outfitgen.interface_adapter.ViewManagerModel;
 import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderController;
-import com.outfitgen.interface_adapter.save_to_folder.SavingState;
 import com.outfitgen.interface_adapter.save_to_folder.SaveToFolderViewModel;
+import com.outfitgen.interface_adapter.save_to_folder.SavingState;
 
 import javax.swing.*;
 import java.beans.PropertyChangeEvent;
@@ -15,7 +15,7 @@ public class SaveToFolderView extends JPanel implements PropertyChangeListener {
   private final JTextField folderNameInput = new JTextField(20);
   private final JTextField descriptionInput = new JTextField(20);
 
-  private final JButton saveButton = new JButton(SaveToFolderViewModel.saveButton);
+  private final JButton saveButton = new JButton(SaveToFolderViewModel.SAVE_BUTTON);
   private final JLabel messageLabel = new JLabel();
   private final JLabel errorLabel = new JLabel();
 
@@ -28,11 +28,11 @@ public class SaveToFolderView extends JPanel implements PropertyChangeListener {
     viewModel.addPropertyChangeListener(this);
 
     setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-    add(new JLabel(SaveToFolderViewModel.titleLabel));
-    add(new JLabel(SaveToFolderViewModel.folderNameLabel));
+    add(new JLabel(SaveToFolderViewModel.TITLE_NAME));
+    add(new JLabel(SaveToFolderViewModel.FOLDER_NAME));
     add(folderNameInput);
 
-    add(new JLabel(SaveToFolderViewModel.descriptionLabel));
+    add(new JLabel(SaveToFolderViewModel.DESCRIPTION_LABEL));
     add(descriptionInput);
 
     add(saveButton);
