@@ -267,8 +267,24 @@ Weather: both classes implement WeatherDataAccessInterface
 
 
 
-## Data Persistence
+### Data Persistence
+Data is saved in 4 CSV files, each file has its own DAO, and the interactors only reach the files through interfaces to maintain the dependency rule. 
 
+- users.csv, stores user accounts (username,password)
+- saved_outfits.csv, stores each user's saved outfits (username, outfitName, itemIds)
+- autosave.csv, stores the items in My Outfit cart when the user logs out (username, itemIds)
+- folders.csv, stores the folders of outfits (folderName, description, outfits)
+
+We have a CSVClothingRepository that reads the clothing from the SavedRepository file.  
+
+When program saves: 
+- When user clicks save on an outfit, if the outfit passes the interactor's rules then the interactor calls the save() method through the interface, since the DAO implements the interface it writes the data into the saved_outfits.csv
+- When the user logs out, the LogoutInteractor calls saveDraft() through the interface and the DAO writes the item IDs to autosave.csv
+- When a folder is made or an outfit is added to a folder the DAO writes it to folders.csv
+
+When the program loads the information: 
+- Saved outfits and folders are loaded when the app starts
+- Autosaved items are loaded when the user logs in since the LoginInteractor calls getAutosaveItems() through the interface the DAo reads autosave.csv, and the items get displayed in My Outfit cart. 
 
 ## External API
 The application integrates the Open-Meteo API to retrieve weather information based on a user's geographic location.
