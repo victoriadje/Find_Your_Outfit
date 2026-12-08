@@ -8,13 +8,14 @@ Find Your Outfit is a Java desktop application developed for CSC207: Software De
 - Disha Joshi
 
 ## Table of Contents
-- Project Description
-- Features
-- User Stories
-- Installation and Usage
-- Technologies Used
-- Clean Architecture
-- Design Patterns
+- [Project Description](#project-description)
+- [Minimum Viable Product](#minimum-viable-product)
+- [Features](#features)
+- [User Stories](#user-stories)
+- [Installation and Usage](#installation-and-usage)
+- [Technologies Used](#technologies-used)
+- [Clean Architecture](#clean-architecture)
+- [Design Patterns](#design-patterns)
 - SOLID Principles
 - Data Persistence
 - External API
@@ -63,7 +64,7 @@ Users can regenerate outfits to explore different clothing combinations.
 - View clothing information, prices, images, and store details.
 - Select individual items to create personalized outfits.
 
-## Handpicking Outfits 
+### Handpicking Outfits 
 - Create customized outfits by selecting individual clothing items.
 - Add or remove items from an outfit.
 - Prevent invalid clothing combinations, such as selecting multiple pairs of shoes.
@@ -75,23 +76,23 @@ Users can regenerate outfits to explore different clothing combinations.
 - Browse previously saved folders.
 - Remove outfits from folders
 
-## User Account and Autosave
+### User Account and Autosave
 - Register and log in to a personalized account.
 - Automatically save unfinished hand picked outfits when logging out.
 - Restore unfinished hand picked outfits when logging back in
 
 ## User Stories
 
-## User story 1: Personalized Recommendations
+### User story 1: Personalized Recommendations
 As a user, I want to receive personalized outfit recommendations based on my preferences, budget, and current weather conditions so that I can find suitable outfits without spending excessive time planning them.
    Responsible team member: Victoria Djedjeian
-## User story 2: Inventory Browsing and Handpicking
+### User story 2: Inventory Browsing and Handpicking
 As a user, I want to browse and filter the clothing inventory, select individual clothing items, and save my customized outfit so that I have greater control over my clothing choices.
    Responsible team member: Disha Joshi and Sufia Naser
-## User story 3: Outfit Organization
+### User story 3: Outfit Organization
 As a user,I want to organize my recommended and handpicked outfits into named folders so that I can easily access my favorite clothing combinations in the future.
   Responsible team member: Sufia Naser
-## User story 4: Session Persistance
+### User story 4: Session Persistance
 As a user, I want to be able to log out with my changes saved, so that an outfit I was in the middle of picking is still saved when I log back in. 
   Responsible team member: Disha
 
