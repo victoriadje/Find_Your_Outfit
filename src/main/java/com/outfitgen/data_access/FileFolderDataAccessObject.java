@@ -48,10 +48,6 @@ public class FileFolderDataAccessObject implements SaveToFolderDataAccessInterfa
     this.clothingLookup = clothingLookup;
     csvFile = new File(csvPath);
 
-//        for (ClothingItems item : clothingDAO.getAllItems()) {
-//            itemsById.put(item.getId(), item);
-//        }
-
     headers.put("folderName", 0);
     headers.put("description", 1);
     headers.put("outfits", 2);
