@@ -218,7 +218,7 @@ User's have different priorities when getting outfit recommendations! Some user'
 The AppBuilder makes a map of each recommendation type to its strategy and gives it to the RecommendFitInteractor. When the user picks Random or Cheapest the interactor gets the matching strategy and calls generate() on it. 
 
 ### Observer Pattern
-Since the presenter is in the interface adapter layer it can't depend on the View which lives in the Framework layer. The presents updates the ViewModel and the ViewModel then notifies the screen of changes to that the View stays up to date. 
+Since the presenter is in the interface adapter layer it can't depend on the View which lives in the Framework layer. The presenter updates the ViewModel and the ViewModel then notifies the screen of changes to that the View stays up to date. 
 
 - Every ViewModel extends the generic ViewModel<T> class
 - Each View registers itself as a listener
