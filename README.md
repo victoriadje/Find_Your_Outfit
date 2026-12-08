@@ -96,7 +96,7 @@ As a user,I want to organize my recommended and handpicked outfits into named fo
   Responsible team member: Sufia Naser
 ### User story 4: Session Persistance
 As a user, I want to be able to log out with my changes saved, so that an outfit I was in the middle of picking is still saved when I log back in. 
-  Responsible team member: Disha
+  Responsible team member: Disha Joshi
 
 ## Installation and Usage 
 ## Prerequisites
@@ -208,8 +208,68 @@ The interactor does not directly depend on CSVClothingRepository, WeatherDataAcc
 Consequently, the recommendation use case can operate with different data access implementations and recommendation algorithms without changing its core business logic.
 
 ## Design Patterns
-## SOlid Principles
+### Strategy Pattern 
+User's have different priorities when getting outfit recommendations! Some user's want the cheapest possible outfit while others want some whimsy. Instead of putting every way of recommending an outfit instead the interactor, each way has its own class. 
+
+- FitGenerationStrategy: The interface every strategy implements, using the method generate(items, weather, budget)
+- RandomFitStrategy: Picks a random outfit within the user's budget
+- CheapestFitStrategy: Pickes the cheapest outfit that suits the weather
+- RecommendFitInteractor: only knows the FitGenerationStrategy interface
+
+The AppBuilder makes a map of each recommendation type to its strategy and gives it to the RecommendFitInteractor. When the user picks Random or Cheapest the interactor gets the matching strategy and calls generate() on it. 
+
+### Observer Pattern
+Since the presenter is in the interface adapter layer it can't depend on the View which lives in the Framework layer. The presents updates the ViewModel and the ViewModel then notifies the screen of changes to that the View stays up to date. 
+
+- Every ViewModel extends the generic ViewModel<T> class
+- Each View registers itself as a listener
+- After a use case runs, the presenter updates the ViewModel's data then calls the method firePropertyChanged()
+- The View classes that are listening are notified through propertyChange() so that the View updates itself with the new data
+- The presenter changes the screen name in ViewManagerModel while the ViewManager is listening this notifies the ViewManager to show a different screen.
+
+This preserves the Dependency Rule, since the presenter only updates ViewModel and the interface adapter later never depends on the Swing (Framework layer). 
+
+### Factory Pattern
+The creation of entities is handled by small factory classes instead of being spread across the program. 
+
+- UserFactory creates a user entity, it's then used in SignupInteractor and FileUserDataAccessObject
+- FolderFactory creates folders entities, and it used in FileFolderDataAccessObject. 
+
+## SOLID Principles
+### Single Responsibility Principle (SRP) 
+Each class have one reason to change. 
+
+For example in the Save Outfit use case
+- SaveOutfitController: Takes the user's input data and makes it an Input Data objet (SaveOutfitInputData)
+- SaveOutfitInteractor: Checks the business rules (user is logged in, combination is right to make an outfit, etc)
+- FileSavedOutfitDataAccessObject: Reads the data and writes it into the saved_outfits.csv file
+- SaveOutfitPresenter: Puts a message in the ViewModel, then the ViewModel notifies the View
+
+Every use case follows this pattern 
+
+### Open/Closed Principle (OCP) 
+A new recommendation type implements FitGenerationStrategy and is registered in the AppBuilder so the recommendation feature is open for extension but closed for modification. The RecommendFitInteractor does not have to be edited since it only calls the generate() method on the strategy it was given. 
+
+### Liskov Substitution Principle (LSP) 
+If 2 classes implement the same interface, one can be swapped for the other while the code should still work 
+
+Autosave: both classes implement LogoutAutosaveDataAccessInterface 
+- FileAutosaveDataAccessObject uses saveDraft() to write the data into the autosave.csv file when the app is running
+- InMemoryAutosaveDataAccessObject uses saveDraft() to save the information in a Hashmap not the csv file when testing
+- LogoutInteractor works the same way regardless of which class it is given
+
+Weather: both classes implement WeatherDataAccessInterface 
+- WeatherDataAccessObject gets real weather from the API in the app
+- InMemoryWeatherDataAccessObject returns fake weather in the tests
+- RecommendFitInteractor works the same way with either class.
+
+### Interface Segregation Principle (ISP)
+
+
+
 ## Data Persistence
+
+
 ## External API
 The application integrates the Open-Meteo API to retrieve weather information based on a user's geographic location.
 ### Why Open-Meteo?
