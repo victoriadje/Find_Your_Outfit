@@ -1,2 +1,47 @@
-target/
 users.csv
+# Maven build files
+/target/
+*.class
+*.jar
+*.war
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+/out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Generated application data
+/users.csv
+/folders.csv
+/saved_outfits.csv
+/autosave.csv
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Code quality reports
+/qodana-results/
+/checkstyle-result.xml
+/checkstyle-cachefile
