@@ -8,6 +8,7 @@ import com.outfitgen.use_case.browse_folders.OutfitSummaryOutputData;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 public class BrowseFoldersPresenter implements BrowseFoldersOutputBoundary {
   private final BrowseFoldersViewModel viewModel;
@@ -41,9 +42,9 @@ public class BrowseFoldersPresenter implements BrowseFoldersOutputBoundary {
   private static String describe(int number, OutfitSummaryOutputData outfit) {
     final List<String> parts = new ArrayList<>();
     for (int i = 0; i < outfit.getItemNames().size(); i++) {
-      parts.add(String.format("%s ($%.2f)", outfit.getItemNames().get(i), outfit.getItemPrices().get(i)));
+          parts.add(String.format(Locale.CANADA,"%s ($%.2f)", outfit.getItemNames().get(i), outfit.getItemPrices().get(i)));
     }
-    return String.format("Outfit %d: %s | Total: $%.2f", number, String.join(", ", parts),
+    return String.format(Locale.CANADA,"Outfit %d: %s | Total: $%.2f", number, String.join(", ", parts),
             outfit.getTotalCost());
   }
 }
