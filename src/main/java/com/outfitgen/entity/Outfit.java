@@ -15,7 +15,7 @@ public class Outfit {
 
   public Outfit(String id, List<ClothingItems> items) {
     this.id = id;
-    this.items = items;
+    this.items = List.copyOf(items);
   }
 
   public String getId() {
