@@ -40,7 +40,7 @@ public class RecommendFitInteractor implements RecommendFitInputBoundary {
         && (!Double.isFinite(budget) || budget < 0)) {
 
       presenter.prepareFailView(
-          "Budget cannot be negative"
+          "Budget must be a finite, non-negative number."
       );
       return;
     }
@@ -74,8 +74,17 @@ public class RecommendFitInteractor implements RecommendFitInputBoundary {
       presenter.prepareFailView(e.getMessage());
       return;
     }
+    RecommendationType type =
+        inputData.getRecommendationType();
 
-    FitGenerationStrategy strategy = outfitStrategy.get(inputData.getRecommendationType());
+    if (type == null || !outfitStrategy.containsKey(type)) {
+      presenter.prepareFailView(
+          "Please select a valid recommendation strategy."
+      );
+      return;
+    }
+
+    FitGenerationStrategy strategy = outfitStrategy.get(type);
 
     if (strategy == null) {
       presenter.prepareFailView("Invalid recommendation strategy");
