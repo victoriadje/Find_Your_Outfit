@@ -1,8 +1,8 @@
-package com.outfitgen.interface_adapter.browse_folders;
+package com.outfitgen.use_case.browse_folders;
 
-import com.outfitgen.use_case.browse_folders.BrowseFoldersOutputData;
-import com.outfitgen.use_case.browse_folders.FolderSummaryOutputData;
-import com.outfitgen.use_case.browse_folders.OutfitSummaryOutputData;
+import com.outfitgen.interface_adapter.browse_folders.BrowseFoldersPresenter;
+import com.outfitgen.interface_adapter.browse_folders.BrowseFoldersViewModel;
+import com.outfitgen.interface_adapter.browse_folders.BrowsingDisplayData;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

@@ -42,9 +42,11 @@ public class BrowseFoldersPresenter implements BrowseFoldersOutputBoundary {
   private static String describe(int number, OutfitSummaryOutputData outfit) {
     final List<String> parts = new ArrayList<>();
     for (int i = 0; i < outfit.getItemNames().size(); i++) {
-          parts.add(String.format(Locale.CANADA,"%s ($%.2f)", outfit.getItemNames().get(i), outfit.getItemPrices().get(i)));
+          parts.add(String.format(Locale.CANADA,"%s ($%.2f)",
+              outfit.getItemNames().get(i), outfit.getItemPrices().get(i)));
     }
-    return String.format(Locale.CANADA,"Outfit %d: %s | Total: $%.2f", number, String.join(", ", parts),
+    return String.format(Locale.CANADA,"Outfit %d: %s | Total: $%.2f", number,
+        String.join(", ", parts),
             outfit.getTotalCost());
   }
 }
