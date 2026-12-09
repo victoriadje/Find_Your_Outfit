@@ -67,9 +67,14 @@ public class WeatherDataAccessObject implements WeatherDataAccessInterface {
     JSONObject weatherResponse = fetchJson(weatherUrl);
     JSONObject currentWeather = weatherResponse.optJSONObject("current");
 
+    if (currentWeather == null) {
+      throw new IllegalStateException(
+          "Weather API returned no current weather data."
+      );
+    }
+
     int weatherCode = currentWeather.getInt("weather_code");
     String weatherDescription = getWeatherDescription(weatherCode);
-
 
     return new WeatherData(cityName,
         currentWeather.getDouble("temperature_2m"),
