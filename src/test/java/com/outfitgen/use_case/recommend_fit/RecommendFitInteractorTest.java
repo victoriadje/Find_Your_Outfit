@@ -399,7 +399,7 @@ public class RecommendFitInteractorTest {
 
     assertNull(recorder.success);
     assertNotNull(recorder.failure);
-    assertEquals("Budget cannot be negative", recorder.failure);
+    assertEquals("Budget must be a finite, non-negative number.", recorder.failure);
   }
 
   @Test
